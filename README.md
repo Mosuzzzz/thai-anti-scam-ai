@@ -27,6 +27,7 @@
 | Engine | ประมวลผลข้อความหนึ่งรายการผ่าน `thai_ai.engine.process_text()` ด้วยชุดกฎเดิมหรือ tuple ของ Rule ที่ระบุ |
 | [Development Dataset v0.1](datasets/development/v0.1.json) | ข้อความสมมติภาษาไทยและกรณีข้อความว่าง รวม 32 ตัวอย่าง ครบ 8 Intent |
 | [Baseline Evaluator](scripts/evaluate_baseline.py) | ตรวจ JSON และ Schema แล้ววัด Intent Accuracy และ Confusion Matrix ของตัวจำแนก Always-UNKNOWN |
+| [Development Evaluator](docs/v0.1-development-evaluation-plan.md) | เรียก Engine สองรอบบน Development Set ตรวจหลักฐานและบันทึกผลราย Sample ID |
 | [Automated Tests](tests/) | ตรวจ Component, Engine end-to-end, Regression Specification, ชุดข้อมูล และ Evaluator |
 
 ## System Architecture
@@ -125,7 +126,13 @@ Test Runner ใช้ `unittest` และ GitHub Actions รันชุดเ�
 | ผลทำนาย | ถูก 4 · ผิด 28 |
 | Development Intent Accuracy | **12.5%** |
 
-**12.5% เป็นผลของตัวจำแนกอ้างอิงบน Development Dataset** ใช้เป็นจุดเทียบในการพัฒนากฎ ความแม่นยำของ AI Engine และ Independent Evaluation ยังไม่มีผลให้รายงาน [รายงาน Baseline และ Confusion Matrix](reports/baseline-v0.1.json)
+**12.5% เป็นผลของตัวจำแนกอ้างอิงบน Development Dataset** ใช้เป็นจุดเทียบในการพัฒนากฎ ผล Engine บน 32 ตัวอย่างอยู่ในรายงานสำหรับ Owner Review ส่วน Independent Evaluation อยู่ในแผน [Baseline JSON](reports/baseline-v0.1.json) · [Development Markdown](reports/v0.1-development-evaluation.md) · [Development JSON](reports/v0.1-development-evaluation.json)
+
+รัน Development Evaluation จาก Repository Root ด้วย Python 3.14.8 เครื่องมืออ่าน Full HEAD, Working Tree และ Runtime hash แล้วสร้างรายงานคู่ใน `reports/` หากมี bytecode cache ของ Runtime ให้ใช้ `-X pycache_prefix=<เส้นทางว่าง>` เพื่อยืนยันแหล่ง import
+
+```bash
+python3 -B -m scripts.evaluate_development
+```
 
 ## Repository Structure
 
@@ -147,10 +154,15 @@ thai-anti-scam-ai/
 ├── reports/
 │   ├── baseline-v0.1.json
 │   ├── engine-integration-v0.1.md
-│   └── text-processing-v0.1.json
+│   ├── text-processing-v0.1.json
+│   ├── v0.1-development-evaluation.json
+│   └── v0.1-development-evaluation.md
 ├── scripts/
+│   ├── development_report.py
+│   ├── development_runner.py
 │   ├── experiments/text_processing.py
 │   ├── evaluate_baseline.py
+│   ├── evaluate_development.py
 │   └── run_tests.py
 ├── tests/
 ├── thai_ai/
@@ -176,6 +188,7 @@ thai-anti-scam-ai/
 - [Thai Text Processing Experiments V0.1](docs/v0.1-thai-text-processing.md) — การทดลอง Unicode และการเทียบรูปข้อความภาษาไทย
 - [Rule Architecture V0.1](docs/v0.1-rule-architecture.md) — ข้อเสนอการเลือก Intent และสัญญาคำตอบ
 - [Regression Specification V0.1](docs/v0.1-regression-spec.md) — กรณีอ้างอิงและผลคาดหวังสำหรับทดสอบก่อนพัฒนา Engine
+- [Development Evaluation Plan](docs/v0.1-development-evaluation-plan.md) — Metrics, Evidence Gate และรูปแบบรายงาน
 - [Candidate Resolver Design V0.1](docs/v0.1-candidate-resolver-analysis.md) — สัญญาการตัดสิน Intent และ Traceability ของ Regression Cases
 - [PyBot Reference Study](docs/pybot-reference-and-design-rationale.md) — กรณีศึกษา PyBot และเหตุผลที่เลือกปรับแนวคิดให้เหมาะกับภาษาไทย
 - [DESIGN.md](DESIGN.md) — สถาปัตยกรรม แนวทางประเมิน และเหตุผลด้านการออกแบบ
@@ -185,7 +198,7 @@ thai-anti-scam-ai/
 | ขอบเขต | ความสามารถ |
 | --- | --- |
 | ปัจจุบัน | Engine V0.1 สำหรับข้อความเดียว พร้อมผล Regression ในเครื่องและ Reference Baseline |
-| งาน V0.1 ถัดไป | ประเมิน Engine บน Development Set ด้วย Evaluator เดิม |
+| งาน V0.1 ถัดไป | ทบทวนผล Development Evaluation และ Manual Response Review |
 | ระยะถัดไปตามผลทดลอง | เพิ่มความครอบคลุมของภาษาไทย ศึกษาบริบทและ Session Memory แล้วพัฒนาการประเมินความเสี่ยงและการทดสอบอิสระ |
 
 ลำดับการเพิ่มความสามารถปรับได้ตามผลการทดลองใน [Adaptive Roadmap](DESIGN.md)
