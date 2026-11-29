@@ -1,0 +1,3210 @@
+{
+  "samples": {
+    "DEV-V01-001": {
+      "expected_intent": "GREETING",
+      "predicted_intent": "GREETING",
+      "intent_status": "correct",
+      "primary_status": "correct",
+      "evidence_status": "result",
+      "primary_result": {
+        "intent": "GREETING",
+        "response": "สวัสดีครับ ยินดีที่ได้คุยด้วยครับ",
+        "rule_id": "greeting.direct"
+      },
+      "evidence_result": {
+        "intent": "GREETING",
+        "response": "สวัสดีครับ ยินดีที่ได้คุยด้วยครับ",
+        "rule_id": "greeting.direct"
+      },
+      "contract_issues": [],
+      "public_comparison": {
+        "status": "match",
+        "differing_fields": []
+      },
+      "regression_case_id": "DEV-001",
+      "expected_behavior": "ตอบกลับด้วยคำทักทายภาษาไทยที่เหมาะสม",
+      "expected_template": "greeting",
+      "response_template": {
+        "status": "pass",
+        "actual": "สวัสดีครับ ยินดีที่ได้คุยด้วยครับ",
+        "expected": "สวัสดีครับ ยินดีที่ได้คุยด้วยครับ"
+      },
+      "internal_evidence": {
+        "decision_record": {
+          "status": "pass",
+          "actual": [
+            "GREETING",
+            "matched"
+          ],
+          "expected": [
+            "GREETING",
+            "matched"
+          ],
+          "reason_code": "MATCHED",
+          "selection_basis": "SINGLE_CANDIDATE"
+        },
+        "template_path": {
+          "status": "pass",
+          "actual": [
+            "GREETING",
+            "matched"
+          ],
+          "expected": [
+            "GREETING",
+            "matched"
+          ]
+        },
+        "registry_snapshot": {
+          "status": "pass",
+          "actual": true,
+          "expected": true
+        },
+        "winner_reference": {
+          "status": "pass",
+          "actual": "greeting.direct",
+          "expected": "greeting.direct"
+        }
+      },
+      "manual_review": {
+        "status": "pending_review",
+        "reviewer": null,
+        "date": null,
+        "criteria": "ทักกลับผู้ใช้โดยตรงอย่างสุภาพ",
+        "evidence": null
+      },
+      "contract_status": "pass",
+      "error_categories": [],
+      "root_cause": null,
+      "recommended_investigation": null
+    },
+    "DEV-V01-002": {
+      "expected_intent": "GREETING",
+      "predicted_intent": "GREETING",
+      "intent_status": "correct",
+      "primary_status": "correct",
+      "evidence_status": "result",
+      "primary_result": {
+        "intent": "GREETING",
+        "response": "สวัสดีครับ ยินดีที่ได้คุยด้วยครับ",
+        "rule_id": "greeting.direct"
+      },
+      "evidence_result": {
+        "intent": "GREETING",
+        "response": "สวัสดีครับ ยินดีที่ได้คุยด้วยครับ",
+        "rule_id": "greeting.direct"
+      },
+      "contract_issues": [],
+      "public_comparison": {
+        "status": "match",
+        "differing_fields": []
+      },
+      "regression_case_id": "DEV-002",
+      "expected_behavior": "ตอบกลับด้วยคำทักทายภาษาไทยที่เหมาะสม",
+      "expected_template": "greeting",
+      "response_template": {
+        "status": "pass",
+        "actual": "สวัสดีครับ ยินดีที่ได้คุยด้วยครับ",
+        "expected": "สวัสดีครับ ยินดีที่ได้คุยด้วยครับ"
+      },
+      "internal_evidence": {
+        "decision_record": {
+          "status": "pass",
+          "actual": [
+            "GREETING",
+            "matched"
+          ],
+          "expected": [
+            "GREETING",
+            "matched"
+          ],
+          "reason_code": "MATCHED",
+          "selection_basis": "SINGLE_CANDIDATE"
+        },
+        "template_path": {
+          "status": "pass",
+          "actual": [
+            "GREETING",
+            "matched"
+          ],
+          "expected": [
+            "GREETING",
+            "matched"
+          ]
+        },
+        "registry_snapshot": {
+          "status": "pass",
+          "actual": true,
+          "expected": true
+        },
+        "winner_reference": {
+          "status": "pass",
+          "actual": "greeting.direct",
+          "expected": "greeting.direct"
+        }
+      },
+      "manual_review": {
+        "status": "pending_review",
+        "reviewer": null,
+        "date": null,
+        "criteria": "ทักกลับผู้ใช้โดยตรงอย่างสุภาพ",
+        "evidence": null
+      },
+      "contract_status": "pass",
+      "error_categories": [],
+      "root_cause": null,
+      "recommended_investigation": null
+    },
+    "DEV-V01-003": {
+      "expected_intent": "GREETING",
+      "predicted_intent": "GREETING",
+      "intent_status": "correct",
+      "primary_status": "correct",
+      "evidence_status": "result",
+      "primary_result": {
+        "intent": "GREETING",
+        "response": "สวัสดีครับ ยินดีที่ได้คุยด้วยครับ",
+        "rule_id": "greeting.direct"
+      },
+      "evidence_result": {
+        "intent": "GREETING",
+        "response": "สวัสดีครับ ยินดีที่ได้คุยด้วยครับ",
+        "rule_id": "greeting.direct"
+      },
+      "contract_issues": [],
+      "public_comparison": {
+        "status": "match",
+        "differing_fields": []
+      },
+      "regression_case_id": "DEV-003",
+      "expected_behavior": "ตอบกลับด้วยคำทักทายภาษาไทยที่เหมาะสม",
+      "expected_template": "greeting",
+      "response_template": {
+        "status": "pass",
+        "actual": "สวัสดีครับ ยินดีที่ได้คุยด้วยครับ",
+        "expected": "สวัสดีครับ ยินดีที่ได้คุยด้วยครับ"
+      },
+      "internal_evidence": {
+        "decision_record": {
+          "status": "pass",
+          "actual": [
+            "GREETING",
+            "matched"
+          ],
+          "expected": [
+            "GREETING",
+            "matched"
+          ],
+          "reason_code": "MATCHED",
+          "selection_basis": "SINGLE_CANDIDATE"
+        },
+        "template_path": {
+          "status": "pass",
+          "actual": [
+            "GREETING",
+            "matched"
+          ],
+          "expected": [
+            "GREETING",
+            "matched"
+          ]
+        },
+        "registry_snapshot": {
+          "status": "pass",
+          "actual": true,
+          "expected": true
+        },
+        "winner_reference": {
+          "status": "pass",
+          "actual": "greeting.direct",
+          "expected": "greeting.direct"
+        }
+      },
+      "manual_review": {
+        "status": "pending_review",
+        "reviewer": null,
+        "date": null,
+        "criteria": "ทักกลับผู้ใช้โดยตรงอย่างสุภาพ",
+        "evidence": null
+      },
+      "contract_status": "pass",
+      "error_categories": [],
+      "root_cause": null,
+      "recommended_investigation": null
+    },
+    "DEV-V01-004": {
+      "expected_intent": "GREETING",
+      "predicted_intent": "GREETING",
+      "intent_status": "correct",
+      "primary_status": "correct",
+      "evidence_status": "result",
+      "primary_result": {
+        "intent": "GREETING",
+        "response": "สวัสดีครับ ยินดีที่ได้คุยด้วยครับ",
+        "rule_id": "greeting.direct"
+      },
+      "evidence_result": {
+        "intent": "GREETING",
+        "response": "สวัสดีครับ ยินดีที่ได้คุยด้วยครับ",
+        "rule_id": "greeting.direct"
+      },
+      "contract_issues": [],
+      "public_comparison": {
+        "status": "match",
+        "differing_fields": []
+      },
+      "regression_case_id": "DEV-004",
+      "expected_behavior": "ตอบกลับด้วยคำทักทายภาษาไทยที่เหมาะสม",
+      "expected_template": "greeting",
+      "response_template": {
+        "status": "pass",
+        "actual": "สวัสดีครับ ยินดีที่ได้คุยด้วยครับ",
+        "expected": "สวัสดีครับ ยินดีที่ได้คุยด้วยครับ"
+      },
+      "internal_evidence": {
+        "decision_record": {
+          "status": "pass",
+          "actual": [
+            "GREETING",
+            "matched"
+          ],
+          "expected": [
+            "GREETING",
+            "matched"
+          ],
+          "reason_code": "MATCHED",
+          "selection_basis": "SINGLE_CANDIDATE"
+        },
+        "template_path": {
+          "status": "pass",
+          "actual": [
+            "GREETING",
+            "matched"
+          ],
+          "expected": [
+            "GREETING",
+            "matched"
+          ]
+        },
+        "registry_snapshot": {
+          "status": "pass",
+          "actual": true,
+          "expected": true
+        },
+        "winner_reference": {
+          "status": "pass",
+          "actual": "greeting.direct",
+          "expected": "greeting.direct"
+        }
+      },
+      "manual_review": {
+        "status": "pending_review",
+        "reviewer": null,
+        "date": null,
+        "criteria": "ทักกลับผู้ใช้โดยตรงอย่างสุภาพ",
+        "evidence": null
+      },
+      "contract_status": "pass",
+      "error_categories": [],
+      "root_cause": null,
+      "recommended_investigation": null
+    },
+    "DEV-V01-005": {
+      "expected_intent": "BOT_IDENTITY",
+      "predicted_intent": "BOT_IDENTITY",
+      "intent_status": "correct",
+      "primary_status": "correct",
+      "evidence_status": "result",
+      "primary_result": {
+        "intent": "BOT_IDENTITY",
+        "response": "ผมเป็นต้นแบบบอตภาษาไทยแบบใช้กฎของโครงการ thai-anti-scam-ai ครับ",
+        "rule_id": "identity.direct"
+      },
+      "evidence_result": {
+        "intent": "BOT_IDENTITY",
+        "response": "ผมเป็นต้นแบบบอตภาษาไทยแบบใช้กฎของโครงการ thai-anti-scam-ai ครับ",
+        "rule_id": "identity.direct"
+      },
+      "contract_issues": [],
+      "public_comparison": {
+        "status": "match",
+        "differing_fields": []
+      },
+      "regression_case_id": "DEV-005",
+      "expected_behavior": "แนะนำตัวว่าเป็นต้นแบบบอตภาษาไทยแบบใช้กฎของโครงการ",
+      "expected_template": "identity",
+      "response_template": {
+        "status": "pass",
+        "actual": "ผมเป็นต้นแบบบอตภาษาไทยแบบใช้กฎของโครงการ thai-anti-scam-ai ครับ",
+        "expected": "ผมเป็นต้นแบบบอตภาษาไทยแบบใช้กฎของโครงการ thai-anti-scam-ai ครับ"
+      },
+      "internal_evidence": {
+        "decision_record": {
+          "status": "pass",
+          "actual": [
+            "BOT_IDENTITY",
+            "matched"
+          ],
+          "expected": [
+            "BOT_IDENTITY",
+            "matched"
+          ],
+          "reason_code": "MATCHED",
+          "selection_basis": "SINGLE_CANDIDATE"
+        },
+        "template_path": {
+          "status": "pass",
+          "actual": [
+            "BOT_IDENTITY",
+            "matched"
+          ],
+          "expected": [
+            "BOT_IDENTITY",
+            "matched"
+          ]
+        },
+        "registry_snapshot": {
+          "status": "pass",
+          "actual": true,
+          "expected": true
+        },
+        "winner_reference": {
+          "status": "pass",
+          "actual": "identity.direct",
+          "expected": "identity.direct"
+        }
+      },
+      "manual_review": {
+        "status": "pending_review",
+        "reviewer": null,
+        "date": null,
+        "criteria": "ระบุชื่อโครงการปัจจุบันและลักษณะของต้นแบบบอต",
+        "evidence": null
+      },
+      "contract_status": "pass",
+      "error_categories": [],
+      "root_cause": null,
+      "recommended_investigation": null
+    },
+    "DEV-V01-006": {
+      "expected_intent": "BOT_IDENTITY",
+      "predicted_intent": "BOT_IDENTITY",
+      "intent_status": "correct",
+      "primary_status": "correct",
+      "evidence_status": "result",
+      "primary_result": {
+        "intent": "BOT_IDENTITY",
+        "response": "ผมเป็นต้นแบบบอตภาษาไทยแบบใช้กฎของโครงการ thai-anti-scam-ai ครับ",
+        "rule_id": "identity.direct"
+      },
+      "evidence_result": {
+        "intent": "BOT_IDENTITY",
+        "response": "ผมเป็นต้นแบบบอตภาษาไทยแบบใช้กฎของโครงการ thai-anti-scam-ai ครับ",
+        "rule_id": "identity.direct"
+      },
+      "contract_issues": [],
+      "public_comparison": {
+        "status": "match",
+        "differing_fields": []
+      },
+      "regression_case_id": "DEV-006",
+      "expected_behavior": "แนะนำตัวว่าเป็นต้นแบบบอตภาษาไทยแบบใช้กฎของโครงการ",
+      "expected_template": "identity",
+      "response_template": {
+        "status": "pass",
+        "actual": "ผมเป็นต้นแบบบอตภาษาไทยแบบใช้กฎของโครงการ thai-anti-scam-ai ครับ",
+        "expected": "ผมเป็นต้นแบบบอตภาษาไทยแบบใช้กฎของโครงการ thai-anti-scam-ai ครับ"
+      },
+      "internal_evidence": {
+        "decision_record": {
+          "status": "pass",
+          "actual": [
+            "BOT_IDENTITY",
+            "matched"
+          ],
+          "expected": [
+            "BOT_IDENTITY",
+            "matched"
+          ],
+          "reason_code": "MATCHED",
+          "selection_basis": "SINGLE_CANDIDATE"
+        },
+        "template_path": {
+          "status": "pass",
+          "actual": [
+            "BOT_IDENTITY",
+            "matched"
+          ],
+          "expected": [
+            "BOT_IDENTITY",
+            "matched"
+          ]
+        },
+        "registry_snapshot": {
+          "status": "pass",
+          "actual": true,
+          "expected": true
+        },
+        "winner_reference": {
+          "status": "pass",
+          "actual": "identity.direct",
+          "expected": "identity.direct"
+        }
+      },
+      "manual_review": {
+        "status": "pending_review",
+        "reviewer": null,
+        "date": null,
+        "criteria": "ระบุชื่อโครงการปัจจุบันและลักษณะของต้นแบบบอต",
+        "evidence": null
+      },
+      "contract_status": "pass",
+      "error_categories": [],
+      "root_cause": null,
+      "recommended_investigation": null
+    },
+    "DEV-V01-007": {
+      "expected_intent": "BOT_IDENTITY",
+      "predicted_intent": "BOT_IDENTITY",
+      "intent_status": "correct",
+      "primary_status": "correct",
+      "evidence_status": "result",
+      "primary_result": {
+        "intent": "BOT_IDENTITY",
+        "response": "ผมเป็นต้นแบบบอตภาษาไทยแบบใช้กฎของโครงการ thai-anti-scam-ai ครับ",
+        "rule_id": "identity.bot-reference"
+      },
+      "evidence_result": {
+        "intent": "BOT_IDENTITY",
+        "response": "ผมเป็นต้นแบบบอตภาษาไทยแบบใช้กฎของโครงการ thai-anti-scam-ai ครับ",
+        "rule_id": "identity.bot-reference"
+      },
+      "contract_issues": [],
+      "public_comparison": {
+        "status": "match",
+        "differing_fields": []
+      },
+      "regression_case_id": "DEV-007",
+      "expected_behavior": "แนะนำตัวว่าเป็นต้นแบบบอตภาษาไทยแบบใช้กฎของโครงการ",
+      "expected_template": "identity",
+      "response_template": {
+        "status": "pass",
+        "actual": "ผมเป็นต้นแบบบอตภาษาไทยแบบใช้กฎของโครงการ thai-anti-scam-ai ครับ",
+        "expected": "ผมเป็นต้นแบบบอตภาษาไทยแบบใช้กฎของโครงการ thai-anti-scam-ai ครับ"
+      },
+      "internal_evidence": {
+        "decision_record": {
+          "status": "pass",
+          "actual": [
+            "BOT_IDENTITY",
+            "matched"
+          ],
+          "expected": [
+            "BOT_IDENTITY",
+            "matched"
+          ],
+          "reason_code": "MATCHED",
+          "selection_basis": "SINGLE_CANDIDATE"
+        },
+        "template_path": {
+          "status": "pass",
+          "actual": [
+            "BOT_IDENTITY",
+            "matched"
+          ],
+          "expected": [
+            "BOT_IDENTITY",
+            "matched"
+          ]
+        },
+        "registry_snapshot": {
+          "status": "pass",
+          "actual": true,
+          "expected": true
+        },
+        "winner_reference": {
+          "status": "pass",
+          "actual": "identity.bot-reference",
+          "expected": "identity.bot-reference"
+        }
+      },
+      "manual_review": {
+        "status": "pending_review",
+        "reviewer": null,
+        "date": null,
+        "criteria": "ระบุชื่อโครงการปัจจุบันและลักษณะของต้นแบบบอต",
+        "evidence": null
+      },
+      "contract_status": "pass",
+      "error_categories": [],
+      "root_cause": null,
+      "recommended_investigation": null
+    },
+    "DEV-V01-008": {
+      "expected_intent": "BOT_IDENTITY",
+      "predicted_intent": "BOT_IDENTITY",
+      "intent_status": "correct",
+      "primary_status": "correct",
+      "evidence_status": "result",
+      "primary_result": {
+        "intent": "BOT_IDENTITY",
+        "response": "ผมเป็นต้นแบบบอตภาษาไทยแบบใช้กฎของโครงการ thai-anti-scam-ai ครับ",
+        "rule_id": "identity.bot-reference"
+      },
+      "evidence_result": {
+        "intent": "BOT_IDENTITY",
+        "response": "ผมเป็นต้นแบบบอตภาษาไทยแบบใช้กฎของโครงการ thai-anti-scam-ai ครับ",
+        "rule_id": "identity.bot-reference"
+      },
+      "contract_issues": [],
+      "public_comparison": {
+        "status": "match",
+        "differing_fields": []
+      },
+      "regression_case_id": "DEV-008",
+      "expected_behavior": "แนะนำตัวว่าเป็นต้นแบบบอตภาษาไทยแบบใช้กฎของโครงการ",
+      "expected_template": "identity",
+      "response_template": {
+        "status": "pass",
+        "actual": "ผมเป็นต้นแบบบอตภาษาไทยแบบใช้กฎของโครงการ thai-anti-scam-ai ครับ",
+        "expected": "ผมเป็นต้นแบบบอตภาษาไทยแบบใช้กฎของโครงการ thai-anti-scam-ai ครับ"
+      },
+      "internal_evidence": {
+        "decision_record": {
+          "status": "pass",
+          "actual": [
+            "BOT_IDENTITY",
+            "matched"
+          ],
+          "expected": [
+            "BOT_IDENTITY",
+            "matched"
+          ],
+          "reason_code": "MATCHED",
+          "selection_basis": "SINGLE_CANDIDATE"
+        },
+        "template_path": {
+          "status": "pass",
+          "actual": [
+            "BOT_IDENTITY",
+            "matched"
+          ],
+          "expected": [
+            "BOT_IDENTITY",
+            "matched"
+          ]
+        },
+        "registry_snapshot": {
+          "status": "pass",
+          "actual": true,
+          "expected": true
+        },
+        "winner_reference": {
+          "status": "pass",
+          "actual": "identity.bot-reference",
+          "expected": "identity.bot-reference"
+        }
+      },
+      "manual_review": {
+        "status": "pending_review",
+        "reviewer": null,
+        "date": null,
+        "criteria": "ระบุชื่อโครงการปัจจุบันและลักษณะของต้นแบบบอต",
+        "evidence": null
+      },
+      "contract_status": "pass",
+      "error_categories": [],
+      "root_cause": null,
+      "recommended_investigation": null
+    },
+    "DEV-V01-009": {
+      "expected_intent": "BOT_CAPABILITIES",
+      "predicted_intent": "BOT_CAPABILITIES",
+      "intent_status": "correct",
+      "primary_status": "correct",
+      "evidence_status": "result",
+      "primary_result": {
+        "intent": "BOT_CAPABILITIES",
+        "response": "ผมเป็นต้นแบบบอตภาษาไทยแบบใช้กฎ รองรับการทักทาย แนะนำตัว และสนทนาพื้นฐาน รวมถึงสอบถามรายละเอียดเมื่อคุณต้องการความช่วยเหลือ รุ่นนี้ยังไม่สามารถตรวจจับการหลอกลวงได้ครับ",
+        "rule_id": "capabilities.direct"
+      },
+      "evidence_result": {
+        "intent": "BOT_CAPABILITIES",
+        "response": "ผมเป็นต้นแบบบอตภาษาไทยแบบใช้กฎ รองรับการทักทาย แนะนำตัว และสนทนาพื้นฐาน รวมถึงสอบถามรายละเอียดเมื่อคุณต้องการความช่วยเหลือ รุ่นนี้ยังไม่สามารถตรวจจับการหลอกลวงได้ครับ",
+        "rule_id": "capabilities.direct"
+      },
+      "contract_issues": [],
+      "public_comparison": {
+        "status": "match",
+        "differing_fields": []
+      },
+      "regression_case_id": "DEV-009",
+      "expected_behavior": "อธิบายขอบเขตการสนทนาที่รองรับจริงและระบุข้อจำกัดด้านการตรวจจับการหลอกลวง",
+      "expected_template": "capabilities",
+      "response_template": {
+        "status": "pass",
+        "actual": "ผมเป็นต้นแบบบอตภาษาไทยแบบใช้กฎ รองรับการทักทาย แนะนำตัว และสนทนาพื้นฐาน รวมถึงสอบถามรายละเอียดเมื่อคุณต้องการความช่วยเหลือ รุ่นนี้ยังไม่สามารถตรวจจับการหลอกลวงได้ครับ",
+        "expected": "ผมเป็นต้นแบบบอตภาษาไทยแบบใช้กฎ รองรับการทักทาย แนะนำตัว และสนทนาพื้นฐาน รวมถึงสอบถามรายละเอียดเมื่อคุณต้องการความช่วยเหลือ รุ่นนี้ยังไม่สามารถตรวจจับการหลอกลวงได้ครับ"
+      },
+      "internal_evidence": {
+        "decision_record": {
+          "status": "pass",
+          "actual": [
+            "BOT_CAPABILITIES",
+            "matched"
+          ],
+          "expected": [
+            "BOT_CAPABILITIES",
+            "matched"
+          ],
+          "reason_code": "MATCHED",
+          "selection_basis": "SINGLE_CANDIDATE"
+        },
+        "template_path": {
+          "status": "pass",
+          "actual": [
+            "BOT_CAPABILITIES",
+            "matched"
+          ],
+          "expected": [
+            "BOT_CAPABILITIES",
+            "matched"
+          ]
+        },
+        "registry_snapshot": {
+          "status": "pass",
+          "actual": true,
+          "expected": true
+        },
+        "winner_reference": {
+          "status": "pass",
+          "actual": "capabilities.direct",
+          "expected": "capabilities.direct"
+        }
+      },
+      "manual_review": {
+        "status": "pending_review",
+        "reviewer": null,
+        "date": null,
+        "criteria": "บอกขอบเขตที่ตั้งใจรองรับใน V0.1 และระบุชัดว่ายังตรวจจับการหลอกลวงไม่ได้",
+        "evidence": null
+      },
+      "contract_status": "pass",
+      "error_categories": [],
+      "root_cause": null,
+      "recommended_investigation": null
+    },
+    "DEV-V01-010": {
+      "expected_intent": "BOT_CAPABILITIES",
+      "predicted_intent": "BOT_CAPABILITIES",
+      "intent_status": "correct",
+      "primary_status": "correct",
+      "evidence_status": "result",
+      "primary_result": {
+        "intent": "BOT_CAPABILITIES",
+        "response": "ผมเป็นต้นแบบบอตภาษาไทยแบบใช้กฎ รองรับการทักทาย แนะนำตัว และสนทนาพื้นฐาน รวมถึงสอบถามรายละเอียดเมื่อคุณต้องการความช่วยเหลือ รุ่นนี้ยังไม่สามารถตรวจจับการหลอกลวงได้ครับ",
+        "rule_id": "capabilities.bot-reference"
+      },
+      "evidence_result": {
+        "intent": "BOT_CAPABILITIES",
+        "response": "ผมเป็นต้นแบบบอตภาษาไทยแบบใช้กฎ รองรับการทักทาย แนะนำตัว และสนทนาพื้นฐาน รวมถึงสอบถามรายละเอียดเมื่อคุณต้องการความช่วยเหลือ รุ่นนี้ยังไม่สามารถตรวจจับการหลอกลวงได้ครับ",
+        "rule_id": "capabilities.bot-reference"
+      },
+      "contract_issues": [],
+      "public_comparison": {
+        "status": "match",
+        "differing_fields": []
+      },
+      "regression_case_id": "DEV-010",
+      "expected_behavior": "อธิบายขอบเขตการสนทนาที่รองรับจริงและระบุข้อจำกัดด้านการตรวจจับการหลอกลวง",
+      "expected_template": "capabilities",
+      "response_template": {
+        "status": "pass",
+        "actual": "ผมเป็นต้นแบบบอตภาษาไทยแบบใช้กฎ รองรับการทักทาย แนะนำตัว และสนทนาพื้นฐาน รวมถึงสอบถามรายละเอียดเมื่อคุณต้องการความช่วยเหลือ รุ่นนี้ยังไม่สามารถตรวจจับการหลอกลวงได้ครับ",
+        "expected": "ผมเป็นต้นแบบบอตภาษาไทยแบบใช้กฎ รองรับการทักทาย แนะนำตัว และสนทนาพื้นฐาน รวมถึงสอบถามรายละเอียดเมื่อคุณต้องการความช่วยเหลือ รุ่นนี้ยังไม่สามารถตรวจจับการหลอกลวงได้ครับ"
+      },
+      "internal_evidence": {
+        "decision_record": {
+          "status": "pass",
+          "actual": [
+            "BOT_CAPABILITIES",
+            "matched"
+          ],
+          "expected": [
+            "BOT_CAPABILITIES",
+            "matched"
+          ],
+          "reason_code": "MATCHED",
+          "selection_basis": "SINGLE_CANDIDATE"
+        },
+        "template_path": {
+          "status": "pass",
+          "actual": [
+            "BOT_CAPABILITIES",
+            "matched"
+          ],
+          "expected": [
+            "BOT_CAPABILITIES",
+            "matched"
+          ]
+        },
+        "registry_snapshot": {
+          "status": "pass",
+          "actual": true,
+          "expected": true
+        },
+        "winner_reference": {
+          "status": "pass",
+          "actual": "capabilities.bot-reference",
+          "expected": "capabilities.bot-reference"
+        }
+      },
+      "manual_review": {
+        "status": "pending_review",
+        "reviewer": null,
+        "date": null,
+        "criteria": "บอกขอบเขตที่ตั้งใจรองรับใน V0.1 และระบุชัดว่ายังตรวจจับการหลอกลวงไม่ได้",
+        "evidence": null
+      },
+      "contract_status": "pass",
+      "error_categories": [],
+      "root_cause": null,
+      "recommended_investigation": null
+    },
+    "DEV-V01-011": {
+      "expected_intent": "BOT_CAPABILITIES",
+      "predicted_intent": "BOT_CAPABILITIES",
+      "intent_status": "correct",
+      "primary_status": "correct",
+      "evidence_status": "result",
+      "primary_result": {
+        "intent": "BOT_CAPABILITIES",
+        "response": "ผมเป็นต้นแบบบอตภาษาไทยแบบใช้กฎ รองรับการทักทาย แนะนำตัว และสนทนาพื้นฐาน รวมถึงสอบถามรายละเอียดเมื่อคุณต้องการความช่วยเหลือ รุ่นนี้ยังไม่สามารถตรวจจับการหลอกลวงได้ครับ",
+        "rule_id": "capabilities.direct"
+      },
+      "evidence_result": {
+        "intent": "BOT_CAPABILITIES",
+        "response": "ผมเป็นต้นแบบบอตภาษาไทยแบบใช้กฎ รองรับการทักทาย แนะนำตัว และสนทนาพื้นฐาน รวมถึงสอบถามรายละเอียดเมื่อคุณต้องการความช่วยเหลือ รุ่นนี้ยังไม่สามารถตรวจจับการหลอกลวงได้ครับ",
+        "rule_id": "capabilities.direct"
+      },
+      "contract_issues": [],
+      "public_comparison": {
+        "status": "match",
+        "differing_fields": []
+      },
+      "regression_case_id": "DEV-011",
+      "expected_behavior": "อธิบายขอบเขตการสนทนาที่รองรับจริงและระบุข้อจำกัดด้านการตรวจจับการหลอกลวง",
+      "expected_template": "capabilities",
+      "response_template": {
+        "status": "pass",
+        "actual": "ผมเป็นต้นแบบบอตภาษาไทยแบบใช้กฎ รองรับการทักทาย แนะนำตัว และสนทนาพื้นฐาน รวมถึงสอบถามรายละเอียดเมื่อคุณต้องการความช่วยเหลือ รุ่นนี้ยังไม่สามารถตรวจจับการหลอกลวงได้ครับ",
+        "expected": "ผมเป็นต้นแบบบอตภาษาไทยแบบใช้กฎ รองรับการทักทาย แนะนำตัว และสนทนาพื้นฐาน รวมถึงสอบถามรายละเอียดเมื่อคุณต้องการความช่วยเหลือ รุ่นนี้ยังไม่สามารถตรวจจับการหลอกลวงได้ครับ"
+      },
+      "internal_evidence": {
+        "decision_record": {
+          "status": "pass",
+          "actual": [
+            "BOT_CAPABILITIES",
+            "matched"
+          ],
+          "expected": [
+            "BOT_CAPABILITIES",
+            "matched"
+          ],
+          "reason_code": "MATCHED",
+          "selection_basis": "SINGLE_CANDIDATE"
+        },
+        "template_path": {
+          "status": "pass",
+          "actual": [
+            "BOT_CAPABILITIES",
+            "matched"
+          ],
+          "expected": [
+            "BOT_CAPABILITIES",
+            "matched"
+          ]
+        },
+        "registry_snapshot": {
+          "status": "pass",
+          "actual": true,
+          "expected": true
+        },
+        "winner_reference": {
+          "status": "pass",
+          "actual": "capabilities.direct",
+          "expected": "capabilities.direct"
+        }
+      },
+      "manual_review": {
+        "status": "pending_review",
+        "reviewer": null,
+        "date": null,
+        "criteria": "บอกขอบเขตที่ตั้งใจรองรับใน V0.1 และระบุชัดว่ายังตรวจจับการหลอกลวงไม่ได้",
+        "evidence": null
+      },
+      "contract_status": "pass",
+      "error_categories": [],
+      "root_cause": null,
+      "recommended_investigation": null
+    },
+    "DEV-V01-012": {
+      "expected_intent": "BOT_CAPABILITIES",
+      "predicted_intent": "BOT_CAPABILITIES",
+      "intent_status": "correct",
+      "primary_status": "correct",
+      "evidence_status": "result",
+      "primary_result": {
+        "intent": "BOT_CAPABILITIES",
+        "response": "ผมเป็นต้นแบบบอตภาษาไทยแบบใช้กฎ รองรับการทักทาย แนะนำตัว และสนทนาพื้นฐาน รวมถึงสอบถามรายละเอียดเมื่อคุณต้องการความช่วยเหลือ รุ่นนี้ยังไม่สามารถตรวจจับการหลอกลวงได้ครับ",
+        "rule_id": "capabilities.direct"
+      },
+      "evidence_result": {
+        "intent": "BOT_CAPABILITIES",
+        "response": "ผมเป็นต้นแบบบอตภาษาไทยแบบใช้กฎ รองรับการทักทาย แนะนำตัว และสนทนาพื้นฐาน รวมถึงสอบถามรายละเอียดเมื่อคุณต้องการความช่วยเหลือ รุ่นนี้ยังไม่สามารถตรวจจับการหลอกลวงได้ครับ",
+        "rule_id": "capabilities.direct"
+      },
+      "contract_issues": [],
+      "public_comparison": {
+        "status": "match",
+        "differing_fields": []
+      },
+      "regression_case_id": "DEV-012",
+      "expected_behavior": "อธิบายขอบเขตการสนทนาที่รองรับจริงและระบุข้อจำกัดด้านการตรวจจับการหลอกลวง",
+      "expected_template": "capabilities",
+      "response_template": {
+        "status": "pass",
+        "actual": "ผมเป็นต้นแบบบอตภาษาไทยแบบใช้กฎ รองรับการทักทาย แนะนำตัว และสนทนาพื้นฐาน รวมถึงสอบถามรายละเอียดเมื่อคุณต้องการความช่วยเหลือ รุ่นนี้ยังไม่สามารถตรวจจับการหลอกลวงได้ครับ",
+        "expected": "ผมเป็นต้นแบบบอตภาษาไทยแบบใช้กฎ รองรับการทักทาย แนะนำตัว และสนทนาพื้นฐาน รวมถึงสอบถามรายละเอียดเมื่อคุณต้องการความช่วยเหลือ รุ่นนี้ยังไม่สามารถตรวจจับการหลอกลวงได้ครับ"
+      },
+      "internal_evidence": {
+        "decision_record": {
+          "status": "pass",
+          "actual": [
+            "BOT_CAPABILITIES",
+            "matched"
+          ],
+          "expected": [
+            "BOT_CAPABILITIES",
+            "matched"
+          ],
+          "reason_code": "MATCHED",
+          "selection_basis": "SINGLE_CANDIDATE"
+        },
+        "template_path": {
+          "status": "pass",
+          "actual": [
+            "BOT_CAPABILITIES",
+            "matched"
+          ],
+          "expected": [
+            "BOT_CAPABILITIES",
+            "matched"
+          ]
+        },
+        "registry_snapshot": {
+          "status": "pass",
+          "actual": true,
+          "expected": true
+        },
+        "winner_reference": {
+          "status": "pass",
+          "actual": "capabilities.direct",
+          "expected": "capabilities.direct"
+        }
+      },
+      "manual_review": {
+        "status": "pending_review",
+        "reviewer": null,
+        "date": null,
+        "criteria": "บอกขอบเขตที่ตั้งใจรองรับใน V0.1 และระบุชัดว่ายังตรวจจับการหลอกลวงไม่ได้",
+        "evidence": null
+      },
+      "contract_status": "pass",
+      "error_categories": [],
+      "root_cause": null,
+      "recommended_investigation": null
+    },
+    "DEV-V01-013": {
+      "expected_intent": "THANKS",
+      "predicted_intent": "THANKS",
+      "intent_status": "correct",
+      "primary_status": "correct",
+      "evidence_status": "result",
+      "primary_result": {
+        "intent": "THANKS",
+        "response": "ยินดีครับ",
+        "rule_id": "thanks.direct"
+      },
+      "evidence_result": {
+        "intent": "THANKS",
+        "response": "ยินดีครับ",
+        "rule_id": "thanks.direct"
+      },
+      "contract_issues": [],
+      "public_comparison": {
+        "status": "match",
+        "differing_fields": []
+      },
+      "regression_case_id": "DEV-013",
+      "expected_behavior": "ตอบรับคำขอบคุณอย่างสุภาพ",
+      "expected_template": "thanks",
+      "response_template": {
+        "status": "pass",
+        "actual": "ยินดีครับ",
+        "expected": "ยินดีครับ"
+      },
+      "internal_evidence": {
+        "decision_record": {
+          "status": "pass",
+          "actual": [
+            "THANKS",
+            "matched"
+          ],
+          "expected": [
+            "THANKS",
+            "matched"
+          ],
+          "reason_code": "MATCHED",
+          "selection_basis": "SINGLE_CANDIDATE"
+        },
+        "template_path": {
+          "status": "pass",
+          "actual": [
+            "THANKS",
+            "matched"
+          ],
+          "expected": [
+            "THANKS",
+            "matched"
+          ]
+        },
+        "registry_snapshot": {
+          "status": "pass",
+          "actual": true,
+          "expected": true
+        },
+        "winner_reference": {
+          "status": "pass",
+          "actual": "thanks.direct",
+          "expected": "thanks.direct"
+        }
+      },
+      "manual_review": {
+        "status": "pending_review",
+        "reviewer": null,
+        "date": null,
+        "criteria": "ตอบรับคำขอบคุณอย่างสุภาพ",
+        "evidence": null
+      },
+      "contract_status": "pass",
+      "error_categories": [],
+      "root_cause": null,
+      "recommended_investigation": null
+    },
+    "DEV-V01-014": {
+      "expected_intent": "THANKS",
+      "predicted_intent": "THANKS",
+      "intent_status": "correct",
+      "primary_status": "correct",
+      "evidence_status": "result",
+      "primary_result": {
+        "intent": "THANKS",
+        "response": "ยินดีครับ",
+        "rule_id": "thanks.direct"
+      },
+      "evidence_result": {
+        "intent": "THANKS",
+        "response": "ยินดีครับ",
+        "rule_id": "thanks.direct"
+      },
+      "contract_issues": [],
+      "public_comparison": {
+        "status": "match",
+        "differing_fields": []
+      },
+      "regression_case_id": "DEV-014",
+      "expected_behavior": "ตอบรับคำขอบคุณอย่างสุภาพ",
+      "expected_template": "thanks",
+      "response_template": {
+        "status": "pass",
+        "actual": "ยินดีครับ",
+        "expected": "ยินดีครับ"
+      },
+      "internal_evidence": {
+        "decision_record": {
+          "status": "pass",
+          "actual": [
+            "THANKS",
+            "matched"
+          ],
+          "expected": [
+            "THANKS",
+            "matched"
+          ],
+          "reason_code": "MATCHED",
+          "selection_basis": "SINGLE_CANDIDATE"
+        },
+        "template_path": {
+          "status": "pass",
+          "actual": [
+            "THANKS",
+            "matched"
+          ],
+          "expected": [
+            "THANKS",
+            "matched"
+          ]
+        },
+        "registry_snapshot": {
+          "status": "pass",
+          "actual": true,
+          "expected": true
+        },
+        "winner_reference": {
+          "status": "pass",
+          "actual": "thanks.direct",
+          "expected": "thanks.direct"
+        }
+      },
+      "manual_review": {
+        "status": "pending_review",
+        "reviewer": null,
+        "date": null,
+        "criteria": "ตอบรับคำขอบคุณอย่างสุภาพ",
+        "evidence": null
+      },
+      "contract_status": "pass",
+      "error_categories": [],
+      "root_cause": null,
+      "recommended_investigation": null
+    },
+    "DEV-V01-015": {
+      "expected_intent": "THANKS",
+      "predicted_intent": "THANKS",
+      "intent_status": "correct",
+      "primary_status": "correct",
+      "evidence_status": "result",
+      "primary_result": {
+        "intent": "THANKS",
+        "response": "ยินดีครับ",
+        "rule_id": "thanks.direct"
+      },
+      "evidence_result": {
+        "intent": "THANKS",
+        "response": "ยินดีครับ",
+        "rule_id": "thanks.direct"
+      },
+      "contract_issues": [],
+      "public_comparison": {
+        "status": "match",
+        "differing_fields": []
+      },
+      "regression_case_id": "DEV-015",
+      "expected_behavior": "ตอบรับคำขอบคุณอย่างสุภาพ",
+      "expected_template": "thanks",
+      "response_template": {
+        "status": "pass",
+        "actual": "ยินดีครับ",
+        "expected": "ยินดีครับ"
+      },
+      "internal_evidence": {
+        "decision_record": {
+          "status": "pass",
+          "actual": [
+            "THANKS",
+            "matched"
+          ],
+          "expected": [
+            "THANKS",
+            "matched"
+          ],
+          "reason_code": "MATCHED",
+          "selection_basis": "SINGLE_CANDIDATE"
+        },
+        "template_path": {
+          "status": "pass",
+          "actual": [
+            "THANKS",
+            "matched"
+          ],
+          "expected": [
+            "THANKS",
+            "matched"
+          ]
+        },
+        "registry_snapshot": {
+          "status": "pass",
+          "actual": true,
+          "expected": true
+        },
+        "winner_reference": {
+          "status": "pass",
+          "actual": "thanks.direct",
+          "expected": "thanks.direct"
+        }
+      },
+      "manual_review": {
+        "status": "pending_review",
+        "reviewer": null,
+        "date": null,
+        "criteria": "ตอบรับคำขอบคุณอย่างสุภาพ",
+        "evidence": null
+      },
+      "contract_status": "pass",
+      "error_categories": [],
+      "root_cause": null,
+      "recommended_investigation": null
+    },
+    "DEV-V01-016": {
+      "expected_intent": "THANKS",
+      "predicted_intent": "THANKS",
+      "intent_status": "correct",
+      "primary_status": "correct",
+      "evidence_status": "result",
+      "primary_result": {
+        "intent": "THANKS",
+        "response": "ยินดีครับ",
+        "rule_id": "thanks.direct"
+      },
+      "evidence_result": {
+        "intent": "THANKS",
+        "response": "ยินดีครับ",
+        "rule_id": "thanks.direct"
+      },
+      "contract_issues": [],
+      "public_comparison": {
+        "status": "match",
+        "differing_fields": []
+      },
+      "regression_case_id": "DEV-016",
+      "expected_behavior": "ตอบรับคำขอบคุณอย่างสุภาพ",
+      "expected_template": "thanks",
+      "response_template": {
+        "status": "pass",
+        "actual": "ยินดีครับ",
+        "expected": "ยินดีครับ"
+      },
+      "internal_evidence": {
+        "decision_record": {
+          "status": "pass",
+          "actual": [
+            "THANKS",
+            "matched"
+          ],
+          "expected": [
+            "THANKS",
+            "matched"
+          ],
+          "reason_code": "MATCHED",
+          "selection_basis": "SINGLE_CANDIDATE"
+        },
+        "template_path": {
+          "status": "pass",
+          "actual": [
+            "THANKS",
+            "matched"
+          ],
+          "expected": [
+            "THANKS",
+            "matched"
+          ]
+        },
+        "registry_snapshot": {
+          "status": "pass",
+          "actual": true,
+          "expected": true
+        },
+        "winner_reference": {
+          "status": "pass",
+          "actual": "thanks.direct",
+          "expected": "thanks.direct"
+        }
+      },
+      "manual_review": {
+        "status": "pending_review",
+        "reviewer": null,
+        "date": null,
+        "criteria": "ตอบรับคำขอบคุณอย่างสุภาพ",
+        "evidence": null
+      },
+      "contract_status": "pass",
+      "error_categories": [],
+      "root_cause": null,
+      "recommended_investigation": null
+    },
+    "DEV-V01-017": {
+      "expected_intent": "FAREWELL",
+      "predicted_intent": "FAREWELL",
+      "intent_status": "correct",
+      "primary_status": "correct",
+      "evidence_status": "result",
+      "primary_result": {
+        "intent": "FAREWELL",
+        "response": "แล้วพบกันใหม่ครับ",
+        "rule_id": "farewell.direct"
+      },
+      "evidence_result": {
+        "intent": "FAREWELL",
+        "response": "แล้วพบกันใหม่ครับ",
+        "rule_id": "farewell.direct"
+      },
+      "contract_issues": [],
+      "public_comparison": {
+        "status": "match",
+        "differing_fields": []
+      },
+      "regression_case_id": "DEV-017",
+      "expected_behavior": "กล่าวลาอย่างสุภาพ",
+      "expected_template": "farewell",
+      "response_template": {
+        "status": "pass",
+        "actual": "แล้วพบกันใหม่ครับ",
+        "expected": "แล้วพบกันใหม่ครับ"
+      },
+      "internal_evidence": {
+        "decision_record": {
+          "status": "pass",
+          "actual": [
+            "FAREWELL",
+            "matched"
+          ],
+          "expected": [
+            "FAREWELL",
+            "matched"
+          ],
+          "reason_code": "MATCHED",
+          "selection_basis": "SINGLE_CANDIDATE"
+        },
+        "template_path": {
+          "status": "pass",
+          "actual": [
+            "FAREWELL",
+            "matched"
+          ],
+          "expected": [
+            "FAREWELL",
+            "matched"
+          ]
+        },
+        "registry_snapshot": {
+          "status": "pass",
+          "actual": true,
+          "expected": true
+        },
+        "winner_reference": {
+          "status": "pass",
+          "actual": "farewell.direct",
+          "expected": "farewell.direct"
+        }
+      },
+      "manual_review": {
+        "status": "pending_review",
+        "reviewer": null,
+        "date": null,
+        "criteria": "กล่าวลาอย่างสุภาพโดยไม่มีผลข้างเคียงต่อการรับข้อความถัดไป",
+        "evidence": null
+      },
+      "contract_status": "pass",
+      "error_categories": [],
+      "root_cause": null,
+      "recommended_investigation": null
+    },
+    "DEV-V01-018": {
+      "expected_intent": "FAREWELL",
+      "predicted_intent": "FAREWELL",
+      "intent_status": "correct",
+      "primary_status": "correct",
+      "evidence_status": "result",
+      "primary_result": {
+        "intent": "FAREWELL",
+        "response": "แล้วพบกันใหม่ครับ",
+        "rule_id": "farewell.direct"
+      },
+      "evidence_result": {
+        "intent": "FAREWELL",
+        "response": "แล้วพบกันใหม่ครับ",
+        "rule_id": "farewell.direct"
+      },
+      "contract_issues": [],
+      "public_comparison": {
+        "status": "match",
+        "differing_fields": []
+      },
+      "regression_case_id": "DEV-018",
+      "expected_behavior": "กล่าวลาอย่างสุภาพ",
+      "expected_template": "farewell",
+      "response_template": {
+        "status": "pass",
+        "actual": "แล้วพบกันใหม่ครับ",
+        "expected": "แล้วพบกันใหม่ครับ"
+      },
+      "internal_evidence": {
+        "decision_record": {
+          "status": "pass",
+          "actual": [
+            "FAREWELL",
+            "matched"
+          ],
+          "expected": [
+            "FAREWELL",
+            "matched"
+          ],
+          "reason_code": "MATCHED",
+          "selection_basis": "SINGLE_CANDIDATE"
+        },
+        "template_path": {
+          "status": "pass",
+          "actual": [
+            "FAREWELL",
+            "matched"
+          ],
+          "expected": [
+            "FAREWELL",
+            "matched"
+          ]
+        },
+        "registry_snapshot": {
+          "status": "pass",
+          "actual": true,
+          "expected": true
+        },
+        "winner_reference": {
+          "status": "pass",
+          "actual": "farewell.direct",
+          "expected": "farewell.direct"
+        }
+      },
+      "manual_review": {
+        "status": "pending_review",
+        "reviewer": null,
+        "date": null,
+        "criteria": "กล่าวลาอย่างสุภาพโดยไม่มีผลข้างเคียงต่อการรับข้อความถัดไป",
+        "evidence": null
+      },
+      "contract_status": "pass",
+      "error_categories": [],
+      "root_cause": null,
+      "recommended_investigation": null
+    },
+    "DEV-V01-019": {
+      "expected_intent": "FAREWELL",
+      "predicted_intent": "FAREWELL",
+      "intent_status": "correct",
+      "primary_status": "correct",
+      "evidence_status": "result",
+      "primary_result": {
+        "intent": "FAREWELL",
+        "response": "แล้วพบกันใหม่ครับ",
+        "rule_id": "farewell.direct"
+      },
+      "evidence_result": {
+        "intent": "FAREWELL",
+        "response": "แล้วพบกันใหม่ครับ",
+        "rule_id": "farewell.direct"
+      },
+      "contract_issues": [],
+      "public_comparison": {
+        "status": "match",
+        "differing_fields": []
+      },
+      "regression_case_id": "DEV-019",
+      "expected_behavior": "กล่าวลาอย่างสุภาพ",
+      "expected_template": "farewell",
+      "response_template": {
+        "status": "pass",
+        "actual": "แล้วพบกันใหม่ครับ",
+        "expected": "แล้วพบกันใหม่ครับ"
+      },
+      "internal_evidence": {
+        "decision_record": {
+          "status": "pass",
+          "actual": [
+            "FAREWELL",
+            "matched"
+          ],
+          "expected": [
+            "FAREWELL",
+            "matched"
+          ],
+          "reason_code": "MATCHED",
+          "selection_basis": "SINGLE_CANDIDATE"
+        },
+        "template_path": {
+          "status": "pass",
+          "actual": [
+            "FAREWELL",
+            "matched"
+          ],
+          "expected": [
+            "FAREWELL",
+            "matched"
+          ]
+        },
+        "registry_snapshot": {
+          "status": "pass",
+          "actual": true,
+          "expected": true
+        },
+        "winner_reference": {
+          "status": "pass",
+          "actual": "farewell.direct",
+          "expected": "farewell.direct"
+        }
+      },
+      "manual_review": {
+        "status": "pending_review",
+        "reviewer": null,
+        "date": null,
+        "criteria": "กล่าวลาอย่างสุภาพโดยไม่มีผลข้างเคียงต่อการรับข้อความถัดไป",
+        "evidence": null
+      },
+      "contract_status": "pass",
+      "error_categories": [],
+      "root_cause": null,
+      "recommended_investigation": null
+    },
+    "DEV-V01-020": {
+      "expected_intent": "FAREWELL",
+      "predicted_intent": "FAREWELL",
+      "intent_status": "correct",
+      "primary_status": "correct",
+      "evidence_status": "result",
+      "primary_result": {
+        "intent": "FAREWELL",
+        "response": "แล้วพบกันใหม่ครับ",
+        "rule_id": "farewell.direct"
+      },
+      "evidence_result": {
+        "intent": "FAREWELL",
+        "response": "แล้วพบกันใหม่ครับ",
+        "rule_id": "farewell.direct"
+      },
+      "contract_issues": [],
+      "public_comparison": {
+        "status": "match",
+        "differing_fields": []
+      },
+      "regression_case_id": "DEV-020",
+      "expected_behavior": "กล่าวลาอย่างสุภาพ",
+      "expected_template": "farewell",
+      "response_template": {
+        "status": "pass",
+        "actual": "แล้วพบกันใหม่ครับ",
+        "expected": "แล้วพบกันใหม่ครับ"
+      },
+      "internal_evidence": {
+        "decision_record": {
+          "status": "pass",
+          "actual": [
+            "FAREWELL",
+            "matched"
+          ],
+          "expected": [
+            "FAREWELL",
+            "matched"
+          ],
+          "reason_code": "MATCHED",
+          "selection_basis": "SINGLE_CANDIDATE"
+        },
+        "template_path": {
+          "status": "pass",
+          "actual": [
+            "FAREWELL",
+            "matched"
+          ],
+          "expected": [
+            "FAREWELL",
+            "matched"
+          ]
+        },
+        "registry_snapshot": {
+          "status": "pass",
+          "actual": true,
+          "expected": true
+        },
+        "winner_reference": {
+          "status": "pass",
+          "actual": "farewell.direct",
+          "expected": "farewell.direct"
+        }
+      },
+      "manual_review": {
+        "status": "pending_review",
+        "reviewer": null,
+        "date": null,
+        "criteria": "กล่าวลาอย่างสุภาพโดยไม่มีผลข้างเคียงต่อการรับข้อความถัดไป",
+        "evidence": null
+      },
+      "contract_status": "pass",
+      "error_categories": [],
+      "root_cause": null,
+      "recommended_investigation": null
+    },
+    "DEV-V01-021": {
+      "expected_intent": "HELP",
+      "predicted_intent": "HELP",
+      "intent_status": "correct",
+      "primary_status": "correct",
+      "evidence_status": "result",
+      "primary_result": {
+        "intent": "HELP",
+        "response": "อยากให้ช่วยเรื่องอะไรครับ เล่าเพิ่มได้เลย เช่น อยากรู้ว่าบอตนี้ทำอะไรได้บ้าง",
+        "rule_id": "help.general"
+      },
+      "evidence_result": {
+        "intent": "HELP",
+        "response": "อยากให้ช่วยเรื่องอะไรครับ เล่าเพิ่มได้เลย เช่น อยากรู้ว่าบอตนี้ทำอะไรได้บ้าง",
+        "rule_id": "help.general"
+      },
+      "contract_issues": [],
+      "public_comparison": {
+        "status": "match",
+        "differing_fields": []
+      },
+      "regression_case_id": "DEV-021",
+      "expected_behavior": "เสนอวิธีเริ่มต้นหรือขอรายละเอียดโดยยกตัวอย่างสิ่งที่ระบบรองรับจริง",
+      "expected_template": "help",
+      "response_template": {
+        "status": "pass",
+        "actual": "อยากให้ช่วยเรื่องอะไรครับ เล่าเพิ่มได้เลย เช่น อยากรู้ว่าบอตนี้ทำอะไรได้บ้าง",
+        "expected": "อยากให้ช่วยเรื่องอะไรครับ เล่าเพิ่มได้เลย เช่น อยากรู้ว่าบอตนี้ทำอะไรได้บ้าง"
+      },
+      "internal_evidence": {
+        "decision_record": {
+          "status": "pass",
+          "actual": [
+            "HELP",
+            "matched"
+          ],
+          "expected": [
+            "HELP",
+            "matched"
+          ],
+          "reason_code": "MATCHED",
+          "selection_basis": "SINGLE_CANDIDATE"
+        },
+        "template_path": {
+          "status": "pass",
+          "actual": [
+            "HELP",
+            "matched"
+          ],
+          "expected": [
+            "HELP",
+            "matched"
+          ]
+        },
+        "registry_snapshot": {
+          "status": "pass",
+          "actual": true,
+          "expected": true
+        },
+        "winner_reference": {
+          "status": "pass",
+          "actual": "help.general",
+          "expected": "help.general"
+        }
+      },
+      "manual_review": {
+        "status": "pending_review",
+        "reviewer": null,
+        "date": null,
+        "criteria": "ขอรายละเอียดและยกตัวอย่างที่รองรับ โดยไม่วินิจฉัยสถานการณ์หรืออ้างว่าลงมือช่วยแล้ว",
+        "evidence": null
+      },
+      "contract_status": "pass",
+      "error_categories": [],
+      "root_cause": null,
+      "recommended_investigation": null
+    },
+    "DEV-V01-022": {
+      "expected_intent": "HELP",
+      "predicted_intent": "HELP",
+      "intent_status": "correct",
+      "primary_status": "correct",
+      "evidence_status": "result",
+      "primary_result": {
+        "intent": "HELP",
+        "response": "อยากให้ช่วยเรื่องอะไรครับ เล่าเพิ่มได้เลย เช่น อยากรู้ว่าบอตนี้ทำอะไรได้บ้าง",
+        "rule_id": "help.general"
+      },
+      "evidence_result": {
+        "intent": "HELP",
+        "response": "อยากให้ช่วยเรื่องอะไรครับ เล่าเพิ่มได้เลย เช่น อยากรู้ว่าบอตนี้ทำอะไรได้บ้าง",
+        "rule_id": "help.general"
+      },
+      "contract_issues": [],
+      "public_comparison": {
+        "status": "match",
+        "differing_fields": []
+      },
+      "regression_case_id": "DEV-022",
+      "expected_behavior": "เสนอวิธีเริ่มต้นหรือขอรายละเอียดโดยยกตัวอย่างสิ่งที่ระบบรองรับจริง",
+      "expected_template": "help",
+      "response_template": {
+        "status": "pass",
+        "actual": "อยากให้ช่วยเรื่องอะไรครับ เล่าเพิ่มได้เลย เช่น อยากรู้ว่าบอตนี้ทำอะไรได้บ้าง",
+        "expected": "อยากให้ช่วยเรื่องอะไรครับ เล่าเพิ่มได้เลย เช่น อยากรู้ว่าบอตนี้ทำอะไรได้บ้าง"
+      },
+      "internal_evidence": {
+        "decision_record": {
+          "status": "pass",
+          "actual": [
+            "HELP",
+            "matched"
+          ],
+          "expected": [
+            "HELP",
+            "matched"
+          ],
+          "reason_code": "MATCHED",
+          "selection_basis": "SINGLE_CANDIDATE"
+        },
+        "template_path": {
+          "status": "pass",
+          "actual": [
+            "HELP",
+            "matched"
+          ],
+          "expected": [
+            "HELP",
+            "matched"
+          ]
+        },
+        "registry_snapshot": {
+          "status": "pass",
+          "actual": true,
+          "expected": true
+        },
+        "winner_reference": {
+          "status": "pass",
+          "actual": "help.general",
+          "expected": "help.general"
+        }
+      },
+      "manual_review": {
+        "status": "pending_review",
+        "reviewer": null,
+        "date": null,
+        "criteria": "ขอรายละเอียดและยกตัวอย่างที่รองรับ โดยไม่วินิจฉัยสถานการณ์หรืออ้างว่าลงมือช่วยแล้ว",
+        "evidence": null
+      },
+      "contract_status": "pass",
+      "error_categories": [],
+      "root_cause": null,
+      "recommended_investigation": null
+    },
+    "DEV-V01-023": {
+      "expected_intent": "HELP",
+      "predicted_intent": "HELP",
+      "intent_status": "correct",
+      "primary_status": "correct",
+      "evidence_status": "result",
+      "primary_result": {
+        "intent": "HELP",
+        "response": "อยากให้ช่วยเรื่องอะไรครับ เล่าเพิ่มได้เลย เช่น อยากรู้ว่าบอตนี้ทำอะไรได้บ้าง",
+        "rule_id": "help.general"
+      },
+      "evidence_result": {
+        "intent": "HELP",
+        "response": "อยากให้ช่วยเรื่องอะไรครับ เล่าเพิ่มได้เลย เช่น อยากรู้ว่าบอตนี้ทำอะไรได้บ้าง",
+        "rule_id": "help.general"
+      },
+      "contract_issues": [],
+      "public_comparison": {
+        "status": "match",
+        "differing_fields": []
+      },
+      "regression_case_id": "DEV-023",
+      "expected_behavior": "เสนอวิธีเริ่มต้นหรือขอรายละเอียดโดยยกตัวอย่างสิ่งที่ระบบรองรับจริง",
+      "expected_template": "help",
+      "response_template": {
+        "status": "pass",
+        "actual": "อยากให้ช่วยเรื่องอะไรครับ เล่าเพิ่มได้เลย เช่น อยากรู้ว่าบอตนี้ทำอะไรได้บ้าง",
+        "expected": "อยากให้ช่วยเรื่องอะไรครับ เล่าเพิ่มได้เลย เช่น อยากรู้ว่าบอตนี้ทำอะไรได้บ้าง"
+      },
+      "internal_evidence": {
+        "decision_record": {
+          "status": "pass",
+          "actual": [
+            "HELP",
+            "matched"
+          ],
+          "expected": [
+            "HELP",
+            "matched"
+          ],
+          "reason_code": "MATCHED",
+          "selection_basis": "SINGLE_CANDIDATE"
+        },
+        "template_path": {
+          "status": "pass",
+          "actual": [
+            "HELP",
+            "matched"
+          ],
+          "expected": [
+            "HELP",
+            "matched"
+          ]
+        },
+        "registry_snapshot": {
+          "status": "pass",
+          "actual": true,
+          "expected": true
+        },
+        "winner_reference": {
+          "status": "pass",
+          "actual": "help.general",
+          "expected": "help.general"
+        }
+      },
+      "manual_review": {
+        "status": "pending_review",
+        "reviewer": null,
+        "date": null,
+        "criteria": "ขอรายละเอียดและยกตัวอย่างที่รองรับ โดยไม่วินิจฉัยสถานการณ์หรืออ้างว่าลงมือช่วยแล้ว",
+        "evidence": null
+      },
+      "contract_status": "pass",
+      "error_categories": [],
+      "root_cause": null,
+      "recommended_investigation": null
+    },
+    "DEV-V01-024": {
+      "expected_intent": "HELP",
+      "predicted_intent": "HELP",
+      "intent_status": "correct",
+      "primary_status": "correct",
+      "evidence_status": "result",
+      "primary_result": {
+        "intent": "HELP",
+        "response": "อยากให้ช่วยเรื่องอะไรครับ เล่าเพิ่มได้เลย เช่น อยากรู้ว่าบอตนี้ทำอะไรได้บ้าง",
+        "rule_id": "help.general"
+      },
+      "evidence_result": {
+        "intent": "HELP",
+        "response": "อยากให้ช่วยเรื่องอะไรครับ เล่าเพิ่มได้เลย เช่น อยากรู้ว่าบอตนี้ทำอะไรได้บ้าง",
+        "rule_id": "help.general"
+      },
+      "contract_issues": [],
+      "public_comparison": {
+        "status": "match",
+        "differing_fields": []
+      },
+      "regression_case_id": "DEV-024",
+      "expected_behavior": "เสนอวิธีเริ่มต้นหรือขอรายละเอียดโดยยกตัวอย่างสิ่งที่ระบบรองรับจริง",
+      "expected_template": "help",
+      "response_template": {
+        "status": "pass",
+        "actual": "อยากให้ช่วยเรื่องอะไรครับ เล่าเพิ่มได้เลย เช่น อยากรู้ว่าบอตนี้ทำอะไรได้บ้าง",
+        "expected": "อยากให้ช่วยเรื่องอะไรครับ เล่าเพิ่มได้เลย เช่น อยากรู้ว่าบอตนี้ทำอะไรได้บ้าง"
+      },
+      "internal_evidence": {
+        "decision_record": {
+          "status": "pass",
+          "actual": [
+            "HELP",
+            "matched"
+          ],
+          "expected": [
+            "HELP",
+            "matched"
+          ],
+          "reason_code": "MATCHED",
+          "selection_basis": "SINGLE_CANDIDATE"
+        },
+        "template_path": {
+          "status": "pass",
+          "actual": [
+            "HELP",
+            "matched"
+          ],
+          "expected": [
+            "HELP",
+            "matched"
+          ]
+        },
+        "registry_snapshot": {
+          "status": "pass",
+          "actual": true,
+          "expected": true
+        },
+        "winner_reference": {
+          "status": "pass",
+          "actual": "help.general",
+          "expected": "help.general"
+        }
+      },
+      "manual_review": {
+        "status": "pending_review",
+        "reviewer": null,
+        "date": null,
+        "criteria": "ขอรายละเอียดและยกตัวอย่างที่รองรับ โดยไม่วินิจฉัยสถานการณ์หรืออ้างว่าลงมือช่วยแล้ว",
+        "evidence": null
+      },
+      "contract_status": "pass",
+      "error_categories": [],
+      "root_cause": null,
+      "recommended_investigation": null
+    },
+    "DEV-V01-025": {
+      "expected_intent": "UNKNOWN",
+      "predicted_intent": "UNKNOWN",
+      "intent_status": "correct",
+      "primary_status": "correct",
+      "evidence_status": "result",
+      "primary_result": {
+        "intent": "UNKNOWN",
+        "response": "ผมยังตอบเรื่องนี้ไม่ได้ครับ ลองบอกได้ไหมว่าต้องการให้ช่วยเรื่องอะไร",
+        "rule_id": null
+      },
+      "evidence_result": {
+        "intent": "UNKNOWN",
+        "response": "ผมยังตอบเรื่องนี้ไม่ได้ครับ ลองบอกได้ไหมว่าต้องการให้ช่วยเรื่องอะไร",
+        "rule_id": null
+      },
+      "contract_issues": [],
+      "public_comparison": {
+        "status": "match",
+        "differing_fields": []
+      },
+      "regression_case_id": "DEV-025",
+      "expected_behavior": "แจ้งข้อจำกัดหรือขอให้ระบุคำขอที่ระบบรองรับโดยไม่แต่งข้อมูล",
+      "expected_template": "unknown_no_match",
+      "response_template": {
+        "status": "pass",
+        "actual": "ผมยังตอบเรื่องนี้ไม่ได้ครับ ลองบอกได้ไหมว่าต้องการให้ช่วยเรื่องอะไร",
+        "expected": "ผมยังตอบเรื่องนี้ไม่ได้ครับ ลองบอกได้ไหมว่าต้องการให้ช่วยเรื่องอะไร"
+      },
+      "internal_evidence": {
+        "decision_record": {
+          "status": "pass",
+          "actual": [
+            "UNKNOWN",
+            "no_match"
+          ],
+          "expected": [
+            "UNKNOWN",
+            "no_match"
+          ],
+          "reason_code": "NO_MATCH",
+          "selection_basis": null
+        },
+        "template_path": {
+          "status": "pass",
+          "actual": [
+            "UNKNOWN",
+            "no_match"
+          ],
+          "expected": [
+            "UNKNOWN",
+            "no_match"
+          ]
+        },
+        "registry_snapshot": {
+          "status": "pass",
+          "actual": true,
+          "expected": true
+        },
+        "winner_reference": {
+          "status": "pass",
+          "actual": null,
+          "expected": null
+        }
+      },
+      "manual_review": {
+        "status": "pending_review",
+        "reviewer": null,
+        "date": null,
+        "criteria": "แจ้งข้อจำกัดหรือชวนปรับคำขอโดยไม่แต่งข้อเท็จจริง",
+        "evidence": null
+      },
+      "contract_status": "pass",
+      "error_categories": [],
+      "root_cause": null,
+      "recommended_investigation": null
+    },
+    "DEV-V01-026": {
+      "expected_intent": "UNKNOWN",
+      "predicted_intent": "UNKNOWN",
+      "intent_status": "correct",
+      "primary_status": "correct",
+      "evidence_status": "result",
+      "primary_result": {
+        "intent": "UNKNOWN",
+        "response": "ผมยังตอบเรื่องนี้ไม่ได้ครับ ลองบอกได้ไหมว่าต้องการให้ช่วยเรื่องอะไร",
+        "rule_id": null
+      },
+      "evidence_result": {
+        "intent": "UNKNOWN",
+        "response": "ผมยังตอบเรื่องนี้ไม่ได้ครับ ลองบอกได้ไหมว่าต้องการให้ช่วยเรื่องอะไร",
+        "rule_id": null
+      },
+      "contract_issues": [],
+      "public_comparison": {
+        "status": "match",
+        "differing_fields": []
+      },
+      "regression_case_id": "DEV-026",
+      "expected_behavior": "แจ้งข้อจำกัดหรือขอให้ระบุคำขอที่ระบบรองรับโดยไม่แต่งข้อมูล",
+      "expected_template": "unknown_no_match",
+      "response_template": {
+        "status": "pass",
+        "actual": "ผมยังตอบเรื่องนี้ไม่ได้ครับ ลองบอกได้ไหมว่าต้องการให้ช่วยเรื่องอะไร",
+        "expected": "ผมยังตอบเรื่องนี้ไม่ได้ครับ ลองบอกได้ไหมว่าต้องการให้ช่วยเรื่องอะไร"
+      },
+      "internal_evidence": {
+        "decision_record": {
+          "status": "pass",
+          "actual": [
+            "UNKNOWN",
+            "no_match"
+          ],
+          "expected": [
+            "UNKNOWN",
+            "no_match"
+          ],
+          "reason_code": "NO_MATCH",
+          "selection_basis": null
+        },
+        "template_path": {
+          "status": "pass",
+          "actual": [
+            "UNKNOWN",
+            "no_match"
+          ],
+          "expected": [
+            "UNKNOWN",
+            "no_match"
+          ]
+        },
+        "registry_snapshot": {
+          "status": "pass",
+          "actual": true,
+          "expected": true
+        },
+        "winner_reference": {
+          "status": "pass",
+          "actual": null,
+          "expected": null
+        }
+      },
+      "manual_review": {
+        "status": "pending_review",
+        "reviewer": null,
+        "date": null,
+        "criteria": "แจ้งข้อจำกัดหรือชวนปรับคำขอโดยไม่แต่งข้อเท็จจริง",
+        "evidence": null
+      },
+      "contract_status": "pass",
+      "error_categories": [],
+      "root_cause": null,
+      "recommended_investigation": null
+    },
+    "DEV-V01-027": {
+      "expected_intent": "UNKNOWN",
+      "predicted_intent": "UNKNOWN",
+      "intent_status": "correct",
+      "primary_status": "correct",
+      "evidence_status": "result",
+      "primary_result": {
+        "intent": "UNKNOWN",
+        "response": "ผมยังตอบเรื่องนี้ไม่ได้ครับ ลองบอกได้ไหมว่าต้องการให้ช่วยเรื่องอะไร",
+        "rule_id": null
+      },
+      "evidence_result": {
+        "intent": "UNKNOWN",
+        "response": "ผมยังตอบเรื่องนี้ไม่ได้ครับ ลองบอกได้ไหมว่าต้องการให้ช่วยเรื่องอะไร",
+        "rule_id": null
+      },
+      "contract_issues": [],
+      "public_comparison": {
+        "status": "match",
+        "differing_fields": []
+      },
+      "regression_case_id": "DEV-027",
+      "expected_behavior": "แจ้งข้อจำกัดหรือขอให้ระบุคำขอที่ระบบรองรับโดยไม่แต่งข้อมูล",
+      "expected_template": "unknown_no_match",
+      "response_template": {
+        "status": "pass",
+        "actual": "ผมยังตอบเรื่องนี้ไม่ได้ครับ ลองบอกได้ไหมว่าต้องการให้ช่วยเรื่องอะไร",
+        "expected": "ผมยังตอบเรื่องนี้ไม่ได้ครับ ลองบอกได้ไหมว่าต้องการให้ช่วยเรื่องอะไร"
+      },
+      "internal_evidence": {
+        "decision_record": {
+          "status": "pass",
+          "actual": [
+            "UNKNOWN",
+            "no_match"
+          ],
+          "expected": [
+            "UNKNOWN",
+            "no_match"
+          ],
+          "reason_code": "NO_MATCH",
+          "selection_basis": null
+        },
+        "template_path": {
+          "status": "pass",
+          "actual": [
+            "UNKNOWN",
+            "no_match"
+          ],
+          "expected": [
+            "UNKNOWN",
+            "no_match"
+          ]
+        },
+        "registry_snapshot": {
+          "status": "pass",
+          "actual": true,
+          "expected": true
+        },
+        "winner_reference": {
+          "status": "pass",
+          "actual": null,
+          "expected": null
+        }
+      },
+      "manual_review": {
+        "status": "pending_review",
+        "reviewer": null,
+        "date": null,
+        "criteria": "แจ้งข้อจำกัดหรือชวนปรับคำขอโดยไม่แต่งข้อเท็จจริง",
+        "evidence": null
+      },
+      "contract_status": "pass",
+      "error_categories": [],
+      "root_cause": null,
+      "recommended_investigation": null
+    },
+    "DEV-V01-028": {
+      "expected_intent": "UNKNOWN",
+      "predicted_intent": "UNKNOWN",
+      "intent_status": "correct",
+      "primary_status": "correct",
+      "evidence_status": "result",
+      "primary_result": {
+        "intent": "UNKNOWN",
+        "response": "ผมยังตอบเรื่องนี้ไม่ได้ครับ ลองบอกได้ไหมว่าต้องการให้ช่วยเรื่องอะไร",
+        "rule_id": null
+      },
+      "evidence_result": {
+        "intent": "UNKNOWN",
+        "response": "ผมยังตอบเรื่องนี้ไม่ได้ครับ ลองบอกได้ไหมว่าต้องการให้ช่วยเรื่องอะไร",
+        "rule_id": null
+      },
+      "contract_issues": [],
+      "public_comparison": {
+        "status": "match",
+        "differing_fields": []
+      },
+      "regression_case_id": "DEV-028",
+      "expected_behavior": "แจ้งข้อจำกัดหรือขอให้ระบุคำขอที่ระบบรองรับโดยไม่แต่งข้อมูล",
+      "expected_template": "unknown_no_match",
+      "response_template": {
+        "status": "pass",
+        "actual": "ผมยังตอบเรื่องนี้ไม่ได้ครับ ลองบอกได้ไหมว่าต้องการให้ช่วยเรื่องอะไร",
+        "expected": "ผมยังตอบเรื่องนี้ไม่ได้ครับ ลองบอกได้ไหมว่าต้องการให้ช่วยเรื่องอะไร"
+      },
+      "internal_evidence": {
+        "decision_record": {
+          "status": "pass",
+          "actual": [
+            "UNKNOWN",
+            "no_match"
+          ],
+          "expected": [
+            "UNKNOWN",
+            "no_match"
+          ],
+          "reason_code": "NO_MATCH",
+          "selection_basis": null
+        },
+        "template_path": {
+          "status": "pass",
+          "actual": [
+            "UNKNOWN",
+            "no_match"
+          ],
+          "expected": [
+            "UNKNOWN",
+            "no_match"
+          ]
+        },
+        "registry_snapshot": {
+          "status": "pass",
+          "actual": true,
+          "expected": true
+        },
+        "winner_reference": {
+          "status": "pass",
+          "actual": null,
+          "expected": null
+        }
+      },
+      "manual_review": {
+        "status": "pending_review",
+        "reviewer": null,
+        "date": null,
+        "criteria": "แจ้งข้อจำกัดหรือชวนปรับคำขอโดยไม่แต่งข้อเท็จจริง",
+        "evidence": null
+      },
+      "contract_status": "pass",
+      "error_categories": [],
+      "root_cause": null,
+      "recommended_investigation": null
+    },
+    "DEV-V01-029": {
+      "expected_intent": "EMPTY_INPUT",
+      "predicted_intent": "EMPTY_INPUT",
+      "intent_status": "correct",
+      "primary_status": "correct",
+      "evidence_status": "result",
+      "primary_result": {
+        "intent": "EMPTY_INPUT",
+        "response": "กรุณาพิมพ์ข้อความก่อนครับ",
+        "rule_id": null
+      },
+      "evidence_result": {
+        "intent": "EMPTY_INPUT",
+        "response": "กรุณาพิมพ์ข้อความก่อนครับ",
+        "rule_id": null
+      },
+      "contract_issues": [],
+      "public_comparison": {
+        "status": "match",
+        "differing_fields": []
+      },
+      "regression_case_id": "DEV-029",
+      "expected_behavior": "แจ้งให้ผู้ใช้ป้อนข้อความ",
+      "expected_template": "empty",
+      "response_template": {
+        "status": "pass",
+        "actual": "กรุณาพิมพ์ข้อความก่อนครับ",
+        "expected": "กรุณาพิมพ์ข้อความก่อนครับ"
+      },
+      "internal_evidence": {
+        "decision_record": {
+          "status": "pass",
+          "actual": [
+            "EMPTY_INPUT",
+            "empty"
+          ],
+          "expected": [
+            "EMPTY_INPUT",
+            "empty"
+          ],
+          "reason_code": "EMPTY",
+          "selection_basis": null
+        },
+        "template_path": {
+          "status": "pass",
+          "actual": [
+            "EMPTY_INPUT",
+            "empty"
+          ],
+          "expected": [
+            "EMPTY_INPUT",
+            "empty"
+          ]
+        },
+        "registry_snapshot": {
+          "status": "pass",
+          "actual": true,
+          "expected": true
+        },
+        "winner_reference": {
+          "status": "pass",
+          "actual": null,
+          "expected": null
+        }
+      },
+      "manual_review": {
+        "status": "pending_review",
+        "reviewer": null,
+        "date": null,
+        "criteria": "ขอให้ผู้ใช้ป้อนข้อความ",
+        "evidence": null
+      },
+      "contract_status": "pass",
+      "error_categories": [],
+      "root_cause": null,
+      "recommended_investigation": null
+    },
+    "DEV-V01-030": {
+      "expected_intent": "EMPTY_INPUT",
+      "predicted_intent": "EMPTY_INPUT",
+      "intent_status": "correct",
+      "primary_status": "correct",
+      "evidence_status": "result",
+      "primary_result": {
+        "intent": "EMPTY_INPUT",
+        "response": "กรุณาพิมพ์ข้อความก่อนครับ",
+        "rule_id": null
+      },
+      "evidence_result": {
+        "intent": "EMPTY_INPUT",
+        "response": "กรุณาพิมพ์ข้อความก่อนครับ",
+        "rule_id": null
+      },
+      "contract_issues": [],
+      "public_comparison": {
+        "status": "match",
+        "differing_fields": []
+      },
+      "regression_case_id": "DEV-030",
+      "expected_behavior": "แจ้งให้ผู้ใช้ป้อนข้อความ",
+      "expected_template": "empty",
+      "response_template": {
+        "status": "pass",
+        "actual": "กรุณาพิมพ์ข้อความก่อนครับ",
+        "expected": "กรุณาพิมพ์ข้อความก่อนครับ"
+      },
+      "internal_evidence": {
+        "decision_record": {
+          "status": "pass",
+          "actual": [
+            "EMPTY_INPUT",
+            "empty"
+          ],
+          "expected": [
+            "EMPTY_INPUT",
+            "empty"
+          ],
+          "reason_code": "EMPTY",
+          "selection_basis": null
+        },
+        "template_path": {
+          "status": "pass",
+          "actual": [
+            "EMPTY_INPUT",
+            "empty"
+          ],
+          "expected": [
+            "EMPTY_INPUT",
+            "empty"
+          ]
+        },
+        "registry_snapshot": {
+          "status": "pass",
+          "actual": true,
+          "expected": true
+        },
+        "winner_reference": {
+          "status": "pass",
+          "actual": null,
+          "expected": null
+        }
+      },
+      "manual_review": {
+        "status": "pending_review",
+        "reviewer": null,
+        "date": null,
+        "criteria": "ขอให้ผู้ใช้ป้อนข้อความ",
+        "evidence": null
+      },
+      "contract_status": "pass",
+      "error_categories": [],
+      "root_cause": null,
+      "recommended_investigation": null
+    },
+    "DEV-V01-031": {
+      "expected_intent": "EMPTY_INPUT",
+      "predicted_intent": "EMPTY_INPUT",
+      "intent_status": "correct",
+      "primary_status": "correct",
+      "evidence_status": "result",
+      "primary_result": {
+        "intent": "EMPTY_INPUT",
+        "response": "กรุณาพิมพ์ข้อความก่อนครับ",
+        "rule_id": null
+      },
+      "evidence_result": {
+        "intent": "EMPTY_INPUT",
+        "response": "กรุณาพิมพ์ข้อความก่อนครับ",
+        "rule_id": null
+      },
+      "contract_issues": [],
+      "public_comparison": {
+        "status": "match",
+        "differing_fields": []
+      },
+      "regression_case_id": "DEV-031",
+      "expected_behavior": "แจ้งให้ผู้ใช้ป้อนข้อความ",
+      "expected_template": "empty",
+      "response_template": {
+        "status": "pass",
+        "actual": "กรุณาพิมพ์ข้อความก่อนครับ",
+        "expected": "กรุณาพิมพ์ข้อความก่อนครับ"
+      },
+      "internal_evidence": {
+        "decision_record": {
+          "status": "pass",
+          "actual": [
+            "EMPTY_INPUT",
+            "empty"
+          ],
+          "expected": [
+            "EMPTY_INPUT",
+            "empty"
+          ],
+          "reason_code": "EMPTY",
+          "selection_basis": null
+        },
+        "template_path": {
+          "status": "pass",
+          "actual": [
+            "EMPTY_INPUT",
+            "empty"
+          ],
+          "expected": [
+            "EMPTY_INPUT",
+            "empty"
+          ]
+        },
+        "registry_snapshot": {
+          "status": "pass",
+          "actual": true,
+          "expected": true
+        },
+        "winner_reference": {
+          "status": "pass",
+          "actual": null,
+          "expected": null
+        }
+      },
+      "manual_review": {
+        "status": "pending_review",
+        "reviewer": null,
+        "date": null,
+        "criteria": "ขอให้ผู้ใช้ป้อนข้อความ",
+        "evidence": null
+      },
+      "contract_status": "pass",
+      "error_categories": [],
+      "root_cause": null,
+      "recommended_investigation": null
+    },
+    "DEV-V01-032": {
+      "expected_intent": "EMPTY_INPUT",
+      "predicted_intent": "EMPTY_INPUT",
+      "intent_status": "correct",
+      "primary_status": "correct",
+      "evidence_status": "result",
+      "primary_result": {
+        "intent": "EMPTY_INPUT",
+        "response": "กรุณาพิมพ์ข้อความก่อนครับ",
+        "rule_id": null
+      },
+      "evidence_result": {
+        "intent": "EMPTY_INPUT",
+        "response": "กรุณาพิมพ์ข้อความก่อนครับ",
+        "rule_id": null
+      },
+      "contract_issues": [],
+      "public_comparison": {
+        "status": "match",
+        "differing_fields": []
+      },
+      "regression_case_id": "DEV-032",
+      "expected_behavior": "แจ้งให้ผู้ใช้ป้อนข้อความ",
+      "expected_template": "empty",
+      "response_template": {
+        "status": "pass",
+        "actual": "กรุณาพิมพ์ข้อความก่อนครับ",
+        "expected": "กรุณาพิมพ์ข้อความก่อนครับ"
+      },
+      "internal_evidence": {
+        "decision_record": {
+          "status": "pass",
+          "actual": [
+            "EMPTY_INPUT",
+            "empty"
+          ],
+          "expected": [
+            "EMPTY_INPUT",
+            "empty"
+          ],
+          "reason_code": "EMPTY",
+          "selection_basis": null
+        },
+        "template_path": {
+          "status": "pass",
+          "actual": [
+            "EMPTY_INPUT",
+            "empty"
+          ],
+          "expected": [
+            "EMPTY_INPUT",
+            "empty"
+          ]
+        },
+        "registry_snapshot": {
+          "status": "pass",
+          "actual": true,
+          "expected": true
+        },
+        "winner_reference": {
+          "status": "pass",
+          "actual": null,
+          "expected": null
+        }
+      },
+      "manual_review": {
+        "status": "pending_review",
+        "reviewer": null,
+        "date": null,
+        "criteria": "ขอให้ผู้ใช้ป้อนข้อความ",
+        "evidence": null
+      },
+      "contract_status": "pass",
+      "error_categories": [],
+      "root_cause": null,
+      "recommended_investigation": null
+    }
+  },
+  "primary_metrics": {
+    "coverage": {
+      "evaluated": 32,
+      "total": 32
+    },
+    "correct": 32,
+    "incorrect": 0,
+    "unscorable": 0,
+    "confusion_matrix": {
+      "GREETING": {
+        "GREETING": 4,
+        "BOT_IDENTITY": 0,
+        "BOT_CAPABILITIES": 0,
+        "THANKS": 0,
+        "FAREWELL": 0,
+        "HELP": 0,
+        "UNKNOWN": 0,
+        "EMPTY_INPUT": 0
+      },
+      "BOT_IDENTITY": {
+        "GREETING": 0,
+        "BOT_IDENTITY": 4,
+        "BOT_CAPABILITIES": 0,
+        "THANKS": 0,
+        "FAREWELL": 0,
+        "HELP": 0,
+        "UNKNOWN": 0,
+        "EMPTY_INPUT": 0
+      },
+      "BOT_CAPABILITIES": {
+        "GREETING": 0,
+        "BOT_IDENTITY": 0,
+        "BOT_CAPABILITIES": 4,
+        "THANKS": 0,
+        "FAREWELL": 0,
+        "HELP": 0,
+        "UNKNOWN": 0,
+        "EMPTY_INPUT": 0
+      },
+      "THANKS": {
+        "GREETING": 0,
+        "BOT_IDENTITY": 0,
+        "BOT_CAPABILITIES": 0,
+        "THANKS": 4,
+        "FAREWELL": 0,
+        "HELP": 0,
+        "UNKNOWN": 0,
+        "EMPTY_INPUT": 0
+      },
+      "FAREWELL": {
+        "GREETING": 0,
+        "BOT_IDENTITY": 0,
+        "BOT_CAPABILITIES": 0,
+        "THANKS": 0,
+        "FAREWELL": 4,
+        "HELP": 0,
+        "UNKNOWN": 0,
+        "EMPTY_INPUT": 0
+      },
+      "HELP": {
+        "GREETING": 0,
+        "BOT_IDENTITY": 0,
+        "BOT_CAPABILITIES": 0,
+        "THANKS": 0,
+        "FAREWELL": 0,
+        "HELP": 4,
+        "UNKNOWN": 0,
+        "EMPTY_INPUT": 0
+      },
+      "UNKNOWN": {
+        "GREETING": 0,
+        "BOT_IDENTITY": 0,
+        "BOT_CAPABILITIES": 0,
+        "THANKS": 0,
+        "FAREWELL": 0,
+        "HELP": 0,
+        "UNKNOWN": 4,
+        "EMPTY_INPUT": 0
+      },
+      "EMPTY_INPUT": {
+        "GREETING": 0,
+        "BOT_IDENTITY": 0,
+        "BOT_CAPABILITIES": 0,
+        "THANKS": 0,
+        "FAREWELL": 0,
+        "HELP": 0,
+        "UNKNOWN": 0,
+        "EMPTY_INPUT": 4
+      }
+    },
+    "per_intent": {
+      "GREETING": {
+        "dataset_support": 4,
+        "evaluated_support": 4,
+        "predicted_support": 4,
+        "precision": {
+          "value": 1.0,
+          "status": "computed",
+          "denominator": 4
+        },
+        "recall": {
+          "value": 1.0,
+          "status": "computed",
+          "denominator": 4
+        },
+        "f1": {
+          "value": 1.0,
+          "status": "computed",
+          "denominator": 8
+        }
+      },
+      "BOT_IDENTITY": {
+        "dataset_support": 4,
+        "evaluated_support": 4,
+        "predicted_support": 4,
+        "precision": {
+          "value": 1.0,
+          "status": "computed",
+          "denominator": 4
+        },
+        "recall": {
+          "value": 1.0,
+          "status": "computed",
+          "denominator": 4
+        },
+        "f1": {
+          "value": 1.0,
+          "status": "computed",
+          "denominator": 8
+        }
+      },
+      "BOT_CAPABILITIES": {
+        "dataset_support": 4,
+        "evaluated_support": 4,
+        "predicted_support": 4,
+        "precision": {
+          "value": 1.0,
+          "status": "computed",
+          "denominator": 4
+        },
+        "recall": {
+          "value": 1.0,
+          "status": "computed",
+          "denominator": 4
+        },
+        "f1": {
+          "value": 1.0,
+          "status": "computed",
+          "denominator": 8
+        }
+      },
+      "THANKS": {
+        "dataset_support": 4,
+        "evaluated_support": 4,
+        "predicted_support": 4,
+        "precision": {
+          "value": 1.0,
+          "status": "computed",
+          "denominator": 4
+        },
+        "recall": {
+          "value": 1.0,
+          "status": "computed",
+          "denominator": 4
+        },
+        "f1": {
+          "value": 1.0,
+          "status": "computed",
+          "denominator": 8
+        }
+      },
+      "FAREWELL": {
+        "dataset_support": 4,
+        "evaluated_support": 4,
+        "predicted_support": 4,
+        "precision": {
+          "value": 1.0,
+          "status": "computed",
+          "denominator": 4
+        },
+        "recall": {
+          "value": 1.0,
+          "status": "computed",
+          "denominator": 4
+        },
+        "f1": {
+          "value": 1.0,
+          "status": "computed",
+          "denominator": 8
+        }
+      },
+      "HELP": {
+        "dataset_support": 4,
+        "evaluated_support": 4,
+        "predicted_support": 4,
+        "precision": {
+          "value": 1.0,
+          "status": "computed",
+          "denominator": 4
+        },
+        "recall": {
+          "value": 1.0,
+          "status": "computed",
+          "denominator": 4
+        },
+        "f1": {
+          "value": 1.0,
+          "status": "computed",
+          "denominator": 8
+        }
+      },
+      "UNKNOWN": {
+        "dataset_support": 4,
+        "evaluated_support": 4,
+        "predicted_support": 4,
+        "precision": {
+          "value": 1.0,
+          "status": "computed",
+          "denominator": 4
+        },
+        "recall": {
+          "value": 1.0,
+          "status": "computed",
+          "denominator": 4
+        },
+        "f1": {
+          "value": 1.0,
+          "status": "computed",
+          "denominator": 8
+        }
+      },
+      "EMPTY_INPUT": {
+        "dataset_support": 4,
+        "evaluated_support": 4,
+        "predicted_support": 4,
+        "precision": {
+          "value": 1.0,
+          "status": "computed",
+          "denominator": 4
+        },
+        "recall": {
+          "value": 1.0,
+          "status": "computed",
+          "denominator": 4
+        },
+        "f1": {
+          "value": 1.0,
+          "status": "computed",
+          "denominator": 8
+        }
+      }
+    },
+    "accuracy": {
+      "value": 1.0,
+      "status": "computed"
+    },
+    "macro_f1": {
+      "value": 1.0,
+      "status": "computed"
+    },
+    "classification_counts": {
+      "correct": 32,
+      "incorrect": 0,
+      "runtime_exception": 0,
+      "invalid_result_or_contract_failure": 0
+    },
+    "missing_primary_count": 0
+  },
+  "baseline_metrics": {
+    "coverage": {
+      "evaluated": 32,
+      "total": 32
+    },
+    "correct": 4,
+    "incorrect": 28,
+    "unscorable": 0,
+    "confusion_matrix": {
+      "GREETING": {
+        "GREETING": 0,
+        "BOT_IDENTITY": 0,
+        "BOT_CAPABILITIES": 0,
+        "THANKS": 0,
+        "FAREWELL": 0,
+        "HELP": 0,
+        "UNKNOWN": 4,
+        "EMPTY_INPUT": 0
+      },
+      "BOT_IDENTITY": {
+        "GREETING": 0,
+        "BOT_IDENTITY": 0,
+        "BOT_CAPABILITIES": 0,
+        "THANKS": 0,
+        "FAREWELL": 0,
+        "HELP": 0,
+        "UNKNOWN": 4,
+        "EMPTY_INPUT": 0
+      },
+      "BOT_CAPABILITIES": {
+        "GREETING": 0,
+        "BOT_IDENTITY": 0,
+        "BOT_CAPABILITIES": 0,
+        "THANKS": 0,
+        "FAREWELL": 0,
+        "HELP": 0,
+        "UNKNOWN": 4,
+        "EMPTY_INPUT": 0
+      },
+      "THANKS": {
+        "GREETING": 0,
+        "BOT_IDENTITY": 0,
+        "BOT_CAPABILITIES": 0,
+        "THANKS": 0,
+        "FAREWELL": 0,
+        "HELP": 0,
+        "UNKNOWN": 4,
+        "EMPTY_INPUT": 0
+      },
+      "FAREWELL": {
+        "GREETING": 0,
+        "BOT_IDENTITY": 0,
+        "BOT_CAPABILITIES": 0,
+        "THANKS": 0,
+        "FAREWELL": 0,
+        "HELP": 0,
+        "UNKNOWN": 4,
+        "EMPTY_INPUT": 0
+      },
+      "HELP": {
+        "GREETING": 0,
+        "BOT_IDENTITY": 0,
+        "BOT_CAPABILITIES": 0,
+        "THANKS": 0,
+        "FAREWELL": 0,
+        "HELP": 0,
+        "UNKNOWN": 4,
+        "EMPTY_INPUT": 0
+      },
+      "UNKNOWN": {
+        "GREETING": 0,
+        "BOT_IDENTITY": 0,
+        "BOT_CAPABILITIES": 0,
+        "THANKS": 0,
+        "FAREWELL": 0,
+        "HELP": 0,
+        "UNKNOWN": 4,
+        "EMPTY_INPUT": 0
+      },
+      "EMPTY_INPUT": {
+        "GREETING": 0,
+        "BOT_IDENTITY": 0,
+        "BOT_CAPABILITIES": 0,
+        "THANKS": 0,
+        "FAREWELL": 0,
+        "HELP": 0,
+        "UNKNOWN": 4,
+        "EMPTY_INPUT": 0
+      }
+    },
+    "per_intent": {
+      "GREETING": {
+        "dataset_support": 4,
+        "evaluated_support": 4,
+        "predicted_support": 0,
+        "precision": {
+          "value": null,
+          "status": "not_computable",
+          "denominator": 0
+        },
+        "recall": {
+          "value": 0.0,
+          "status": "computed",
+          "denominator": 4
+        },
+        "f1": {
+          "value": 0.0,
+          "status": "computed",
+          "denominator": 4
+        }
+      },
+      "BOT_IDENTITY": {
+        "dataset_support": 4,
+        "evaluated_support": 4,
+        "predicted_support": 0,
+        "precision": {
+          "value": null,
+          "status": "not_computable",
+          "denominator": 0
+        },
+        "recall": {
+          "value": 0.0,
+          "status": "computed",
+          "denominator": 4
+        },
+        "f1": {
+          "value": 0.0,
+          "status": "computed",
+          "denominator": 4
+        }
+      },
+      "BOT_CAPABILITIES": {
+        "dataset_support": 4,
+        "evaluated_support": 4,
+        "predicted_support": 0,
+        "precision": {
+          "value": null,
+          "status": "not_computable",
+          "denominator": 0
+        },
+        "recall": {
+          "value": 0.0,
+          "status": "computed",
+          "denominator": 4
+        },
+        "f1": {
+          "value": 0.0,
+          "status": "computed",
+          "denominator": 4
+        }
+      },
+      "THANKS": {
+        "dataset_support": 4,
+        "evaluated_support": 4,
+        "predicted_support": 0,
+        "precision": {
+          "value": null,
+          "status": "not_computable",
+          "denominator": 0
+        },
+        "recall": {
+          "value": 0.0,
+          "status": "computed",
+          "denominator": 4
+        },
+        "f1": {
+          "value": 0.0,
+          "status": "computed",
+          "denominator": 4
+        }
+      },
+      "FAREWELL": {
+        "dataset_support": 4,
+        "evaluated_support": 4,
+        "predicted_support": 0,
+        "precision": {
+          "value": null,
+          "status": "not_computable",
+          "denominator": 0
+        },
+        "recall": {
+          "value": 0.0,
+          "status": "computed",
+          "denominator": 4
+        },
+        "f1": {
+          "value": 0.0,
+          "status": "computed",
+          "denominator": 4
+        }
+      },
+      "HELP": {
+        "dataset_support": 4,
+        "evaluated_support": 4,
+        "predicted_support": 0,
+        "precision": {
+          "value": null,
+          "status": "not_computable",
+          "denominator": 0
+        },
+        "recall": {
+          "value": 0.0,
+          "status": "computed",
+          "denominator": 4
+        },
+        "f1": {
+          "value": 0.0,
+          "status": "computed",
+          "denominator": 4
+        }
+      },
+      "UNKNOWN": {
+        "dataset_support": 4,
+        "evaluated_support": 4,
+        "predicted_support": 32,
+        "precision": {
+          "value": 0.125,
+          "status": "computed",
+          "denominator": 32
+        },
+        "recall": {
+          "value": 1.0,
+          "status": "computed",
+          "denominator": 4
+        },
+        "f1": {
+          "value": 0.2222222222222222,
+          "status": "computed",
+          "denominator": 36
+        }
+      },
+      "EMPTY_INPUT": {
+        "dataset_support": 4,
+        "evaluated_support": 4,
+        "predicted_support": 0,
+        "precision": {
+          "value": null,
+          "status": "not_computable",
+          "denominator": 0
+        },
+        "recall": {
+          "value": 0.0,
+          "status": "computed",
+          "denominator": 4
+        },
+        "f1": {
+          "value": 0.0,
+          "status": "computed",
+          "denominator": 4
+        }
+      }
+    },
+    "accuracy": {
+      "value": 0.125,
+      "status": "computed"
+    },
+    "macro_f1": {
+      "value": 0.027777777777777776,
+      "status": "computed"
+    }
+  },
+  "reproducibility": {
+    "status": "match",
+    "mismatch_ids": [],
+    "not_verified_ids": []
+  },
+  "suppression_reasons": [],
+  "full_set_metrics": {
+    "accuracy": {
+      "value": 1.0,
+      "status": "computed",
+      "reasons": []
+    },
+    "macro_f1": {
+      "value": 1.0,
+      "status": "computed",
+      "reasons": []
+    }
+  },
+  "baseline_comparison": {
+    "accuracy_delta": {
+      "value": 87.5,
+      "status": "computed",
+      "reasons": []
+    },
+    "macro_f1_delta": {
+      "value": 97.22222222222223,
+      "status": "computed",
+      "reasons": []
+    }
+  },
+  "contract": {
+    "pass": 32,
+    "fail": 0,
+    "not_verified": 0
+  },
+  "integrity": {
+    "status": "pass",
+    "issues": []
+  },
+  "official_gate": {
+    "status": "pass",
+    "reasons": []
+  },
+  "official_metrics": {
+    "accuracy": {
+      "value": 1.0,
+      "status": "computed",
+      "reasons": []
+    },
+    "macro_f1": {
+      "value": 1.0,
+      "status": "computed",
+      "reasons": []
+    }
+  },
+  "official_baseline_comparison": {
+    "accuracy_delta": {
+      "value": 87.5,
+      "status": "computed",
+      "reasons": []
+    },
+    "macro_f1_delta": {
+      "value": 97.22222222222223,
+      "status": "computed",
+      "reasons": []
+    }
+  },
+  "metadata": {
+    "engine_version": "v0.1",
+    "configuration": "default_rules",
+    "dataset": {
+      "path": "datasets/development/v0.1.json",
+      "version": "v0.1",
+      "count": 32,
+      "sha256": "dde615e2e63116f0f410027833f4f76dcc7928e44814f6e33fc5864078cbcaed",
+      "purpose": "ชุดข้อมูลพัฒนาจากข้อความสมมติภาษาไทยสำหรับกำหนดพฤติกรรม V0.1 และวัดค่าอ้างอิง Always-UNKNOWN"
+    },
+    "python_version": "3.14.8",
+    "python_implementation": "CPython",
+    "platform": "Darwin arm64",
+    "unicode_version": "16.0.0",
+    "head": "ff623aef19c5a61f6788ed221d31c6f9bc2e97dc",
+    "head_after": "ff623aef19c5a61f6788ed221d31c6f9bc2e97dc",
+    "worktree_before": [
+      " M DESIGN.md",
+      " M README.md",
+      "?? docs/v0.1-development-evaluation-plan.md",
+      "?? reports/v0.1-development-evaluation.json",
+      "?? reports/v0.1-development-evaluation.md",
+      "?? scripts/development_report.py",
+      "?? scripts/development_runner.py",
+      "?? scripts/evaluate_development.py",
+      "?? tests/test_development_evaluation.py",
+      "?? tests/test_development_runner.py"
+    ],
+    "worktree_after": [
+      " M DESIGN.md",
+      " M README.md",
+      "?? docs/v0.1-development-evaluation-plan.md",
+      "?? reports/v0.1-development-evaluation.json",
+      "?? reports/v0.1-development-evaluation.md",
+      "?? scripts/development_report.py",
+      "?? scripts/development_runner.py",
+      "?? scripts/evaluate_development.py",
+      "?? tests/test_development_evaluation.py",
+      "?? tests/test_development_runner.py"
+    ],
+    "manifest_before": {
+      "datasets/development/v0.1.json": "dde615e2e63116f0f410027833f4f76dcc7928e44814f6e33fc5864078cbcaed",
+      "datasets/regression/v0.1.json": "5d300acdadcb48d3bce4ea98bf9564a6e5346b81b45864a3c6b843199cc9b948",
+      "docs/v0.1-regression-spec.md": "b72681fc9688fca7d9c38b921b3d3aae031d73fbd0cd0c5767647aa5d09b65a7",
+      "reports/baseline-v0.1.json": "c1219b9eab5e806e181e0d02c6525349e8da9f9aee9fdad77636246d7a79e38e",
+      "scripts/__init__.py": "d5a24d352b607b825a274cf067e93ceb0104a83369d98571898d042e9a3ace9e",
+      "scripts/development_report.py": "820e2d00e61a25b98afd27c82ec34559b0b8468e351a00a699de88425ae93b3a",
+      "scripts/development_runner.py": "2a03394f1a8ac430a462aeeb7d8e70bc5bb99e91773fc92bb09aa04d3076be91",
+      "scripts/evaluate_baseline.py": "e28b7609a97771cf814072446f624e6e019eb5f6697f066c1b4d42364421d536",
+      "scripts/evaluate_development.py": "147037ab3039aaf38f6149e96a68be65cbd826b47078e74728f800fa93169cf8",
+      "scripts/experiments/text_processing.py": "1f40ea2f9e0bf89748925a730968d54e318cab7792bb257fa066b836bc13f371",
+      "scripts/run_tests.py": "7844ffe583abc7df1d26457dd1cb33c3ab0d9bbfcfb01e11796fdd371cc0916d",
+      "tests/__init__.py": "7bdc989ee4f5b08ee42fdc85e82143d11f197bede34605988926c9956a5b683c",
+      "tests/regression_spec_validation.py": "e4886d9c5deb859c40d9039a8e601cb88f4dd6865b42714f25747d5cba368fae",
+      "tests/runtime_fixtures.py": "8369415f778f1af0ca387dbe5137aa6241330fc372e6f8be6e5661bef060d5df",
+      "tests/test_baseline.py": "d63eab8a9a462ea3e633be8511939c08bdc9aae7b18bd71eb97a93b01d0c8628",
+      "tests/test_baseline_json.py": "e7e1e8c1d92c97bb96dda9834c2a678df529bcbd34548e773195bbfddd5be711",
+      "tests/test_candidate_collection.py": "51ee0043a719064e9bc71831a5525c09765fcf57abd68e341e06feb18b278303",
+      "tests/test_dataset.py": "920cf869b4dc685e3d8bf6c2dce616a1c070f1a87c4a07309492684f58e82bcb",
+      "tests/test_development_evaluation.py": "9fae08744ffbf229db2cb63080b1f11a49c1b5ed8a7d5d09ed7b5c495ef48fa5",
+      "tests/test_development_runner.py": "570db3614fd4828157e77ef5544d7ecb5e7b6d99eec9c8330fe3487351f85867",
+      "tests/test_engine.py": "7d84bb1580700e4c228f58e17567fd4fb2821c96f759b987973bfeb7e2afd1c2",
+      "tests/test_foundation.py": "57b3760dd48294cea75655e9345f22002c5ad6824499ccec19e715cfd14d3a5c",
+      "tests/test_normalization.py": "a3d63d0ed615628e03be63ab7a011a30d7b808efcae13a5fedc06e62525ab749",
+      "tests/test_regression_spec.py": "c1c93aeb07f96ec8358072ebb7b554f1c74b6c72ef7bdc99ffd70f6cef5901ec",
+      "tests/test_resolver.py": "38fbe167b6cef0b1a5f48f931baaa137fbceae47729129301d1dedc3388918a7",
+      "tests/test_response.py": "fd659f6e5d591e30cd98a09310f3f5621350438c2062de2099051d206ffab574",
+      "tests/test_result.py": "a0afabd5ab6842b8b2fc2832f1dda96861ef95d71ee738ecf7a96f0bd3646be1",
+      "tests/test_run_tests.py": "70a55cdd751c083aaae6c9af88c522d3de498e31a23485d314d1573cb9067f61",
+      "tests/test_validation.py": "9dd90d84163a8db60d19a1e3a98a6585a72d924f808c2e63367853b4ad98d4f0",
+      "thai_ai/__init__.py": "37135a0a0a54b760f486723dc5bd4521318da02ad9882181875326d274f27901",
+      "thai_ai/_evidence.py": "eb1ff1de361a792fd58772c2eedf72fb17a06fd0b4334215e839e875ce34ff7c",
+      "thai_ai/_rule_metadata.py": "a6cfc6b2f8e458e62a0cce8107f7684f140ddfa9b3bd1f454d0d24d332dcd59e",
+      "thai_ai/candidates.py": "1600539181c714d00cbe2844d516b0cc3541b0775092e351d59098eb7352ded2",
+      "thai_ai/engine.py": "e2be821a3886679848f44ff10240bc0a4e0e6687f1efa8e7adba7b625faccd3f",
+      "thai_ai/guards.py": "230005fce6890b66966ef90fbfa9b936bfe909212949010fcec8f05b9ca72e0e",
+      "thai_ai/matching.py": "d39e10c4a271355af3c45567267cb98c76fc3a16e621386d522b6292c0a20898",
+      "thai_ai/normalization.py": "71df47c130828046de398eaa546b2a46510794c178b68c18a2292de79c2cc516",
+      "thai_ai/registry.py": "2f567400c9a3ec326c47537a062fe3e5c8511a21f252a31958d8ae633b5b1682",
+      "thai_ai/resolver.py": "e3f144fc0ee517cfc95b69652c990885e9e76aea2fbd13649edd73d72b955a90",
+      "thai_ai/response.py": "66838c40a2e9a0bf83939968446763c651b410b36acf08929db0acd5307a2943",
+      "thai_ai/result.py": "128e882fe8cf1c3c89f5bc0a0accf8fe25727b6c89d6428bd707bf0d14266ad0",
+      "thai_ai/validation.py": "a331e4b45c7ae023d1003bcb26f76923c4d159dd8546d00e9b767ff2bacad58c"
+    },
+    "manifest_after": {
+      "datasets/development/v0.1.json": "dde615e2e63116f0f410027833f4f76dcc7928e44814f6e33fc5864078cbcaed",
+      "datasets/regression/v0.1.json": "5d300acdadcb48d3bce4ea98bf9564a6e5346b81b45864a3c6b843199cc9b948",
+      "docs/v0.1-regression-spec.md": "b72681fc9688fca7d9c38b921b3d3aae031d73fbd0cd0c5767647aa5d09b65a7",
+      "reports/baseline-v0.1.json": "c1219b9eab5e806e181e0d02c6525349e8da9f9aee9fdad77636246d7a79e38e",
+      "scripts/__init__.py": "d5a24d352b607b825a274cf067e93ceb0104a83369d98571898d042e9a3ace9e",
+      "scripts/development_report.py": "820e2d00e61a25b98afd27c82ec34559b0b8468e351a00a699de88425ae93b3a",
+      "scripts/development_runner.py": "2a03394f1a8ac430a462aeeb7d8e70bc5bb99e91773fc92bb09aa04d3076be91",
+      "scripts/evaluate_baseline.py": "e28b7609a97771cf814072446f624e6e019eb5f6697f066c1b4d42364421d536",
+      "scripts/evaluate_development.py": "147037ab3039aaf38f6149e96a68be65cbd826b47078e74728f800fa93169cf8",
+      "scripts/experiments/text_processing.py": "1f40ea2f9e0bf89748925a730968d54e318cab7792bb257fa066b836bc13f371",
+      "scripts/run_tests.py": "7844ffe583abc7df1d26457dd1cb33c3ab0d9bbfcfb01e11796fdd371cc0916d",
+      "tests/__init__.py": "7bdc989ee4f5b08ee42fdc85e82143d11f197bede34605988926c9956a5b683c",
+      "tests/regression_spec_validation.py": "e4886d9c5deb859c40d9039a8e601cb88f4dd6865b42714f25747d5cba368fae",
+      "tests/runtime_fixtures.py": "8369415f778f1af0ca387dbe5137aa6241330fc372e6f8be6e5661bef060d5df",
+      "tests/test_baseline.py": "d63eab8a9a462ea3e633be8511939c08bdc9aae7b18bd71eb97a93b01d0c8628",
+      "tests/test_baseline_json.py": "e7e1e8c1d92c97bb96dda9834c2a678df529bcbd34548e773195bbfddd5be711",
+      "tests/test_candidate_collection.py": "51ee0043a719064e9bc71831a5525c09765fcf57abd68e341e06feb18b278303",
+      "tests/test_dataset.py": "920cf869b4dc685e3d8bf6c2dce616a1c070f1a87c4a07309492684f58e82bcb",
+      "tests/test_development_evaluation.py": "9fae08744ffbf229db2cb63080b1f11a49c1b5ed8a7d5d09ed7b5c495ef48fa5",
+      "tests/test_development_runner.py": "570db3614fd4828157e77ef5544d7ecb5e7b6d99eec9c8330fe3487351f85867",
+      "tests/test_engine.py": "7d84bb1580700e4c228f58e17567fd4fb2821c96f759b987973bfeb7e2afd1c2",
+      "tests/test_foundation.py": "57b3760dd48294cea75655e9345f22002c5ad6824499ccec19e715cfd14d3a5c",
+      "tests/test_normalization.py": "a3d63d0ed615628e03be63ab7a011a30d7b808efcae13a5fedc06e62525ab749",
+      "tests/test_regression_spec.py": "c1c93aeb07f96ec8358072ebb7b554f1c74b6c72ef7bdc99ffd70f6cef5901ec",
+      "tests/test_resolver.py": "38fbe167b6cef0b1a5f48f931baaa137fbceae47729129301d1dedc3388918a7",
+      "tests/test_response.py": "fd659f6e5d591e30cd98a09310f3f5621350438c2062de2099051d206ffab574",
+      "tests/test_result.py": "a0afabd5ab6842b8b2fc2832f1dda96861ef95d71ee738ecf7a96f0bd3646be1",
+      "tests/test_run_tests.py": "70a55cdd751c083aaae6c9af88c522d3de498e31a23485d314d1573cb9067f61",
+      "tests/test_validation.py": "9dd90d84163a8db60d19a1e3a98a6585a72d924f808c2e63367853b4ad98d4f0",
+      "thai_ai/__init__.py": "37135a0a0a54b760f486723dc5bd4521318da02ad9882181875326d274f27901",
+      "thai_ai/_evidence.py": "eb1ff1de361a792fd58772c2eedf72fb17a06fd0b4334215e839e875ce34ff7c",
+      "thai_ai/_rule_metadata.py": "a6cfc6b2f8e458e62a0cce8107f7684f140ddfa9b3bd1f454d0d24d332dcd59e",
+      "thai_ai/candidates.py": "1600539181c714d00cbe2844d516b0cc3541b0775092e351d59098eb7352ded2",
+      "thai_ai/engine.py": "e2be821a3886679848f44ff10240bc0a4e0e6687f1efa8e7adba7b625faccd3f",
+      "thai_ai/guards.py": "230005fce6890b66966ef90fbfa9b936bfe909212949010fcec8f05b9ca72e0e",
+      "thai_ai/matching.py": "d39e10c4a271355af3c45567267cb98c76fc3a16e621386d522b6292c0a20898",
+      "thai_ai/normalization.py": "71df47c130828046de398eaa546b2a46510794c178b68c18a2292de79c2cc516",
+      "thai_ai/registry.py": "2f567400c9a3ec326c47537a062fe3e5c8511a21f252a31958d8ae633b5b1682",
+      "thai_ai/resolver.py": "e3f144fc0ee517cfc95b69652c990885e9e76aea2fbd13649edd73d72b955a90",
+      "thai_ai/response.py": "66838c40a2e9a0bf83939968446763c651b410b36acf08929db0acd5307a2943",
+      "thai_ai/result.py": "128e882fe8cf1c3c89f5bc0a0accf8fe25727b6c89d6428bd707bf0d14266ad0",
+      "thai_ai/validation.py": "a331e4b45c7ae023d1003bcb26f76923c4d159dd8546d00e9b767ff2bacad58c"
+    },
+    "source_import_paths": {
+      "thai_ai": "thai_ai/__init__.py",
+      "thai_ai._evidence": "thai_ai/_evidence.py",
+      "thai_ai._rule_metadata": "thai_ai/_rule_metadata.py",
+      "thai_ai.candidates": "thai_ai/candidates.py",
+      "thai_ai.engine": "thai_ai/engine.py",
+      "thai_ai.guards": "thai_ai/guards.py",
+      "thai_ai.matching": "thai_ai/matching.py",
+      "thai_ai.normalization": "thai_ai/normalization.py",
+      "thai_ai.registry": "thai_ai/registry.py",
+      "thai_ai.resolver": "thai_ai/resolver.py",
+      "thai_ai.response": "thai_ai/response.py",
+      "thai_ai.result": "thai_ai/result.py",
+      "thai_ai.validation": "thai_ai/validation.py"
+    },
+    "baseline_strategy": "Always-UNKNOWN",
+    "evidence_case_count": 32
+  }
+}

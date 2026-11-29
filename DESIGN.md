@@ -331,6 +331,7 @@ Local Verification ยืนยันว่าโค้ดและชุดท�
 | 04e | `feat/v0.1-candidate-resolver` | Candidate Resolver Implementation (TASK-009) | READY_FOR_COMMIT · H-038 |
 | 04f | `feat/v0.1-response-selection` | Response Selection (TASK-010) | READY_FOR_COMMIT · H-039 |
 | 04g | `feat/v0.1-engine-integration` | Engine Integration V0.1 (TASK-011) | READY_FOR_COMMIT · H-040 |
+| 04h | `eval/v0.1-development-evaluation` | Development Evaluation & Error Analysis (TASK-012 Analysis) | ANALYSIS_PENDING_OWNER_REVIEW · H-041 |
 | 04 | `feat/v0.1-basic-chatbot` | AI Prototype V0.1 ตามแผนเดิม | PLANNED · รออนุมัติขอบเขตงานต่อ |
 | 05 | `feat/v0.2-intent-variants` | V0.2 | PLANNED |
 | 06 | `feat/v0.3-informal-thai` | V0.3 | PLANNED |
@@ -1018,6 +1019,40 @@ TASK-011 ส่งมอบ `process_text()` และทดสอบ Engine ต
 - **Verification** ผ่าน Syntax ตาม CI 33 ไฟล์ (Exit `0`) `python3 -B -m scripts.evaluate_baseline` Exit `0` ให้ Always-UNKNOWN 4/32 (12.5%) ตรงรายงานทุกไบต์ SHA-256 ของ Development Dataset, Regression JSON และ Baseline Report ตรง H-039 ตรวจเอกสาร UTF-8 11 ไฟล์ ลิงก์และ Anchor 112 จุด ตัวอย่าง Python ใน README 4 รายการ เมทริกซ์ 148 แถว และประวัติเดิม D-001–D-048/H-001–H-039 ด้วย `python3 -B -` Exit `0`
 - เพิ่ม `thai_ai/engine.py`, `tests/test_engine.py` และ `reports/engine-integration-v0.1.md` แก้ `thai_ai/resolver.py`, README และ DESIGN.md งานถัดไปให้เจ้าของโครงการ Review ก่อนพิจารณา Development Evaluation เพื่อวัดผลบนชุดพัฒนาด้วย Evaluator เดิม
 
+### H-041 — `eval/v0.1-development-evaluation` / TASK-012
+
+- วันที่ 2026-11-29 · `ANALYSIS_PENDING_OWNER_REVIEW` · Local Verification ผ่านตามรายการด้านล่าง · Remote CI และ Merge รอหลักฐานจากเจ้าของโครงการ
+- เพิ่ม [Development Evaluation Plan](docs/v0.1-development-evaluation-plan.md) และอัปเดต Roadmap กับสถานะงานใน DESIGN.md กำหนดการตรวจ Intent, Response และ Runtime ผ่าน Public API แยก Template ที่อนุมัติออกจากการทบทวนความหมายโดยคน และเสนอรูปแบบรายงานราย Sample ID
+- บน CPython 3.14.8 / Darwin arm64 / Unicode 16.0.0 รัน `python3 -B -m scripts.run_tests` ได้ `Ran 119 tests` และ `OK` (Exit `0`, Pass 119, Failure 0, Error 0, Skip 0)
+- ตรวจด้วย `python3 -B -` (Exit `0`) เชื่อม Development/Regression ได้ 32/32 รายการ โดย Raw Input และ Intent ตรงกัน ส่วน path/Template/`rule_id` สอดคล้องกับ Regression พบ 11 Template records และ Case ID ในรายงาน TASK-011 ตรง Regression JSON 148/148 ตรวจ Baseline โดยเรียก `python3 -B -m scripts.evaluate_baseline` สองรอบ (Exit `0` ทั้งคู่) ได้ 4/32 หรือ 12.5% และ stdout ตรงรายงานเดิมทุกไบต์
+- ตรวจด้วย `python3 -B -` (Exit `0`) ครบ 9 หัวข้อของแผน, UTF-8 และ Markdown fences 12 ไฟล์, Relative Links/Anchors 151 จุด (ในแผน 37 จุด) และ SHA-256 ก่อน/หลังตรงกันสำหรับไฟล์เดิม 52 ไฟล์นอกเหนือจาก DESIGN.md รวม Runtime, Dataset ทั้งสองชุด, Regression Specification และ Baseline Report ประวัติเดิมใน DESIGN.md ตรวจย้อนกลับได้ตรงกับไบต์ก่อนแก้
+- ผลชุดทดสอบเดิมและ Baseline replay ใช้ยืนยันหลักฐานสำหรับแผน รอบนี้ยังไม่มีคะแนน Development Evaluation ของ Engine หรือผลทบทวนความหมาย ข้อมูล 32 ตัวอย่างวัดบทสนทนาและมีความทับซ้อนกับตัวอย่างที่ใช้กำหนดกฎ
+- งานถัดไปให้เจ้าของโครงการทบทวนการให้คะแนนเมื่อผลไม่ครบ วิธีเก็บหลักฐานเส้นทางและกฎผู้ชนะ ขอบเขตการทบทวนโดยคน และรูปแบบรายงาน เพื่อกำหนดเกณฑ์ของรอบ Implementation ก่อนเริ่มงาน
+
+### H-042 — `eval/v0.1-development-evaluation` / TASK-012-R1-B
+
+- `BLOCKED` · รอ Owner Approval สำหรับจุดเรียกและสัญญาข้อมูลเข้า/ออกของ Development Evaluator ที่ Known-answer และ Evidence Gate Tests จะเรียก แผน R3 ระบุ Fixture, Expected Outcomes และโครงสร้างรายงาน ส่วน `scripts.evaluate_baseline.evaluate()` รับผลทำนายเป็น Label เดียว [Evaluation Plan และ Test Design](docs/v0.1-development-evaluation-plan.md#known-answer-test-design)
+- ชุดเดิมผ่าน 119/119 และ Syntax ตาม CI ผ่าน 33 ไฟล์ ทั้งสอง Exit `0` โดย Failure, Error และ Skip เป็น 0 รอบนี้จึงมีเฉพาะผลตรวจชุดเดิม ส่วน Tests ใหม่และ RED/GREEN รอสัญญา interface
+- เพิ่มเฉพาะบันทึกนี้ใน DESIGN.md งานถัดไปให้เจ้าของโครงการอนุมัติจุดเรียกสำหรับ Metrics และ Evidence Gate พร้อมรูปแบบข้อมูล Fixture ก่อนเขียน Known-answer Tests
+
+### H-043 — `eval/v0.1-development-evaluation` / TASK-012-R1-B Public Interface
+
+- `PUBLIC_INTERFACE_DEFINED_PENDING_OWNER_APPROVAL` · เพิ่มข้อเสนอ Pure Function ใน [Evaluation Plan](docs/v0.1-development-evaluation-plan.md#public-interface-สำหรับ-known-answer-tests) กำหนด Outcome ตาม Sample ID และแยก Core, Runner และ Report Layer ให้ Runner รวม Source Integrity เข้ากับ Official Gate
+- ตรวจความครอบคลุมของ Fixtures 6/6 และ Inventory A–E ชุดเดิมผ่าน 119/119 (Exit `0`, Failure 0, Error 0, Skip 0) รออนุมัติ module path, สัญญา Mapping/Outcome และขอบเขต Official Gate ก่อนเขียน Known-answer Tests และเก็บ RED
+
+### H-044 — `eval/v0.1-development-evaluation` / TASK-012-R1-B Known-answer Tests
+
+- `KNOWN_ANSWER_TESTS_COMPLETE_PENDING_REVIEW` · เจ้าของโครงการอนุมัติ Pure Core และ Outcome ตาม Sample ID โดยให้ Runner ตัดสิน Official Gate ขั้นสุดท้าย บันทึกสัญญาข้อมูลเข้าและผล Core ใน [Evaluation Plan](docs/v0.1-development-evaluation-plan.md#public-interface-สำหรับ-known-answer-tests)
+- เพิ่ม `tests/test_development_evaluation.py` ครอบคลุม Fixtures ทั้ง 6, Metrics, Evidence Comparison และเหตุผลการระงับคะแนน ชุดใหม่ 21 methods ได้ Fixture checks ผ่าน 2 และ RED 19 เพราะยังไม่มี `scripts.evaluate_development` (Exit `1`, Error 0, Skip 0) ชุดรวมได้ Pass 121, Failure 19 ตาม RED เดียวกัน ส่วนชุดเดิมแยกผ่าน 119/119 (Exit `0`) และ Syntax ผ่าน 34 ไฟล์ (Exit `0`)
+- งานถัดไปให้เจ้าของโครงการ Review Tests และ RED ก่อนอนุมัติ Implementation ส่วนการตรวจ Source Integrity ที่ Official Gate และการ render รายงานทั้งสองรูปแบบรอจุดเรียกของ Runner และ Report Layer
+
+### H-045 — `eval/v0.1-development-evaluation` / TASK-012-R2
+
+- `EVALUATOR_IMPLEMENTATION_COMPLETE_PENDING_REVIEW` · ส่ง Pure Core, Runner ที่ตรวจ Runtime source และ SHA-256, และ Report Layer ที่ใช้ record เดียวกัน เพิ่ม Runner/Report Tests โดยคง Known-answer Tests และ Expected Outcomes เดิม [Evaluation Plan](docs/v0.1-development-evaluation-plan.md)
+- Test-first ได้ RED 19 failures จาก Core ที่ยังไม่มีและ 8 errors จาก Runner ที่ยังไม่มี (Exit `1`) ข้อทดสอบแหล่ง import ที่ชี้ไปยัง Runtime ไฟล์อื่นใน HEAD พบข้อผิดพลาดเพิ่ม 1 กรณีและผ่านหลังตรวจจับคู่ชื่อโมดูลกับ path ชุดรวมผ่าน 151/151 ได้แก่ชุดเดิม 119, Known-answer 21 และ Runner/Report 11 โดย Failure 0, Error 0, Skip 0 (Exit `0`) และ Syntax ตาม CI ผ่าน 38 ไฟล์ (Exit `0`)
+- รัน Development Evaluator ได้ Exit `0` และรายงานสองรูปแบบตรงกันเมื่อ render Markdown จาก JSON รันซ้ำได้ผลทุกไบต์เมื่อ Working Tree Status คงที่ ครอบคลุม 32/32 Sample IDs ผล Intent ตรง 32/32, การตรวจ Contract อัตโนมัติผ่าน 32/32 และ Manual Review รอผู้ทบทวนทั้ง 32 รายการ Baseline เดิมรันซ้ำได้เท่าเดิม [Markdown](reports/v0.1-development-evaluation.md) · [JSON](reports/v0.1-development-evaluation.json)
+- งานถัดไปให้เจ้าของโครงการทบทวนผลบน Development Set และประเมินความหมายของคำตอบ การอนุมัติผลแบบอิสระใช้ขั้นตอนและชุดข้อมูลแยกต่างหาก Remote CI และ Merge รอหลักฐาน
+
 ### แบบบันทึกผล Branch (คัดลอกเมื่อเริ่มงาน ไม่ใช่ผลจริง)
 
 ```markdown
@@ -1097,11 +1132,12 @@ TASK-011 ส่งมอบ `process_text()` และทดสอบ Engine ต
 - [x] เจ้าของโครงการกำหนดขอบเขต Implementation และพัฒนา Candidate Resolver ใน TASK-009
 - [x] พัฒนา Response Selection และตรวจ public Result ที่ขอบเขต Component ใน TASK-010
 - [x] ประกอบ Engine V0.1 และทดสอบผ่าน Public API ใน TASK-011
+- [x] จัดทำแผน Development Evaluation สำหรับ Owner Review ใน TASK-012
 - [ ] พัฒนาและวัดผล AI ทีละ Milestone
 
-- **Current Branch** `feat/v0.1-engine-integration` ตามที่เจ้าของโครงการแจ้ง
-- **Current Task** TASK-011 — Engine Integration V0.1
-- **Status** `READY_FOR_COMMIT` · Local Tests 119/119
-- **Next Step** เจ้าของโครงการตรวจ TASK-011 ก่อนพิจารณา Development Evaluation
-- **Reason** Engine พร้อมให้วัดและวิเคราะห์ผลบน Development Set ด้วย Evaluator เดิม
-- **Git Status** เจ้าของโครงการตรวจและจัดการ Commit/Push · Remote CI และ Merge ของ TASK-011 รอหลักฐาน
+- **Current Branch** `eval/v0.1-development-evaluation` ตามที่เจ้าของโครงการแจ้ง
+- **Current Task** TASK-012-R2 — Development Evaluator Implementation
+- **Status** `EVALUATOR_IMPLEMENTATION_COMPLETE_PENDING_REVIEW`
+- **Next Step** เจ้าของโครงการตรวจ [Development Evaluation](reports/v0.1-development-evaluation.md) และลงผล Manual Review
+- **Reason** การสรุปผลด้านความหมายต้องมีคำตัดสินจากผู้ทบทวน
+- **Git Status** เจ้าของโครงการตรวจผลก่อนดำเนินการ · Remote CI และ Merge รอหลักฐาน
