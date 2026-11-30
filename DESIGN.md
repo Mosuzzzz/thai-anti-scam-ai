@@ -2,8 +2,8 @@
 
 > เอกสารกลางสำหรับการออกแบบ แผนพัฒนา และประวัติการทดลองของโครงการจบ
 >
-> - ฉบับเอกสาร: 0.2 (ปรับสถานะ Repository และ Adaptive Roadmap) | วันที่: 28 พฤศจิกายน 2569 (2026-11-28)
-> - สถานะ AI: Engine V0.1 มี Public API และผ่าน Local Tests การประเมินบน Development Set และการประเมินแบบอิสระยังอยู่ในแผน
+> - ฉบับเอกสาร 0.2 (ปรับสถานะและ Adaptive Roadmap) | วันที่ 30 พฤศจิกายน 2569 (2026-11-30)
+> - V0.1 มี Engine แบบข้อความเดี่ยว Terminal Chat และ Feedback Export ที่ Owner ทดลองบน macOS ผลประเมินชุดพัฒนาที่เผยแพร่มาจาก TASK-012 ซึ่งยังรอ Manual Review การประเมินอิสระและ Scam Detection อยู่ในแผน
 > - Repository: `thai-anti-scam-ai` (ชื่อที่เจ้าของโครงการเลือก); ชื่อทางการของงานวิจัยยังไม่สรุป
 
 ## 1. วัตถุประสงค์และขอบเขต
@@ -55,8 +55,8 @@
 
 ## 4. กรณีศึกษา PyBot (Phase 2 / TASK-001)
 
-Repository: https://github.com/huggingface/pybot  
-Revision ที่ Codex รายงานว่าตรวจ: `7d63c7fbebb44c7e466e5c8b5c1f341ab767929e`  
+Repository: https://github.com/huggingface/pybot\
+Revision ที่ Codex รายงานว่าตรวจ: `7d63c7fbebb44c7e466e5c8b5c1f341ab767929e`\
 Source revision ที่ CLI ระบุ: `24cbc0439e07fd015c0747ab3be6e782a42b5c5b` (Codex รายงานว่าไม่พบใน API ของ Repository สาธารณะ)
 
 ### 4.1 ข้อค้นพบจากรายงาน
@@ -119,7 +119,7 @@ Codex เสนอ Memory ใน V0.1; เอกสารนี้เสนอ�
 
 เอกสารต่อยอดจาก TASK-004-R4 รวบรวม Static Source Trace ที่ตรวจซ้ำจาก Public Snapshot ตาราง Mapping เหตุผลที่เลือกและไม่เลือกแนวทาง รวมถึงคำถามสำหรับนำเสนอ [PyBot Reference Mapping และเหตุผลด้านสถาปัตยกรรม](docs/pybot-reference-and-design-rationale.md)
 
-## 5. สถาปัตยกรรม AI ของเรา (ข้อเสนอ)
+## 5. สถาปัตยกรรม AI ของเรา
 
 ### 5.1 Prototype V0.1
 
@@ -134,11 +134,11 @@ flowchart TD
     G --> A
 ```
 
-Engine แยกจาก CLI เพื่อให้ทดสอบและนำกลับไปใช้ได้ กฎมีลำดับที่ชัดเจนและผลซ้ำได้เมื่อ Input เท่ากัน ไม่ทำให้ข้อผิดพลาดภายในกลายเป็นคำตอบที่เหมือนประมวลผลสำเร็จ; แยก Unknown จาก Error เก็บ Original Text ไว้ระหว่างประมวลผลและสร้าง Normalized Text แบบระมัดระวัง (เสนอ NFC และจัดช่องว่างรอบข้อความ) ไม่ลบช่องว่างหรืออักขระภาษาไทยโดยพลการ ไม่บันทึกข้อความผู้ใช้จริงลง Log โดยอัตโนมัติ
+Engine แยกจาก CLI กฎมีลำดับชัดเจนและให้ผลซ้ำได้เมื่อ Input กับชุดกฎตรงกัน Engine ตรวจ Raw Input ก่อนสร้าง Matching Text ด้วย `strip() + NFC` และส่งข้อผิดพลาดตามสัญญา ส่วนคำตอบ `UNKNOWN` มาจากเส้นทางที่ตัดสินได้ตามปกติ
 
 TASK-004 กำหนด Intent V0.1 แปดประเภท ได้แก่ `GREETING`, `BOT_IDENTITY`, `BOT_CAPABILITIES`, `THANKS`, `FAREWELL`, `HELP`, `UNKNOWN` และ `EMPTY_INPUT` ตาม D-013 ข้อกำหนดฉบับปัจจุบันแยกคำถามความสามารถออกจากการขอความช่วยเหลือทั่วไป และแยกข้อความว่างออกจากข้อความนอกขอบเขต [ข้อกำหนดพฤติกรรม AI V0.1](docs/v0.1-behavior.md)
 
-Proposed Contract รับ Python `str` และคืน `intent`, `response` ภาษาไทย และ `rule_id` ตาม D-014 เกณฑ์เชิงหน้าที่สำหรับต้นแบบคือผ่าน Behavioral Regression Tests ที่กำหนดจาก Test Specification ใช้ CLI แยกจาก Engine และใช้ Python Standard Library โดยไม่มี LLM ขณะทำงาน
+Public API ใช้ข้อกำหนดที่ต่อยอดจาก D-014 โดย `process_text()` รับ built-in `str` และคืน `Result` ที่มี `intent`, `response` ภาษาไทย และ `rule_id` ตามสัญญาใน §5.4 Core ใช้ Python Standard Library ส่วน Terminal Chat ใช้ dependency เสริมของตนเอง
 
 ### 5.2 เป้าหมายสถาปัตยกรรมระยะยาว
 
@@ -163,7 +163,7 @@ Risk Result ควรมีระดับความเสี่ยง ปร�
 - เป้าหมายระยะยาวคือรองรับ Android, iOS, Desktop และ Web โดยพิจารณา On-device Processing ตามข้อจำกัดของแต่ละแพลตฟอร์ม ใช้ Python เป็น Reference Implementation สำหรับศึกษาและพัฒนาพฤติกรรม AI ในระยะนี้ ภาษาสำหรับ Production ยังรอผลศึกษา
 - ศึกษา Python, Rust, C++, Kotlin/Java และทางเลือกอื่นตามความเหมาะสม ใช้ผลทดลองเทียบความถูกต้องของภาษาไทย เวลา/ภาระ CPU หน่วยความจำ ขนาด Library ความปลอดภัย การเชื่อมต่อแพลตฟอร์ม และต้นทุนบำรุงรักษา Mobile Native Library และ Rust เป็นข้อเสนอของอาจารย์วันที่ 30 พฤศจิกายน 2569 การเลือกภาษายังรอหลักฐานจากการทดลอง
 - ใช้ Behavioral Specification, Regression Tests และ Python Reference ตรวจความเทียบเท่าของ Engine หากเปลี่ยนภาษา โดยเทียบเวอร์ชันและนโยบาย Unicode, พฤติกรรม Regex แบบเต็มช่วง และการแปลง Evidence Span ให้ตรงพิกัด Unicode code points แบบครึ่งเปิดใน Matching Text
-- TASK-016 ครอบคลุม Interactive Terminal Chat & Test Distribution และศึกษาความเป็นไปได้ของ Mobile Deployment เบื้องต้น การ Port Engine และสร้าง Mobile Application อยู่ในงานอนาคต เริ่มพิจารณา Scam Detection เมื่อพื้นฐานภาษาไทยและบทสนทนาเสถียรพอตามเกณฑ์ที่ตกลงกับเจ้าของโครงการ [เกณฑ์ความพร้อมบทสนทนา](docs/v0.1-thai-conversation-quality.md#conversation-readiness-ก่อนพิจารณา-scam-detection)
+- TASK-016 ส่งมอบ Terminal Chat กับ Feedback Export และศึกษาการแชร์ Core ข้ามแพลตฟอร์มบนเอกสารและ Python Reference การทดลอง PoC, Benchmark และการเลือกภาษาสำหรับ Production ยังอยู่ในอนาคต เริ่มพิจารณา Scam Detection เมื่อพื้นฐานภาษาไทยและบทสนทนาผ่านเกณฑ์ที่ตกลงกับเจ้าของโครงการ [Feasibility Research](docs/cross-platform-feasibility.md) · [เกณฑ์ความพร้อมบทสนทนา](docs/v0.1-thai-conversation-quality.md#conversation-readiness-ก่อนพิจารณา-scam-detection)
 
 ### 5.3 โครงสร้าง Repository ระยะแรก (ข้อเสนอ; มี README เริ่มต้นแล้ว)
 
@@ -195,7 +195,7 @@ thai-anti-scam-ai/            # ชื่อ Repository ที่เลือก
 
 ### 5.4 Engine Integration Contract V0.1
 
-TASK-011 ใช้ `thai_ai.engine.process_text(text, *, rules=...)` เป็นจุดเข้า Engine คืน frozen `thai_ai.result.Result` ตัวเดิม ผู้เรียกใช้ชุดกฎเริ่มต้นแปดรายการที่อยู่ใน `matching._DEFAULT_RULES` จาก TASK-007 (H-034/H-035) หรือส่ง tuple ของ Rule ผ่าน keyword `rules` ชุดเริ่มต้นไม่มี explicit UNKNOWN และ EMPTY_INPUT มาจาก Routing
+TASK-011 ประกอบ `thai_ai.engine.process_text(text, *, rules=...)` ให้คืน frozen `thai_ai.result.Result` ผู้เรียกใช้ชุดกฎเริ่มต้น หรือส่ง tuple ของ `Rule` ผ่าน keyword `rules` ชุดใน TASK-011 มีแปดกฎ ส่วน `matching._DEFAULT_RULES` ปัจจุบันมีสิบกฎและไม่มี explicit UNKNOWN `EMPTY_INPUT` มาจาก Input Routing [Engine entry point](thai_ai/engine.py) · [Default Rules](thai_ai/matching.py)
 
 | ขั้น | ข้อมูลเข้า → ออก | สัญญาข้อผิดพลาด |
 | --- | --- | --- |
@@ -203,9 +203,17 @@ TASK-011 ใช้ `thai_ai.engine.process_text(text, *, rules=...)` เป็�
 | Validation และ Normalization | Raw built-in str → `_NormalizedText` พร้อม Raw, Matching Text และ kind เรียก `normalize_text` ครั้งเดียว ซึ่งตรวจ Raw ก่อน `strip() + NFC` | ส่งต่อ `TypeError` หรือ `ValueError` พร้อมเหตุและ raw code-point offset ตาม Policy |
 | Routing และ Collection | `empty`/ `format_only` → Decision Record ของ Input path โดยตรง ส่วน `content` → Exact/Regex fullmatch, Guards, Candidate และ Role Evidence จาก Matching Text พร้อม registry เดิม | ส่งต่อข้อผิดพลาดของ Matcher หรือ Guard และข้ามทั้งคู่ใน early paths |
 | Resolver | Candidate, Role Evidence, ความยาว Matching Text และ registry เดิม → frozen Decision Record | ส่งต่อข้อผิดพลาดของ Configuration, Candidate, Evidence หรือ Resolver |
-| Response และ Result | Decision Record และ registry instance เดิม → Template R6 ตาม Intent/path → `Result(intent, response, rule_id)` | ส่งต่อข้อผิดพลาดของ Decision, Registry, Template หรือการสร้าง Result โดยรักษา Exception เดิม |
+| Response และ Result | Decision Record และ registry instance เดิม → Template ตาม R6 และ Response Amendments → `Result(intent, response, rule_id)` | ส่งต่อข้อผิดพลาดของ Decision, Registry, Template หรือการสร้าง Result โดยรักษา Exception เดิม |
 
 Engine แชร์เส้นทางตั้งแต่ Normalization ถึง Decision กับ `decide()` เพื่อรักษา Routing และนโยบายเดิม พิกัดหลักฐานอยู่ใน Matching Text ส่วน JSON เป็นหน้าที่ของผู้เรียกและใช้ `null` สำหรับ `rule_id=None`
+
+กรณี ZWSP เดี่ยวในฐาน R6 อยู่ใน path `format_only` คืน `UNKNOWN` และใช้ Template `unknown_format_only` ส่วน `no_match` ใช้เมื่อการจับคู่และ Guards ไม่ได้ Candidate ที่ผ่านเงื่อนไข ข้อความสรุปที่เรียก format-only ว่า fallback แบบ no-match อยู่ใน Regression Specification ฐาน R6 ที่ตัวประเมินตรวจ SHA-256 ปัจจุบันให้อ่านคู่กับกรณี R6 ที่อนุมัติและ amendments [R6 Approved Outcomes](docs/v0.1-regression-spec.md#approved-outcomes-และ-open-decisions) · [TASK-013](datasets/regression/v0.1-task-013-amendment.json) · [TASK-014](datasets/regression/v0.1-task-014-amendment.json) · [TASK-015](datasets/regression/v0.1-task-015-amendment.json) · [TASK-015-R3 Responses](datasets/regression/v0.1-task-015-response-amendment.json)
+
+### 5.5 Terminal Chat และ Feedback
+
+Terminal Chat ใช้ Python API เดียวกับ Tests เก็บสูงสุด 10 คู่ที่เข้าเกณฑ์ในหน่วยความจำของ CLI เพื่อเรียกข้อความเดิมและเลือกส่งออกหลัง Consent คำสั่ง `/reset` วาดหน้าจอใหม่และคงประวัตินี้ไว้ `process_text()` ทำงานแบบข้อความเดี่ยวโดยไม่อ่านประวัติจาก CLI [วิธีติดตั้ง](README.md#getting-started) · [วิธีส่ง Feedback](README.md#ส่ง-feedback-โดยสมัครใจ)
+
+Feedback Schema v1 ระบุ `engine.source_sha256` เป็น SHA-256 ที่คำนวณเมื่อสร้าง Preview โดยเรียงไฟล์ `.py` ใน Core ตามพาธเทียบกับ `thai_ai/` แล้วรวมพาธแบบ POSIX เข้ารหัส UTF-8 ตามด้วย NUL และ SHA-256 แบบไบต์ของแต่ละไฟล์ ค่า `engine.commit` เป็น `null` fingerprint จึงระบุ source บนดิสก์ในรอบนั้น ส่วนการตรวจ source ที่โหลดและเทียบกับ revision เป็นหน้าที่ของ Official Gate ของ Development Evaluator [Feedback Schema v1](docs/feedback-schema-v1.json) · [Source fingerprint](terminal_feedback.py) · [Development Runner](scripts/development_runner.py)
 
 ## 6. หน้าที่และ Workflow
 
@@ -252,7 +260,8 @@ flowchart TD
 4. รัน Regression Tests ทั้งหมดที่เกี่ยวข้อง เก็บ Baseline และผลเปรียบเทียบเมื่อมีความหมาย
 5. ChatGPT และเจ้าของโครงการตรวจ Diff รายงาน และการเปลี่ยน Scope
 6. ทุก Branch ต้องอัปเดต DESIGN.md ก่อนเจ้าของโครงการ Commit และ Push ตาม D-012 โดยบันทึกงาน เหตุผล การเปลี่ยนแผน ผลทดสอบจริง และข้อจำกัด เก็บรายงานขนาดใหญ่ไว้ใน `reports/` แล้วลิงก์จาก DESIGN.md
-7. เจ้าของโครงการ Commit, Push, Merge และ Tag ตามความเหมาะสม ตรวจผลบน `main` หลัง Merge; หากยังไม่ผ่านให้คงสถานะ Blocked/Failed ไม่เริ่ม Milestone ถัดไปโดยพลการ
+7. ทุก TASK ผ่าน Documentation Consistency ก่อนส่งมอบและปิดงานตาม AGENTS.md
+8. เจ้าของโครงการ Commit, Push, Merge และ Tag ตามความเหมาะสม ตรวจผลบน `main` หลัง Merge หากยังไม่ผ่านให้คงสถานะ Blocked หรือ Failed และรอแก้ไขก่อนเริ่ม Milestone ถัดไป
 
 ### 6.3 Continuous Integration (เพิ่มใน TASK-003)
 
@@ -310,6 +319,14 @@ Local Verification ยืนยันว่าโค้ดและชุดท�
 
 **ก่อน Merge** ตรวจหลักฐาน Remote CI แยกจาก Local Verification และบันทึก Git ตามข้อมูลที่เจ้าของโครงการยืนยัน
 
+### 6.5 แผนที่เอกสาร
+
+| ประเภท | เอกสารและขอบเขตที่ใช้ |
+| --- | --- |
+| Current Documentation | [README.md](README.md) สำหรับผู้ทดลอง · [AGENTS.md](AGENTS.md) สำหรับข้อกำหนดงาน · DESIGN.md §5.1 และ §5.4–5.5 สำหรับระบบปัจจุบัน · [Behavioral Specification](docs/v0.1-behavior.md) สำหรับสัญญาและทางไปยัง amendments · [Feedback Schema v1](docs/feedback-schema-v1.json) สำหรับรูปแบบไฟล์ |
+| Historical Record | §11 เก็บผลแต่ละรอบ · [Regression Specification R6](docs/v0.1-regression-spec.md) เป็นฐานที่ตรึง SHA-256 และใช้กับ amendments · [Evaluation Plan](docs/v0.1-development-evaluation-plan.md) เก็บวิธีและขอบเขต TASK-012 · [reports/](reports/) เก็บผลตามรอบ ส่วนเอกสาร PyBot, Behavioral Contract, Rule Architecture, Resolver, Thai Text Processing และการศึกษาภาษาไทยใน `docs/` ระบุผลตาม Task และ Snapshot ของตน |
+| Future Proposal | DESIGN.md §5.2 และ §7 สำหรับเป้าหมายและ Adaptive Roadmap · [Cross-platform Feasibility](docs/cross-platform-feasibility.md) มีข้อค้นพบจาก Python Reference และข้อเสนอ Platform Adapters กับแผน PoC ที่รอทดลอง |
+
 ## 7. Roadmap ตาม Branch (Adaptive Roadmap)
 
 แผนด้านล่างเป็นทิศทางเบื้องต้น ไม่ใช่รายการงานที่ล็อกไว้; ทบทวนก่อนเริ่มแต่ละ Branch ตามผลการศึกษาและการทดสอบ
@@ -341,8 +358,8 @@ Local Verification ยืนยันว่าโค้ดและชุดท�
 | 04h | `eval/v0.1-development-evaluation` | Development Evaluation & Error Analysis (TASK-012 Analysis) | ANALYSIS_PENDING_OWNER_REVIEW · H-041 |
 | 04i | `feat/v0.1-conversational-coverage` | Conversational Coverage Refinement (TASK-013) | MERGED ตามที่เจ้าของโครงการแจ้ง · H-051 |
 | 04j | `feat/v0.1-thai-language-analysis` | Thai Language Analysis, Behavioral Design & Implementation (TASK-014-R1–R4) | MERGED · Remote CI ผ่านตามที่เจ้าของโครงการยืนยัน · H-055 |
-| 04k | `feat/v0.1-thai-conversation-quality` | Thai Semantic Analysis, Conversation Quality & Pattern Implementation (TASK-015-R1–R4) | READY_FOR_COMMIT · H-058 |
-| 04l | รอเจ้าของโครงการกำหนด | Interactive Terminal Chat & Test Distribution พร้อมศึกษา Mobile Deployment Feasibility เบื้องต้น (TASK-016) | PLANNED · D-051 |
+| 04k | `feat/v0.1-thai-conversation-quality` | Thai Semantic Analysis, Conversation Quality & Pattern Implementation (TASK-015-R1–R4) | MERGED · Remote CI ผ่านตามที่เจ้าของโครงการยืนยัน · H-059 |
+| 04l | `feat/v0.1-interactive-terminal-chat` | Terminal Chat, Feedback, Cross-platform Feasibility และ Final Documentation Audit (TASK-016) | READY_FOR_OWNER_FINAL_GATE · H-064 |
 | 04 | `feat/v0.1-basic-chatbot` | AI Prototype V0.1 ตามแผนเดิม | PLANNED · รออนุมัติขอบเขตงานต่อ |
 | 05 | `feat/v0.2-intent-variants` | V0.2 | PLANNED |
 | 06 | `feat/v0.3-informal-thai` | V0.3 | PLANNED |
@@ -518,6 +535,22 @@ TASK-011 ส่งมอบ `process_text()` และทดสอบ Engine ต
 ### 14 — Application (ยังไม่เลือก Branch)
 
 หลังผ่านเกณฑ์ AI Engine จึงหารืออาจารย์ว่าจะเลือก Text Detection, OCR จากภาพ, Speech-to-Text จากเสียงที่ได้รับอนุญาต, AI Assistant หรือรูปแบบอื่น การตรวจเสียงระหว่างโทรจริงมีข้อจำกัดสิทธิ์ของระบบปฏิบัติการ ไม่ถือว่าเป็น Requirement ที่อนุมัติแล้ว ต้องพิจารณาเครื่องมือแปลงข้อมูล ความเป็นส่วนตัว และการทดลองกับมนุษย์ก่อนเลือกแพลตฟอร์มและ Branch เพิ่มเติม
+
+### หัวข้อศึกษาหลัง TASK-016 (Proposed)
+
+Owner สนใจความสามารถของ PyBot เพิ่มเติมหลังทดลอง Conversation Memory และ Contextual Arithmetic ให้เริ่มจาก **PyBot Capability Gap Analysis** ใน TASK ถัดไปที่ได้รับอนุมัติ กลับไปตรวจรายงาน TASK-001 และแหล่งอ้างอิงจริง แยกสิ่งที่ยืนยันจากการทดลองหรือ source ออกจากข้อสันนิษฐาน แล้วใช้ผลกำหนดเกณฑ์สำหรับโครงการโดยไม่คัดลอก Implementation [TASK-001](#4-กรณีศึกษา-pybot-phase-2--task-001) · [PyBot Reference Mapping](docs/pybot-reference-and-design-rationale.md)
+
+| หัวข้อ | สิ่งที่ต้องศึกษา |
+| --- | --- |
+| Thai Natural Language Understanding และ Entity Extraction | ตรวจขอบเขตวลี ภาษาพูด การละประธาน จำนวน หน่วย และการอ้างถึงคำนาม พร้อมเก็บช่วงข้อความและกรณีคลุมเครือ |
+| Session Memory และ Conversation State | ให้ความสำคัญกับหน่วยความจำแบบ in-memory ของแต่ละ Session กำหนดการเริ่ม Session ใหม่ การ Reset และข้อมูลที่เข้าถึงได้ตามสัญญา แยก State แต่ละ Session และแยก Feedback History ไว้ที่ CLI พิจารณาคง `process_text()` แบบ stateless กับ Session API แยกเป็นข้อเสนอที่รอทบทวน |
+| Context และ Reference Resolution / Multi-turn Conversation | ศึกษาว่าคำอ้าง เช่น “เรื่องแรก” หรือ “ชิ้นเดิม” มีตัวอ้างอิงเมื่อใด กำหนดเกณฑ์การถามย้ำเมื่อหลักฐานไม่พอและตรวจการเปลี่ยนหัวข้อระหว่างรอบ |
+| Rule-based Mathematical Reasoning | แยกการเข้าใจคำถาม การดึงจำนวนและหน่วย การระบุสิ่งที่อ้างถึงจากบริบท และการคำนวณด้วยตัวดำเนินการที่อนุญาต ห้ามใช้ `eval()` กับข้อความผู้ใช้ ต้องตรวจหน่วย ขอบเขต และความกำกวมก่อนคำนวณ |
+| Knowledge Base และ Domain-specific Modules | ประเมินแหล่งข้อมูลที่ตรวจย้อนกลับได้ ขอบเขตของแต่ละโดเมน และวิธีกำกับความไม่แน่นอน |
+| Multi-turn Evaluation | กำหนดผลคาดหวังต่อ Turn/Session ก่อนพัฒนา ตรวจการอ้างอิง การถามกลับ การเริ่มใหม่หรือ Reset และการไม่ปะปนระหว่าง Session แยกกรณีพัฒนาจากชุดประเมินอิสระ |
+| Scam Detection | พิจารณาเมื่อมีหลักฐานว่าพื้นฐานภาษาไทย บริบท การอธิบายผล และเกณฑ์ประเมินพร้อมตามที่ Owner อนุมัติ |
+
+ลำดับ ขอบเขต และ Milestone ปรับได้ตามหลักฐานและทรัพยากร โดยให้ Owner อนุมัติก่อนเริ่มแต่ละงาน
 
 ## 8. Dataset, Benchmark และการทดลอง
 
@@ -1164,6 +1197,70 @@ TASK-011 ส่งมอบ `process_text()` และทดสอบ Engine ต
 - เทสต์เจาะจง Response และ Evaluator ผ่าน 3/3 (Exit `0`, Failure 0, Error 0, Skip 0) ใช้ checkout fixture ในหน่วยความจำ ตรวจ 11 เส้นทาง ลำดับ Amendment และการจับ `TEMPLATE_MISMATCH` ผล Full Suite ใช้ 174/174 จาก H-057 รอบนี้แก้สองไฟล์ Markdown และตรวจด้วย Python ว่าส่วนที่เพิ่มไม่มี trailing whitespace ช่องว่างท้ายบรรทัด 3 จุดในเนื้อหาเดิมใช้ Markdown hard break
 - บันทึกทิศทาง Cross-platform และ Python Reference ตาม D-051 เจ้าของโครงการตรวจและจัดการ Selective Staging ของ 14 ไฟล์ใน TASK-015 ก่อน Commit/Push · Remote CI และ Merge รอหลักฐาน · งานถัดไปที่วางไว้คือ TASK-016 ตามขอบเขตใน §5.2
 
+### H-059 — `feat/v0.1-interactive-terminal-chat` / TASK-016-R1
+
+- วันที่ 2026-11-30 · `TERMINAL_CHAT_DISTRIBUTION_READY_FOR_OWNER_REVIEW` · Local Gate `READY_FOR_COMMIT` · Commit/Push รอ Owner Review · Remote CI `PENDING_REMOTE_VERIFICATION` · Merge รอหลักฐาน
+- **หลักฐานก่อนเริ่มจาก Owner** TASK-015 Merge แล้วและ Remote CI ผ่าน Owner สร้าง Branch จาก Merge Commit `9914525` การรัน baseline ครั้งแรกมี 8 failures และ 2 errors พร้อม `Cached bytecode prevents source verification: thai_ai` หลังย้าย `__pycache__` ไปเก็บนอก Repository ชุดเดิมผ่าน 174/174 ใน 1.044 วินาทีโดย Source Code และ Tests เดิม งานรอบนี้ใช้ baseline ที่ Owner ให้และคงการตรวจ Source Integrity เดิม
+- ใช้ `PromptSession` หนึ่ง instance ต่อการสนทนาเพื่อคงพรอมต์ไทยบรรทัดเดียวและแก้ไขข้อความในเทอร์มินัล ส่ง `str` ที่พรอมต์คืนให้ `process_text()` โดยตรง `/reset` วาดหน้าจอใหม่ `/trace` แสดง `ascii()` ของ Raw Input, code points, จำนวนและพาธตามคำสั่ง ใช้ `InMemoryHistory` สำหรับประวัติระหว่างรัน
+- **การติดตั้งจริง** บน macOS 27.2.1 arm64 / CPython 3.14.8 สร้าง `.venv` ใหม่ด้วย `python3 -B -m venv .venv` และติดตั้งด้วย `.venv/bin/python3 -B -m pip install --no-compile -r requirements-chat.txt` จาก PyPI สำเร็จ (Exit `0`) `pip 26.2.1` รายงาน `pip check` เป็น `No broken requirements found.` (Exit `0`) เลือก `prompt_toolkit 3.0.53` (BSD-3-Clause) ซึ่งประกาศ Python 3.14 และระบุ `wcwidth>=0.1.4` เป็น Runtime Dependency เดียว `wcwidth 0.9.5` (MIT) ไม่มี Dependency ต่อ Pin ทั้งสองเวอร์ชัน ไฟล์ wheel อาจต่างตามแพลตฟอร์มและ requirements ใช้ version pins โดยไม่มี artifact hashes [prompt_toolkit](https://pypi.org/project/prompt-toolkit/3.0.53/) · [Release Notes](https://github.com/prompt-toolkit/python-prompt-toolkit/releases/tag/3.0.53) · [wcwidth](https://pypi.org/project/wcwidth/0.9.5/)
+- **Unit tests** `python3 -B -m unittest -v tests.test_run_chat` บนโค้ดเดิมได้ RED 5 methods (1 failure, 5 errors รวม subtests, Exit `1`) จากจุดเรียก CLI loop ที่ยังไม่มีและการแจ้ง Dependency ที่ยังขาด ก่อน Implement ตรวจ Expected Rule ID ให้ตรงกฎ `greeting.direct` จาก Runtime เดิม หลัง Implement ผ่าน 5/5 (Exit `0`) ใช้พรอมต์จำลองและ Engine จริงเพื่อตรวจ Raw, คำสั่ง, Validation และผลแสดงผล
+- **รันโปรแกรมจริง** `python3 -B run_chat.py` ผ่าน macOS PTY สาม session (Exit `0` ทั้งสาม) ตรวจสี Banner/พรอมต์ การพิมพ์และลบข้อความไทยกลางบรรทัด การวางข้อความมี NBSP, Raw แบบ escaped, Input Error, ข้อความว่าง, `/help`, `/debug`, `/trace`, `/reset`, `/exit`, `Ctrl+C`, `Ctrl+D` และตรวจรายการไฟล์ใน Checkout คงเดิมหลังสนทนา ครั้งแรกตัวตรวจสีเจอ `NO_COLOR=1` ครั้งที่สองตัวอ่าน PTY พบพรอมต์จากการวาดซ้ำก่อนผลคำสั่ง ทั้งสอง Exit `1` แก้สภาพแวดล้อมและตัวอ่านทดสอบแล้วผ่าน โปรแกรมจริงใน Python ที่ไม่มี `prompt_toolkit` คืน Exit `1` พร้อมคำสั่งติดตั้ง และใน Virtual Environment เมื่อไม่มีเทอร์มินัลโต้ตอบคืน Exit `1` พร้อมคำแนะนำ
+- **Quality Gate** `python3 -B -m scripts.run_tests` ผ่าน 179/179 ทั้งใน Python ที่ไม่มี `prompt_toolkit` และใน `.venv` โดยใช้ checkout fixture สำหรับข้อมูล Git ของ Development Runner Tests รอบตรวจซ้ำเจอ cache ใน `thai_ai/` อีกครั้งและได้ 8 failures, 2 errors (Exit `1`) พร้อมข้อความ Source Integrity เดิม ยังไม่ทราบว่า process ใดสร้าง cache รันด้วย `PYTHONPYCACHEPREFIX` หรือ `-X pycache_prefix` ชี้พาธว่างแล้วผ่าน 179/179 ทั้งสองสภาพแวดล้อม (Exit `0`, Failure 0, Error 0, Skip 0) โดยเก็บ cache ที่พบไว้
+- **ตรวจไฟล์** Python syntax ผ่าน 43 ไฟล์ ตรวจ UTF-8 และ trailing whitespace ของส่วนที่แก้ผ่าน SHA-256 ของไฟล์คุ้มครอง 66 ไฟล์และ H-001 ถึง H-058 ตรงเดิม ตรวจ `.gitignore` พบกฎสำหรับ `.venv/`, Python cache และไฟล์ local secrets อยู่แล้ว
+- **ไฟล์** แก้ `run_chat.py`, `README.md`, `AGENTS.md`, `DESIGN.md` เพิ่ม `requirements-chat.txt`, `tests/test_run_chat.py`
+- **ข้อจำกัดและงานถัดไป** Linux และ Windows PowerShell `NOT_TESTED` ผล macOS เป็น PTY และยังขึ้นกับการแสดงผลของแอปเทอร์มินัล Manual Review ของ TASK-012 ยัง Pending ให้ Owner ตรวจงาน R1 แล้วเสนอทดสอบการติดตั้งและการแก้ข้อความไทยบน Linux กับ Windows ใน R2 เพื่อเก็บหลักฐานก่อนตัดสินใจเรื่อง CLI CI
+
+### H-060 — `feat/v0.1-interactive-terminal-chat` / TASK-016-R2
+
+- วันที่ 2026-11-30 · `FEEDBACK_COLLECTION_READY_FOR_OWNER_REVIEW` · Local Gate ผ่านในสำเนา source ที่ไม่มี cache · Commit/Push รอ Owner Review · Remote CI `PENDING_REMOTE_VERIFICATION` · Merge รอหลักฐาน
+- ปรับ ASCII Art และหัวโปรแกรม `THAI-ANTI-SCAM-AI` รักษาสีและพรอมต์บรรทัดเดียว ใช้ completion ใกล้เคอร์เซอร์สำหรับคำสั่ง `/` และเพิ่มคำแนะนำ Activate `.venv` ตามที่ Owner พบว่า Python ภายนอกไม่มี `prompt_toolkit`
+- `/report` เลือกได้จาก 10 คู่ล่าสุดที่ข้อความและคำตอบอยู่ในขอบเขต 2,048 และ 4,096 code points ตามลำดับ ใช้ชุดเดียวกับปุ่มลูกศรขึ้น เลือกหมวดและระบุเจตนาหรือความคิดเห็นได้ต่อคู่ ผู้ทดลองตรวจ JSON แล้วตอบ `yes` เพื่อสร้างไฟล์ใหม่แบบ exclusive ใน `feedback/` การยกเลิกและออกจากแชตจะไม่สร้างรายงาน
+- Schema v1 บันทึก Raw Input เดิมและ Intent, Response, Rule ID จาก Engine รายงานระบุ Engine V0.1, SHA-256 จาก source บนดิสก์ขณะสร้างตัวอย่าง และ `commit: null` สำหรับ Commit ที่ไม่ทราบ ทีมวิจัยเก็บรายงานดิบภายนอก Repository และทบทวนก่อนใช้ปรับกฎ ผลสมัครใจใช้ศึกษาเคสและไม่นับเป็น Accuracy หรือ Held-out [Feedback JSON Schema v1](docs/feedback-schema-v1.json) · [คู่มือส่ง Feedback](README.md#ส่ง-feedback-โดยสมัครใจ)
+- `python3 -B -m unittest -v tests.test_run_chat` บน CLI เดิมได้ RED 12 methods (2 failures, 7 errors, Exit `1`) จาก Banner/คำแนะนำเดิมและจุดเรียกที่ยังไม่มี หลัง Implement และเพิ่มการตรวจลบไฟล์บางส่วนเมื่อเขียนพลาดได้ 13/13 (Exit `0`) พรอมต์จำลองและ Engine จริงตรวจการเลือกคู่, Unicode, Consent, การยกเลิก, ชื่อไฟล์ใหม่, I/O Error และการออกตามปกติ
+- **macOS 27.2.1 arm64 / CPython 3.14.8** ใช้ `.venv` เดิม (`prompt_toolkit 3.0.53`, `wcwidth 0.9.5`, `pip check` Exit `0`) ทั้ง `python3 -B run_chat.py` และ `python3 -B -m run_chat` ผ่าน PTY (Exit `0`) ตรวจเมนู `/` และ Tab, การแก้ไขและวางภาษาไทย, การเรียกข้อความด้วยปุ่มขึ้น, การยกเลิกก่อนบันทึก และไฟล์จากสองคู่ที่เลือก ครั้งแรก PTY ไม่แสดงเมนูเมื่อไม่มี CPR และไม่จองพื้นที่ (Exit `1`) หลังจองพื้นที่เฉพาะตอนเติมคำสั่งตรวจซ้ำผ่าน Python ภายนอก `.venv` คืน Exit `1` พร้อมคำสั่ง Activate และติดตั้ง
+- **Quality Gate** `python3 -B -m scripts.run_tests` พร้อม checkout fixture ใน Checkout เดิมเจอ `Cached bytecode prevents source verification: thai_ai` (187 tests, 8 failures, 2 errors, Exit `1`) ทดสอบซ้ำในสำเนาที่ตรวจ SHA-256 ตรงกัน 74 ไฟล์และไม่มี bytecode ได้ 187/187 ทั้ง Python ที่ไม่มี `prompt_toolkit` และใน `.venv` (Exit `0`, Failure 0, Error 0, Skip 0) เก็บ cache 13 ไฟล์เดิมไว้โดยค่า SHA-256 ตรงเดิมและใช้ Cache Path ค่าเริ่มต้นทุกครั้ง
+- **ไฟล์** แก้ `.gitignore`, `README.md`, `DESIGN.md`, `run_chat.py`, `tests/test_run_chat.py` เพิ่ม `terminal_feedback.py` และ `docs/feedback-schema-v1.json`
+- **ข้อจำกัดและงานถัดไป** ระบบให้ผู้ทดลองคัดข้อมูลระบุตัวตนเอง Linux และ Windows PowerShell `NOT_TESTED` ผล macOS มาจาก PTY Manual Review ของ TASK-012 ยัง Pending ให้ Owner ตรวจตัวอย่างส่งออกและจัดเก็บ cache นอก Checkout ด้วยตนเองก่อนตรวจ Gate ใน Checkout เดิม เสนอทดสอบ Terminal บน Linux และ Windows ก่อนพิจารณา CLI CI
+
+### H-061 — `feat/v0.1-interactive-terminal-chat` / TASK-016-R2.1
+
+- วันที่ 2026-11-30 · `TERMINAL_UX_REFINEMENT_READY_FOR_OWNER_REVIEW` · Full Suite Gate `NEEDS_REVISION` · Remote CI และ Merge รอหลักฐาน
+- **Owner Review** Owner ทดลองบน macOS และยืนยันว่าสนทนาและส่งออกได้ตามต้องการ รายงาน `report-q1sxybq9.json` มี 4 turns พร้อม Actual Intent, Actual Response, Rule ID, Feedback Category, Source SHA-256 และ Consent ตามที่ Owner แจ้ง Owner ขอเปลี่ยน Banner และย่อขั้นตอนยืนยัน
+- สร้าง ASCII Art แบบเส้น 4 บรรทัดสำหรับ `THAI-ANTI-SCAM-AI` โดยคงสี Cyan และ V0.1 หลัง Preview ตอบ `y/Y` เพื่อบันทึก หรือ `n/N` เพื่อยกเลิก ค่าเปล่าหรือค่าอื่นจะถามใหม่ เอกสารระบุการใช้ `/cancel`, `Ctrl+C` และ `Ctrl+D` ตามเดิม
+- **ผลทดสอบ** ก่อนแก้ 3 tests เจาะจงได้ 2 failures (Exit `1`) จาก Banner และ Consent เดิม หลังแก้ `python3 -B -m unittest -v tests.test_run_chat` ผ่าน 16/16 และ `python3 -B -m unittest tests.test_engine tests.test_run_chat` ผ่าน 28/28 (Exit `0` ทั้งคู่) บน macOS 27.2.1 arm64 / Python 3.14.8 การทดสอบ PTY เจาะจงผ่าน (Exit `0`) หลังแก้ตัวอ่านที่จับข้อความข้าม ANSI ไม่ได้ในครั้งแรก ตรวจสี Banner, Preview, การถามซ้ำ, ยกเลิกด้วย `N`, ยืนยันด้วย `Y` และกลับไปสนทนา
+- **Full Suite** `python3 -B -m scripts.run_tests` พร้อม checkout fixture ได้ `Ran 185 tests`, `FAILED (failures=7, errors=37)`, Exit `1` ใน Checkout เดิมและสำเนา source ที่ตรวจ SHA-256 ตรงกัน 72 ไฟล์ทั้งสองสภาพแวดล้อม พบ `FileNotFoundError` สำหรับ `datasets/development/v0.1.json` ซึ่งหายก่อนเริ่มแก้ สำเนาทดสอบไม่มี bytecode และ cache เดิม 13 ไฟล์มี SHA-256 ตรงเดิม
+- แก้ `run_chat.py`, `terminal_feedback.py`, `tests/test_run_chat.py`, `README.md`, `DESIGN.md` ตรวจ Markdown trailing whitespace ในส่วนที่แก้แล้ว งานถัดไปให้ Owner ตรวจ Banner และ Consent พร้อมคืน Development Set เดิมเพื่อรัน Full Suite ก่อน Commit/Push ผล Linux และ Windows `NOT_TESTED` ในรอบนี้ และ Manual Review ของ TASK-012 ยัง Pending
+
+### H-062 — `feat/v0.1-interactive-terminal-chat` / TASK-016-R2.2
+
+- วันที่ 2026-11-30 · `FIGLET_SLANT_BANNER_READY_FOR_OWNER_REVIEW` · Full Suite ใน Checkout เดิม `NEEDS_REVISION` · Remote CI และ Merge รอหลักฐาน
+- **Owner Review** Owner ไม่อนุมัติ Banner R2.1 เพราะเป็นเส้นบางและทรงตรง จึงใช้ `THAI-ANTI-SCAM-AI` จาก `slant.flf` ตามสเปก เพื่อให้ตัวอักษรเอียงและมีโครงชัด เก็บ ASCII ที่สร้างได้เป็น raw string แสดงภาพเต็มสีขาว 5 บรรทัดที่ความกว้างตั้งแต่ 100 คอลัมน์ ที่แคบกว่าแสดงชื่อและเวอร์ชันบรรทัดเดิมพร้อมเมนู
+- **ที่มาและสิทธิ์** Slant โดย Glenn Chappell (1993) ใช้ไฟล์ทางการ SHA-256 `0a1f6ebfa9b0a1658107765d5273f537e2a626c79a6fb431e1ca1e5330a74f2a` ส่วนหัวระบุการปรับ metadata โดย Paul Burton (1996) และอนุญาตให้แก้ฟอนต์หากระบุผู้แก้ใน comment ใช้ Python Standard Library สำหรับสร้างผลด้วยกฎ horizontal smushing ของฟอนต์ ตรวจด้วยสองวิธีคำนวณระยะซ้อนและเทียบตัวอย่าง `ABCDEFG` ทางการ หลังแก้ตัวอ่านที่เลือก HTML block ผิด ตัดช่องว่างท้ายบรรทัดและแถวว่างของผลลัพธ์ เก็บเฉพาะภาพที่สร้างได้และ attribution ตัวโปรแกรม FIGlet ต้นทางใช้ BSD 3-Clause [ตัวอย่าง Slant](https://www.figlet.org/cgi-bin/fontdb_example.cgi?font=slant.flf) · [ไฟล์ฟอนต์และเงื่อนไข](https://www.figlet.org/fonts/slant.flf) · [FIGlet License](https://raw.githubusercontent.com/cmatsuoka/figlet/master/LICENSE)
+- **Development Dataset Integrity** หลัง Owner คืนไฟล์ที่หายใน H-061 ตรวจ `datasets/development/v0.1.json` ด้วย `python3 -B -` ได้ SHA-256 `dde615e2e63116f0f410027833f4f76dcc7928e44814f6e33fc5864078cbcaed` และ 32 ตัวอย่าง ตรงค่าที่กำหนด (Exit `0`)
+- **ผลทดสอบ** Banner tests ก่อนแก้ได้ 2 errors เพราะยังไม่มีพารามิเตอร์ความกว้าง (Exit `1`) หลังแก้ `python3 -B -m unittest -v tests.test_run_chat` ผ่าน 17/17 รวม Consent (Exit `0`) บน macOS 27.2.1 arm64 / Python 3.14.8 PTY ที่ 100 คอลัมน์แสดงภาพครบ ที่ 99 และ 80 คอลัมน์แสดงชื่อและเวอร์ชัน (Exit `0` ทั้งสาม) ตัวตรวจ PTY ครั้งแรกคาด ANSI `37` แต่ `ansiwhite` ส่ง `97` จึงแก้ตัวตรวจแล้วรันซ้ำ
+- **Full Suite** `python3 -B -m scripts.run_tests` พร้อม checkout fixture ได้ 191 tests, 8 failures, 2 errors (Exit `1`) ใน Checkout เดิม โดย Source Integrity พบ `Cached bytecode prevents source verification: thai_ai` สำเนาที่ไม่มี cache ตรวจ SHA-256 ตรงกัน 73 ไฟล์ ผ่าน 191/191 ทั้ง Python ภายนอก `.venv` และใน `.venv` (Exit `0`, Failure 0, Error 0, Skip 0) ใช้ Cache Path ค่าเริ่มต้นและตรวจ SHA-256 ของ cache เดิม 13 ไฟล์ตรงเดิม
+- แก้ `run_chat.py`, `tests/test_run_chat.py` และ `DESIGN.md` ตรวจ Markdown trailing whitespace ในส่วนที่แก้ผ่าน งานถัดไปให้ Owner ตรวจรูปทรง Banner และจัดเก็บ cache เดิมก่อนรัน Full Suite ใน Checkout จริงเพื่อปิด Quality Gate
+
+### H-063 — `feat/v0.1-interactive-terminal-chat` / TASK-016-R3
+
+- วันที่ 2026-11-30 · `CROSS_PLATFORM_FEASIBILITY_RESEARCH_READY_FOR_REVIEW` · Remote CI และ Merge รอหลักฐานจาก Owner
+- **Owner Quality Gate** Owner ยืนยันว่า Terminal Chat กับ Feedback ใช้ได้ตามขอบเขตทดลองและอนุมัติ Banner FIGlet Slant สีขาว Development Dataset ตรง SHA-256 เดิม Full Suite ใน Checkout จริงผ่าน 191/191 ใน 1.051 วินาทีหลังย้าย bytecode cache ออกนอก Repository และ Owner ระบุ Base HEAD เป็น Merge Commit `9914525` ผลนี้ปิดปัญหา cache ในการรันที่รายงานต่อจาก H-062
+- **ผลศึกษา** ตรวจเส้นทางจริงจาก Rule Registry ถึง Result/Evidence แยก Core ออกจาก CLI, Feedback และ Evaluator เปรียบเทียบ Python Embedded, Rust, C++, Kotlin/JVM หรือ Java และ Kotlin Multiplatform บนหกแพลตฟอร์ม จุดที่ต้องพิสูจน์คือ Unicode เวอร์ชันและการตรวจ Raw, regex fullmatch และพิกัดหลักฐานหลัง NFC, packaging ตาม ABI และสิทธิ์รับข้อมูลของแอป [Feasibility Research และแผน PoC](docs/cross-platform-feasibility.md)
+- **หลักฐานในเครื่อง** `python3 -B -` บน CPython 3.14.8 / macOS 27.2.1 arm64 ยืนยัน UCD 16.0.0, Regression ตัวอย่าง 24/24 และ Development Set 32 ตัวอย่างพร้อม SHA-256 เดิม (Exit `0`) ตรวจเอกสารและ SHA-256 ของไฟล์เดิมในขอบเขตแล้ว Runtime และ Tests ตรงเดิม จึงใช้ข้อยกเว้นงานเอกสารของ TASK-016-R3 สำหรับ Full Suite ผลนี้เป็น Feasibility Research โดยผลทดสอบ Native และ Benchmark ยังรอ PoC
+- **ไฟล์** เพิ่ม `docs/cross-platform-feasibility.md` และอัปเดต `DESIGN.md` ขั้นถัดไปให้ Owner ทบทวนแล้วอนุมัติขอบเขต PoC และอุปกรณ์ ใช้ความเทียบเท่าด้านพฤติกรรมเป็น Mandatory Gate ก่อนเปรียบเทียบประสิทธิภาพ ภาษาสำหรับ Production, Production Input Length, Regex Budget และ Manual Review ของ TASK-012 ยัง Pending
+
+### H-064 — `feat/v0.1-interactive-terminal-chat` / TASK-016-R4
+
+- วันที่ 2026-11-30 · `READY_FOR_OWNER_FINAL_GATE` · Owner จะรัน Final Quality Gate ใน Checkout จริงก่อน Commit · Remote CI และ Merge รอหลักฐาน
+- **หลักฐานที่ใช้อ้างอิง** Owner ระบุ Base HEAD `9914525` อนุมัติ Banner FIGlet Slant สีขาว และทดลอง Terminal Chat กับ Feedback Export บน macOS ผล Full Suite จาก Checkout จริง **191/191 ใน 1.051 วินาที** ตาม H-063 และ R3 ตรวจ Regression ตัวอย่างผ่าน 24/24 R4 ใช้ผล Full Suite ของ Owner ตามข้อยกเว้นงานเอกสาร
+- **Documentation Consistency** ตรวจ Markdown 16 ไฟล์ เทียบ README กับ Engine, CLI, Schema v1, dependency pins และหลักฐานประเมิน คงรายงาน TASK-012 ที่มีผล Intent และ Contract อัตโนมัติ 32/32 โดย Manual Review Pending 32/32 คง Regression Specification ฐาน R6 ตาม SHA-256 ของตัวประเมิน และชี้แจง path `format_only` ในเอกสารปัจจุบัน เพิ่ม Closing Gate ใน AGENTS.md และบันทึก Roadmap หลัง TASK-016 เป็นข้อเสนอ
+- **Markdown Integrity** พบ U+27E7 ทั้ง 216 ตำแหน่งในไฟล์ต้นฉบับ `docs/cross-platform-feasibility.md` แก้เฉพาะตัวปิด inline code และเปลี่ยนช่องว่างท้ายบรรทัดเดิมสองบรรทัดใน §4 เป็น backslash ตรวจ UTF-8, fences, inline code, tables, Mermaid แบบ static, relative links/anchors และ trailing whitespace ผ่านด้วย `python3 -B -` (Exit `0`)
+- **ตรวจคู่มือและ Runtime** เปิด `python3 -B run_chat.py` และ `python3 -B -m run_chat` จาก `.venv` บน macOS 27.2.1 arm64 / CPython 3.14.8 ผ่าน PTY 2/2 รวม `/help` และ `/exit` (Exit `0`) รันตัวอย่าง Engine ใน README และตรวจ `bash -n` กับ 3 บล็อกผ่าน ส่วน PowerShell ตรวจเฉพาะข้อความคำสั่ง ระบบ Python ที่ขาด `prompt_toolkit` ให้ข้อความตามคู่มือ (Exit `1` ตามคาด) ตรวจ `pip check` ผ่าน (Exit `0`) ตัวตรวจ metadata ผ่านด้วย pins 3.0.53 กับ 0.9.5 หลังแก้ข้อคาดหมายเดิมให้ตรงกับ constraint `wcwidth>=0.1.4` การทดสอบ `tests.test_foundation.FoundationTests.test_project_documents_are_readable_as_utf8` ผ่าน 1/1 (Exit `0`)
+- **Integrity** เทียบ SHA-256 ก่อนและหลังด้วย `python3 -B -` (Exit `0`) Runtime 15 ไฟล์ Tests 22 ไฟล์ เครื่องมือ 7 ไฟล์ Datasets 6 ไฟล์ Reports 5 ไฟล์ และ Feedback Schema ตรงเดิม ประวัติ H-001–H-063 ตรงเดิม Development Set มี 32 ID ไม่ซ้ำ SHA-256 `dde615e2e63116f0f410027833f4f76dcc7928e44814f6e33fc5864078cbcaed`
+- **ไฟล์ R4** `README.md`, `DESIGN.md`, `AGENTS.md`, `docs/cross-platform-feasibility.md`, `docs/v0.1-behavior.md`, `docs/v0.1-candidate-resolver-analysis.md`, `docs/v0.1-development-evaluation-plan.md` และ `docs/v0.1-thai-language-analysis.md`
+- **Selective Staging R1–R4 จาก H-059–H-064** รวม 14 ไฟล์ ได้แก่ไฟล์ R4 ทั้ง 8 ไฟล์ รวมกับ `.gitignore`, `requirements-chat.txt`, `run_chat.py`, `terminal_feedback.py`, `docs/feedback-schema-v1.json` และ `tests/test_run_chat.py`
+- **งานถัดไป** หลัง Owner Final Gate เสนอ PyBot Capability Gap Analysis เพื่อกำหนดขอบเขต Thai NLU และ in-memory Session ตามหลักฐาน Windows และ Linux Terminal Chat ยัง `NOT_TESTED` Native PoC, Benchmark และภาษาสำหรับ Production ยังรอการตัดสินใจและการทดลอง
+
 ### แบบบันทึกผล Branch (คัดลอกเมื่อเริ่มงาน ไม่ใช่ผลจริง)
 
 ```markdown
@@ -1253,11 +1350,14 @@ TASK-011 ส่งมอบ `process_text()` และทดสอบ Engine ต
 - [x] พัฒนาและตรวจกรอบความหมายที่อนุมัติใน TASK-015-R2
 - [x] ปรับถ้อยคำตอบและตรวจการโหลด Response Amendment ใน TASK-015-R3
 - [x] ตรวจผลทดลองสนทนาของเจ้าของโครงการและบันทึกทิศทาง Cross-platform ใน TASK-015-R4
+- [x] เจ้าของโครงการยืนยันการทดลอง Terminal Chat, Feedback Export และ FIGlet Slant บน macOS
+- [x] ตรวจ Documentation Consistency และ Integrity ใน TASK-016-R4
+- [ ] Owner Final Quality Gate ของ TASK-016 ใน Checkout จริงก่อน Commit
 - [ ] พัฒนาและวัดผล AI ทีละ Milestone
 
-- **Current Branch** `feat/v0.1-thai-conversation-quality` ตามที่เจ้าของโครงการแจ้ง
-- **Current Task** TASK-015-R4 — Owner Conversation Review & Future Architecture
-- **Status** `READY_FOR_COMMIT`
-- **Next Step** เจ้าของโครงการจัดการ Selective Staging และตรวจผลก่อน Commit/Push
-- **Reason** ผลเรียกตรงและเทสต์เจาะจงตรงสเปก เก็บช่องว่างภาษาและ TASK-016 ไว้ในแผนถัดไป
-- **Git Status** เจ้าของโครงการตรวจเอกสารก่อน Commit/Push · Remote CI และ Merge ของ Branch นี้รอหลักฐาน
+- **Current Branch** `feat/v0.1-interactive-terminal-chat` ตามที่เจ้าของโครงการแจ้ง
+- **Current Task** TASK-016-R4 — Final Documentation Audit & Development Roadmap
+- **Status** `READY_FOR_OWNER_FINAL_GATE`
+- **Next Step** เจ้าของโครงการรัน Final Quality Gate ใน Checkout จริงแล้วทบทวนรายการ Selective Staging ใน H-064 ก่อน Commit
+- **Reason** ผลตรวจเอกสารและ SHA-256 ใน H-064 ยืนยันขอบเขต R4 ส่วนหลักฐาน Full Suite ล่าสุดมาจาก Owner ตาม H-063
+- **Git Status** Remote CI และ Merge ของ Branch นี้รอหลักฐานจากเจ้าของโครงการ
