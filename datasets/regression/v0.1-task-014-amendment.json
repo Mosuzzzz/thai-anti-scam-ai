@@ -1,0 +1,224 @@
+{
+  "version": "v0.1",
+  "task_id": "TASK-014",
+  "base": "TASK-005-R6 + TASK-013",
+  "case_source": "TASK-014-R2",
+  "span_coordinates": "half-open Unicode code-point offsets in Matching Text",
+  "cases": [
+    {
+      "case_id": "L01", "input": "ชื่ออะไรครับ",
+      "expected_intent": "BOT_IDENTITY", "path": "matched", "rule_id": "identity.direct", "response_template": "identity", "selection_basis": "SINGLE_CANDIDATE",
+      "candidates": [["identity.direct","BOT_IDENTITY",[0,12]]]
+    },
+    {
+      "case_id": "L02", "input": "ชื่ออะไร",
+      "expected_intent": "BOT_IDENTITY", "path": "matched", "rule_id": "identity.direct", "response_template": "identity", "selection_basis": "SINGLE_CANDIDATE",
+      "candidates": [["identity.direct","BOT_IDENTITY",[0,8]]]
+    },
+    {
+      "case_id": "L03", "input": "ทำไรได้บ้างครับ",
+      "expected_intent": "BOT_CAPABILITIES", "path": "matched", "rule_id": "capabilities.direct", "response_template": "capabilities", "selection_basis": "SINGLE_CANDIDATE",
+      "candidates": [["capabilities.direct","BOT_CAPABILITIES",[0,15]]]
+    },
+    {
+      "case_id": "L04", "input": "ทำไรได้ครับ",
+      "expected_intent": "BOT_CAPABILITIES", "path": "matched", "rule_id": "capabilities.direct", "response_template": "capabilities", "selection_basis": "SINGLE_CANDIDATE",
+      "candidates": [["capabilities.direct","BOT_CAPABILITIES",[0,11]]]
+    },
+    {
+      "case_id": "L05", "input": "คุณทำไรได้",
+      "expected_intent": "BOT_CAPABILITIES", "path": "matched", "rule_id": "capabilities.direct", "response_template": "capabilities", "selection_basis": "SINGLE_CANDIDATE",
+      "candidates": [["capabilities.direct","BOT_CAPABILITIES",[0,10]]]
+    },
+    {
+      "case_id": "L09", "input": "คุณชื่ออะไรคะ",
+      "expected_intent": "BOT_IDENTITY", "path": "matched", "rule_id": "identity.direct", "response_template": "identity", "selection_basis": "SINGLE_CANDIDATE",
+      "candidates": [["identity.direct","BOT_IDENTITY",[0,13]]]
+    },
+    {
+      "case_id": "L10", "input": "คุณ ชื่ออะไร?",
+      "expected_intent": "BOT_IDENTITY", "path": "matched", "rule_id": "identity.direct", "response_template": "identity", "selection_basis": "SINGLE_CANDIDATE",
+      "candidates": [["identity.direct","BOT_IDENTITY",[0,13]]]
+    },
+    {
+      "case_id": "L19", "input": "คุณช่วยอะไรได้บ้างคะ",
+      "expected_intent": "BOT_CAPABILITIES", "path": "matched", "rule_id": "capabilities.direct", "response_template": "capabilities", "selection_basis": "SINGLE_CANDIDATE",
+      "candidates": [["capabilities.direct","BOT_CAPABILITIES",[0,20]]]
+    },
+    {
+      "case_id": "L23", "input": "ช่วยหน่อย",
+      "expected_intent": "HELP", "path": "matched", "rule_id": "help.short-request", "response_template": "help", "selection_basis": "SINGLE_CANDIDATE",
+      "candidates": [["help.short-request","HELP",[0,9]]]
+    },
+    {
+      "case_id": "L40", "input": "สวัสดีครับ ชื่ออะไรครับ",
+      "expected_intent": "BOT_IDENTITY", "path": "matched", "rule_id": "identity.direct", "response_template": "identity", "selection_basis": "C08_INTRO_QUESTION",
+      "candidates": [["greeting.direct","GREETING",[0,10]],["identity.direct","BOT_IDENTITY",[11,23]]],
+      "role_evidence": [["C08_INTRO_QUESTION",[0,23],[["INTRODUCTORY","greeting.direct",[0,10]],["PRIMARY_QUESTION","identity.direct",[11,23]]]]]
+    },
+    {
+      "case_id": "L51", "input": " ชื่ออะไรครับ ",
+      "expected_intent": "BOT_IDENTITY", "path": "matched", "rule_id": "identity.direct", "response_template": "identity", "selection_basis": "SINGLE_CANDIDATE", "matching_text": "ชื่ออะไรครับ",
+      "candidates": [["identity.direct","BOT_IDENTITY",[0,12]]]
+    },
+    {
+      "case_id": "R2-CAPABILITIES-SHORT", "input": "ช่วยอะไรได้บ้างคะ",
+      "expected_intent": "BOT_CAPABILITIES", "path": "matched", "rule_id": "capabilities.short-question", "response_template": "capabilities", "selection_basis": "SINGLE_CANDIDATE",
+      "candidates": [["capabilities.short-question","BOT_CAPABILITIES",[0,17]]]
+    },
+    {
+      "case_id": "R2-HELP-POLITE", "input": "ช่วยหน่อยค่ะ",
+      "expected_intent": "HELP", "path": "matched", "rule_id": "help.short-request", "response_template": "help", "selection_basis": "SINGLE_CANDIDATE",
+      "candidates": [["help.short-request","HELP",[0,12]]]
+    },
+    {
+      "case_id": "R2-CAPABILITIES-MODAL", "input": "ทำอะไรได้บ้าง",
+      "expected_intent": "BOT_CAPABILITIES", "path": "matched", "rule_id": "capabilities.direct", "response_template": "capabilities", "selection_basis": "SINGLE_CANDIDATE",
+      "candidates": [["capabilities.direct","BOT_CAPABILITIES",[0,13]]]
+    },
+    {
+      "case_id": "L08", "input": "คุณชื่ออะไร",
+      "expected_intent": "BOT_IDENTITY", "path": "matched", "rule_id": "identity.direct", "response_template": "identity", "selection_basis": "SINGLE_CANDIDATE",
+      "candidates": [["identity.direct","BOT_IDENTITY",[0,11]]]
+    },
+    {
+      "case_id": "L14", "input": "ช่วยอะไรได้บ้าง",
+      "expected_intent": "BOT_CAPABILITIES", "path": "matched", "rule_id": "capabilities.short-question", "response_template": "capabilities", "selection_basis": "SINGLE_CANDIDATE",
+      "candidates": [["capabilities.short-question","BOT_CAPABILITIES",[0,15]]]
+    },
+    {
+      "case_id": "L22", "input": "ช่วยหน่อยครับ",
+      "expected_intent": "HELP", "path": "matched", "rule_id": "help.short-request", "response_template": "help", "selection_basis": "SINGLE_CANDIDATE",
+      "candidates": [["help.short-request","HELP",[0,13]]]
+    },
+    {
+      "case_id": "L39", "input": "สวัสดีครับ คุณชื่ออะไร",
+      "expected_intent": "BOT_IDENTITY", "path": "matched", "rule_id": "identity.direct", "response_template": "identity", "selection_basis": "C08_INTRO_QUESTION",
+      "candidates": [["greeting.direct","GREETING",[0,10]],["identity.direct","BOT_IDENTITY",[11,22]]],
+      "role_evidence": [["C08_INTRO_QUESTION",[0,22],[["INTRODUCTORY","greeting.direct",[0,10]],["PRIMARY_QUESTION","identity.direct",[11,22]]]]]
+    },
+    {
+      "case_id": "R2-INTRO-WITH-SPACE", "input": "สวัสดีครับ คุณ ชื่ออะไร?",
+      "expected_intent": "BOT_IDENTITY", "path": "matched", "rule_id": "identity.direct", "response_template": "identity", "selection_basis": "C08_INTRO_QUESTION",
+      "candidates": [["greeting.direct","GREETING",[0,10]],["identity.direct","BOT_IDENTITY",[11,24]]],
+      "role_evidence": [["C08_INTRO_QUESTION",[0,24],[["INTRODUCTORY","greeting.direct",[0,10]],["PRIMARY_QUESTION","identity.direct",[11,24]]]]]
+    },
+    {
+      "case_id": "L42", "input": "ขอบคุณครับ ช่วยเริ่มให้หน่อย",
+      "expected_intent": "HELP", "path": "matched", "rule_id": "help.general", "response_template": "help", "selection_basis": "R6_MIXED_STARTUP_REQUEST",
+      "candidates": [["thanks.direct","THANKS",[0,10]],["help.general","HELP",[11,28]]],
+      "role_evidence": [["R6_MIXED_STARTUP_REQUEST",[0,28],[["COURTESY","thanks.direct",[0,10]],["PRIMARY_REQUEST","help.general",[11,28]]]]]
+    },
+    {
+      "case_id": "R2-AMBIGUOUS-NEW", "input": "ชื่ออะไรครับ ทำไรได้",
+      "expected_intent": "UNKNOWN", "path": "ambiguity", "rule_id": null, "response_template": "unknown_ambiguity", "selection_basis": null,
+      "candidates": [["identity.direct","BOT_IDENTITY",[0,12]],["capabilities.direct","BOT_CAPABILITIES",[13,20]]]
+    },
+    {
+      "case_id": "L41", "input": "ช่วยอะไรได้บ้าง ช่วยหน่อยครับ",
+      "expected_intent": "UNKNOWN", "path": "ambiguity", "rule_id": null, "response_template": "unknown_ambiguity", "selection_basis": null,
+      "candidates": [["capabilities.short-question","BOT_CAPABILITIES",[0,15]],["help.short-request","HELP",[16,29]]]
+    },
+    {
+      "case_id": "L43", "input": "คุณชื่ออะไร คุณทำอะไรได้บ้าง",
+      "expected_intent": "UNKNOWN", "path": "ambiguity", "rule_id": null, "response_template": "unknown_ambiguity", "selection_basis": null,
+      "candidates": [["identity.direct","BOT_IDENTITY",[0,11]],["capabilities.direct","BOT_CAPABILITIES",[12,28]]]
+    },
+    {
+      "case_id": "L49", "input": " \t\n ",
+      "expected_intent": "EMPTY_INPUT", "path": "empty", "rule_id": null, "response_template": "empty", "selection_basis": null, "matching_text": "",
+      "candidates": []
+    },
+    {
+      "case_id": "L50", "input": "\u200B",
+      "expected_intent": "UNKNOWN", "path": "format_only", "rule_id": null, "response_template": "unknown_format_only", "selection_basis": null,
+      "candidates": []
+    }
+  ],
+  "no_match": {
+    "expected_intent": "UNKNOWN",
+    "path": "no_match",
+    "rule_id": null,
+    "response_template": "unknown_no_match",
+    "candidates": [],
+    "selection_basis": null
+  },
+  "no_match_cases": [
+    {
+      "case_id": "L06", "input": "ทำอะไรบ้าง"
+    },
+    {
+      "case_id": "L07", "input": "ดีครับ"
+    },
+    {
+      "case_id": "L11", "input": "เขาชื่ออะไร"
+    },
+    {
+      "case_id": "L15", "input": "ผมทำอะไรได้บ้าง"
+    },
+    {
+      "case_id": "L16", "input": "เขาทำไรได้บ้างครับ"
+    },
+    {
+      "case_id": "L25", "input": "ไม่ต้องช่วยครับ"
+    },
+    {
+      "case_id": "L27", "input": "ช่วยบอกสูตรทำขนมครกหน่อย"
+    },
+    {
+      "case_id": "L28", "input": "ช่วยหน่อยครับ ช่วยบอกสูตรทำขนมครกหน่อย",
+      "scoped_matches": [["help.short-request","direct","opening",[0,13]],["help.general","specific_request","following",[14,18]]]
+    },
+    {
+      "case_id": "L29", "input": "ช่วยหน่อยครับ แต่ยังไม่ต้องช่วยครับ",
+      "scoped_matches": [["help.short-request","direct","opening",[0,13]],["help.general","negated","following",[27,31]]]
+    },
+    {
+      "case_id": "L30", "input": "ช่วยหน่อย แต่ยังไม่ต้องช่วยครับ",
+      "scoped_matches": [["help.short-request","direct","opening",[0,9]],["help.general","negated","following",[23,27]]]
+    },
+    {
+      "case_id": "L31", "input": "ช่วยหน่อย ช่วยบอกสูตรทำขนมครกหน่อย",
+      "scoped_matches": [["help.short-request","direct","opening",[0,9]],["help.general","specific_request","following",[10,14]]]
+    },
+    {
+      "case_id": "L32", "input": "เขาพูดว่า “คุณชื่ออะไร”",
+      "scoped_matches": [["identity.direct","reported",null,[11,22]]]
+    },
+    {
+      "case_id": "L34", "input": "ไม่ได้ถามว่าคุณชื่ออะไร"
+    },
+    {
+      "case_id": "L38", "input": "คุณช่วยได้ไหม"
+    },
+    {
+      "case_id": "L52", "input": "คุณ\tชื่ออะไร"
+    },
+    {
+      "case_id": "L58", "input": "ทำ อะไรได้บ้าง"
+    },
+    {
+      "case_id": "R2-NEGATED-POLITE", "input": "ช่วยหน่อยค่ะ แต่ยังไม่ต้องช่วยครับ",
+      "scoped_matches": [["help.short-request","direct","opening",[0,12]],["help.general","negated","following",[26,30]]]
+    },
+    {
+      "case_id": "R2-REPORTED-NEW", "input": "เขาพูดว่า “ชื่ออะไรครับ”",
+      "scoped_matches": [["identity.direct","reported",null,[11,23]]]
+    },
+    {
+      "case_id": "R2-DOUBLE-SPACE", "input": "คุณ  ชื่ออะไร?"
+    },
+    {
+      "case_id": "R2-DOUBLE-QUESTION-MARK", "input": "ชื่ออะไร??"
+    },
+    {
+      "case_id": "R2-INCOMPLETE-HELP-CAPABILITY", "input": "ช่วยอะไรได้"
+    },
+    {
+      "case_id": "R2-QUESTION-MARK-ON-REQUEST", "input": "ช่วยหน่อย?"
+    },
+    {
+      "case_id": "R2-AMBIGUITY-OUTSIDE-PAIR-BOUNDARY", "input": "คุณ ชื่ออะไร? ทำไรได้"
+    }
+  ]
+}
