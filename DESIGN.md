@@ -158,6 +158,13 @@ flowchart TD
 
 Risk Result ควรมีระดับความเสี่ยง ประเภทที่เกี่ยวข้อง Rule ID หลักฐาน และคำแนะนำ ไม่แสดงคะแนนเป็นความน่าจะเป็นว่าบุคคลเป็นมิจฉาชีพเมื่อยังไม่ผ่าน Calibration; การไม่พบสัญญาณไม่ได้แปลว่าปลอดภัย ไม่พบข้อมูลเพียงพอให้ Abstain หรือถามเพิ่ม
 
+#### ทิศทาง Cross-platform ที่เจ้าของโครงการอนุมัติ
+
+- เป้าหมายระยะยาวคือรองรับ Android, iOS, Desktop และ Web โดยพิจารณา On-device Processing ตามข้อจำกัดของแต่ละแพลตฟอร์ม ใช้ Python เป็น Reference Implementation สำหรับศึกษาและพัฒนาพฤติกรรม AI ในระยะนี้ ภาษาสำหรับ Production ยังรอผลศึกษา
+- ศึกษา Python, Rust, C++, Kotlin/Java และทางเลือกอื่นตามความเหมาะสม ใช้ผลทดลองเทียบความถูกต้องของภาษาไทย เวลา/ภาระ CPU หน่วยความจำ ขนาด Library ความปลอดภัย การเชื่อมต่อแพลตฟอร์ม และต้นทุนบำรุงรักษา Mobile Native Library และ Rust เป็นข้อเสนอของอาจารย์วันที่ 30 พฤศจิกายน 2569 การเลือกภาษายังรอหลักฐานจากการทดลอง
+- ใช้ Behavioral Specification, Regression Tests และ Python Reference ตรวจความเทียบเท่าของ Engine หากเปลี่ยนภาษา โดยเทียบเวอร์ชันและนโยบาย Unicode, พฤติกรรม Regex แบบเต็มช่วง และการแปลง Evidence Span ให้ตรงพิกัด Unicode code points แบบครึ่งเปิดใน Matching Text
+- TASK-016 ครอบคลุม Interactive Terminal Chat & Test Distribution และศึกษาความเป็นไปได้ของ Mobile Deployment เบื้องต้น การ Port Engine และสร้าง Mobile Application อยู่ในงานอนาคต เริ่มพิจารณา Scam Detection เมื่อพื้นฐานภาษาไทยและบทสนทนาเสถียรพอตามเกณฑ์ที่ตกลงกับเจ้าของโครงการ [เกณฑ์ความพร้อมบทสนทนา](docs/v0.1-thai-conversation-quality.md#conversation-readiness-ก่อนพิจารณา-scam-detection)
+
 ### 5.3 โครงสร้าง Repository ระยะแรก (ข้อเสนอ; มี README เริ่มต้นแล้ว)
 
 ```text
@@ -333,7 +340,9 @@ Local Verification ยืนยันว่าโค้ดและชุดท�
 | 04g | `feat/v0.1-engine-integration` | Engine Integration V0.1 (TASK-011) | READY_FOR_COMMIT · H-040 |
 | 04h | `eval/v0.1-development-evaluation` | Development Evaluation & Error Analysis (TASK-012 Analysis) | ANALYSIS_PENDING_OWNER_REVIEW · H-041 |
 | 04i | `feat/v0.1-conversational-coverage` | Conversational Coverage Refinement (TASK-013) | MERGED ตามที่เจ้าของโครงการแจ้ง · H-051 |
-| 04j | `feat/v0.1-thai-language-analysis` | Thai Language Analysis, Behavioral Design & Implementation (TASK-014-R1–R4) | READY_FOR_COMMIT · H-054 |
+| 04j | `feat/v0.1-thai-language-analysis` | Thai Language Analysis, Behavioral Design & Implementation (TASK-014-R1–R4) | MERGED · Remote CI ผ่านตามที่เจ้าของโครงการยืนยัน · H-055 |
+| 04k | `feat/v0.1-thai-conversation-quality` | Thai Semantic Analysis, Conversation Quality & Pattern Implementation (TASK-015-R1–R4) | READY_FOR_COMMIT · H-058 |
+| 04l | รอเจ้าของโครงการกำหนด | Interactive Terminal Chat & Test Distribution พร้อมศึกษา Mobile Deployment Feasibility เบื้องต้น (TASK-016) | PLANNED · D-051 |
 | 04 | `feat/v0.1-basic-chatbot` | AI Prototype V0.1 ตามแผนเดิม | PLANNED · รออนุมัติขอบเขตงานต่อ |
 | 05 | `feat/v0.2-intent-variants` | V0.2 | PLANNED |
 | 06 | `feat/v0.3-informal-thai` | V0.3 | PLANNED |
@@ -608,6 +617,7 @@ TASK-011 ส่งมอบ `process_text()` และทดสอบ Engine ต
 | D-048 | 2026-11-28 | ใช้ Template R6 แบบคงที่ใน Response Selection (TASK-010) | ใช้แค็ตตาล็อกใน Runtime และเทียบถ้อยคำทุกเส้นทางกับ Regression JSON ผ่านเทสต์ เลือกด้วย Intent และ path จาก Decision ที่ผ่านการตรวจ ทวน Rule Registry แล้วคืน Result เดิม |
 | D-049 | 2026-11-28 | ใช้ `thai_ai.engine.process_text()` เป็น Public API ของ Engine V0.1 (TASK-011) | Engine เป็นเจ้าของ Registry snapshot ต่อการเรียก ส่ง instance เดียวกันผ่านการตัดสินและเลือกคำตอบ ใช้ชุดกฎเริ่มต้นของ TASK-007 และรักษา interface ของ Component |
 | D-050 | 2026-11-30 | เพิ่มวลีตรงสำหรับ BOT_CAPABILITIES และ HELP และใช้ข้อความ BOT_IDENTITY ตาม TASK-013 | เพิ่มกฎเฉพาะวลีเพื่อให้ Rule ID ตรวจย้อนกลับได้ แยกข้อความและผลคาดหวังของงานนี้ไว้ใน [R6 Amendment](datasets/regression/v0.1-task-013-amendment.json) |
+| D-051 | 2026-11-30 | ใช้ Python Reference Implementation ระหว่างพัฒนาและกำหนด Cross-platform เป็นเป้าหมายระยะยาว | เจ้าของโครงการอนุมัติทิศทางตาม §5.2 และกำหนด TASK-016 สำหรับ Terminal Chat, Test Distribution และศึกษา Mobile Deployment เบื้องต้น ภาษาสำหรับ Production รอหลักฐานเปรียบเทียบ |
 
 ## 11. Development History (บันทึกเพิ่มตามงานจริง)
 
@@ -1122,6 +1132,38 @@ TASK-011 ส่งมอบ `process_text()` และทดสอบ Engine ต
 - อ่านชุดสำรวจเดิมผ่าน `python3 -B -` (Exit `0`) พบ Intent ตรงผลเสนอ 49/59 ส่วน L12, L20, L21, L24, L35, L36, L37, L52, L53 และ L58 ได้ `UNKNOWN / no_match` จากกรอบคำถามทางอ้อม รูปสะกดและลากเสียง คำท้าย หรือช่องว่างนอกขอบเขต [ผลสำรวจรายข้อความ](docs/v0.1-thai-language-analysis.md#เปรียบเทียบผลสำรวจ-59-รายการ)
 - รอบ R4 แก้เฉพาะ DESIGN.md และใช้ผล Full Suite 168/168 จาก H-053 ประกอบการตรวจ ขั้นถัดไปให้เจ้าของโครงการตรวจและจัดการ Selective Staging/Commit ของ 6 ไฟล์ใน TASK-014 · Remote CI และ Merge รอหลักฐาน
 
+### H-055 — `feat/v0.1-thai-conversation-quality` / TASK-015-R1
+
+- วันที่ 2026-11-30 · `THAI_CONVERSATION_DESIGN_READY_FOR_REVIEW` · เจ้าของโครงการยืนยันว่า TASK-014 Merge และ Remote CI ผ่าน โดยแจ้ง Commit ก่อน Merge `90fd6f2b66c214575b16c93c6b47c865815683d2` ผลเดิม Full Suite 168/168 และชุดสำรวจ 49/59 ดู H-053/H-054
+- สร้าง [Thai Semantic Analysis & Conversation Quality](docs/v0.1-thai-conversation-quality.md) และอัปเดต DESIGN.md กำหนด Proposed Semantic Intent ก่อนเรียก Engine ด้วย `python3 -B -` (Exit `0`, Python 3.14.8 / Darwin arm64 / UCD 16.0.0) ผลตรง 26/36 ข้อความ ตรวจ Template จริงครบ 11/11 เส้นทาง รวม explicit UNKNOWN ผ่านกฎตัวอย่างในหน่วยความจำ
+- เสนอ Matching เต็มช่วงสำหรับคำขอชื่อที่ระบุเจ้าของข้อมูล คำถามชื่อทางอ้อม และคำถามข้อจำกัดที่ระบุผู้ถูกถาม รวม Positive 5 ข้อความใน 3 กรอบ การแยกวลีแบบจำกัดให้พิจารณาต่างรอบเพราะกระทบ path เดิม ส่วนคำตอบ `no_match` เสนอให้ชวนคุยต่อโดยอิงข้อมูลเท่าที่ผลตัดสินระบุได้ คงข้อความ BOT_IDENTITY ตาม TASK-013
+- เสนอให้ประเมิน Matching กับ Response แยกกันและใช้เกณฑ์ความพร้อมจากคู่ลบ ความสม่ำเสมอ การตรวจถ้อยคำโดยคน และข้อมูลที่เจ้าของโครงการประเมินแยกจากงานพัฒนากฎ Manual Review ของ TASK-012 ยัง Pending และ Terminal Chat Utility เป็นงานแยก
+- งานถัดไปให้เจ้าของโครงการทบทวนขอบเขต กรณีคาดหวัง และถ้อยคำก่อนเริ่ม Test-first · TASK-015-R1 รอ Owner Review ก่อน Commit/Push ส่วน Remote CI และ Merge ของงานนี้รอหลักฐานแยกกัน
+
+### H-056 — `feat/v0.1-thai-conversation-quality` / TASK-015-R2
+
+- วันที่ 2026-11-30 · `THAI_SEMANTIC_IMPLEMENTATION_READY_FOR_REVIEW` · เพิ่มสี่วลีที่อนุมัติ (L12, L35, L36, L20) ใน `thai_ai/matching.py` ผ่านกฎเดิม `identity.bot-reference`, `identity.direct` และ `capabilities.direct` ใช้แกนชื่อร่วมกันและจำกัดกรอบกับคำท้ายเป็นคู่ที่อนุมัติ คงกฎทั้งหมด 10 กฎและ Guard เดิม
+- เพิ่ม `datasets/regression/v0.1-task-015-amendment.json` กับ `tests/test_thai_semantic_patterns.py` และอัปเดต DESIGN.md กับ [เอกสารวิเคราะห์และผลก่อน–หลัง](docs/v0.1-thai-conversation-quality.md#task-015-r2-thai-semantic-pattern-implementation) C06 “คุณทำอะไรไม่ได้บ้างคะ” ยังอยู่นอกขอบเขต R2 คง `UNKNOWN / no_match` ส่วน L37 ใช้ป้าย `BOT_IDENTITY` ในชุด TASK-014 และ `UNKNOWN` ในชุด TASK-015 ตามหลักฐานคนละรอบ
+- `python3 -B -m unittest -v tests.test_thai_semantic_patterns` ได้ RED 16 subtest failures ใน 5 methods (Exit `1`) และ GREEN 5/5 methods ครบ 47 กรณี (Exit `0`, Failure 0, Error 0, Skip 0) ใช้ Expected Outcome เดิม ตรวจ Registry, Evidence Span, คำอ้าง, C08, R6 และ path ของคู่หลายเจตนา
+- `python3 -B -` ก่อนและหลัง (Exit `0` ทั้งสองรอบ) สำรวจ TASK-015 ตรง 26/36 → 30/36 (ดีขึ้น 4 คงเดิม 32 ถดถอย 0) และ TASK-014 ตรง 49/59 → 53/59 (ดีขึ้น 4 คงเดิม 55 ถดถอย 0) Development Set ผ่านและคงเดิม 32/32 ผลเปลี่ยนเฉพาะสี่วลีที่อนุมัติ
+- Full Suite 173/173 (Exit `0`, Failure 0, Error 0, Skip 0) เรียก `scripts.run_tests` ผ่าน `runpy` พร้อม checkout fixture ในหน่วยความจำสำหรับ Development Runner Tests ตรวจ Syntax ตาม CI ผ่าน 41 ไฟล์ (Exit `0`) ตรวจ SHA-256 ของไฟล์คุ้มครอง 61 ไฟล์และหลักฐานก่อน RED ตรงเดิม (Exit `0`)
+- Manual Review ของ TASK-012 ยัง Pending การเปลี่ยน Response และการแบ่งวลีรอทบทวนแยก ขั้นถัดไปให้เจ้าของโครงการตรวจ Diff และผล Acceptance ก่อน Commit/Push · Remote CI และ Merge รอหลักฐานแยกกัน
+
+### H-057 — `feat/v0.1-thai-conversation-quality` / TASK-015-R3
+
+- วันที่ 2026-11-30 · `NATURAL_RESPONSE_IMPLEMENTATION_READY_FOR_REVIEW` · ปรับข้อความใน `thai_ai/response.py` สำหรับ HELP, BOT_CAPABILITIES, `UNKNOWN/no_match` และ `UNKNOWN/ambiguity` ตามถ้อยคำที่เจ้าของโครงการให้ คงอีก 7 เส้นทางและผลตัดสินเดิม รวม BOT_IDENTITY ของ TASK-013 [ตารางคำตอบก่อน–หลัง](docs/v0.1-thai-conversation-quality.md#task-015-r3-natural-response-refinement)
+- ตรึง [TASK-015-R3 Response Amendment](datasets/regression/v0.1-task-015-response-amendment.json) ก่อนแก้ Runtime ปรับ Evaluator และ Test oracle ให้อ่าน R6 → TASK-013 → TASK-015-R3 ตาม Template ID ตรึง SHA-256 ของ Amendment ใน Manifest และคงหลักฐาน R6, Amendments เดิม และรายงาน TASK-012
+- RED ได้ 7 subtest failures จาก 2 methods ที่ตรวจแค็ตตาล็อกและลำดับ Amendment และ 4 failures จาก 1 method ที่จำลองข้อความผิดตรงกัน (Exit `1` ทั้งสองคำสั่ง) GREEN ผ่าน 2/2 และ 1/1 (Exit `0`) โดยใช้ Expected Responses เดิม กรณีจำลองตรวจพบ `TEMPLATE_MISMATCH` ครบ 12/12 แม้ Primary กับ Evidence ตรงกัน
+- `python3 -B -` (Exit `0` ก่อนและหลัง) ตรวจครบ 11 เส้นทาง เปลี่ยนเฉพาะ 4 ที่อนุมัติ Development Set เปลี่ยน Response 12/32 และ Contract Check ผ่าน 32/32 ในการรันสองรอบด้วย checkout fixture ชุดสำรวจ TASK-014 คง 53/59 และ TASK-015 คง 30/36 เปลี่ยนเฉพาะ Response 43/59 และ 31/36 ตามลำดับ ผลตัดสินและ Evidence Span คงเดิมครบทั้งสามชุด
+- Full Suite 174/174 (Exit `0`, Failure 0, Error 0, Skip 0) เรียก `scripts.run_tests` ผ่าน `runpy` พร้อม checkout fixture ในหน่วยความจำสำหรับ Development Runner Tests ตรวจ Syntax 41 ไฟล์ และ SHA-256 ของไฟล์คุ้มครอง 55 ไฟล์กับหลักฐานก่อน RED 8 ไฟล์ตรงเดิม (Exit `0` ทั้งสองการตรวจ) Manual Review ของ TASK-012 ยัง Pending เจ้าของโครงการตรวจถ้อยคำก่อนพิจารณา Commit/Push · Remote CI และ Merge รอหลักฐานแยกกัน
+
+### H-058 — `feat/v0.1-thai-conversation-quality` / TASK-015-R4
+
+- วันที่ 2026-11-30 · `READY_FOR_COMMIT` · เจ้าของโครงการทดลองคำตอบใหม่ใน 4 เส้นทางและรายงานว่าตรงตามถ้อยคำที่กำหนด หลักฐานนี้ใช้ยืนยันการทดลองเฉพาะเส้นทาง ส่วน Human Evaluation ทั้งระบบและ Manual Review ของ TASK-012 ยัง Pending
+- เรียก Engine โดยตรงด้วย `python3 -B -` (Exit `0`) ตรงสเปก 11/11 ข้อความ “ชื่ออะร” ได้ `UNKNOWN/no_match` และต่างจาก “ชื่ออะไร” ที่ U+0E44 ส่วน “ทำไรได้” เดี่ยวได้ `BOT_CAPABILITIES/matched` และยังมี Candidate เดิมเมื่ออยู่ในข้อความสองเจตนาที่ได้ `UNKNOWN/ambiguity` ข้อมูล code points จาก Terminal ยังไม่มี [ตารางผลเรียกตรงและ Backlog ภาษาไทย](docs/v0.1-thai-conversation-quality.md#task-015-r4-owner-conversation-review)
+- เทสต์เจาะจง Response และ Evaluator ผ่าน 3/3 (Exit `0`, Failure 0, Error 0, Skip 0) ใช้ checkout fixture ในหน่วยความจำ ตรวจ 11 เส้นทาง ลำดับ Amendment และการจับ `TEMPLATE_MISMATCH` ผล Full Suite ใช้ 174/174 จาก H-057 รอบนี้แก้สองไฟล์ Markdown และตรวจด้วย Python ว่าส่วนที่เพิ่มไม่มี trailing whitespace ช่องว่างท้ายบรรทัด 3 จุดในเนื้อหาเดิมใช้ Markdown hard break
+- บันทึกทิศทาง Cross-platform และ Python Reference ตาม D-051 เจ้าของโครงการตรวจและจัดการ Selective Staging ของ 14 ไฟล์ใน TASK-015 ก่อน Commit/Push · Remote CI และ Merge รอหลักฐาน · งานถัดไปที่วางไว้คือ TASK-016 ตามขอบเขตใน §5.2
+
 ### แบบบันทึกผล Branch (คัดลอกเมื่อเริ่มงาน ไม่ใช่ผลจริง)
 
 ```markdown
@@ -1207,11 +1249,15 @@ TASK-011 ส่งมอบ `process_text()` และทดสอบ Engine ต
 - [x] จัดทำสเปกพฤติกรรมและ Acceptance Cases สำหรับ Owner Review ใน TASK-014-R2
 - [x] พัฒนาและตรวจ Thai Language Patterns ตาม Acceptance Cases ใน TASK-014-R3
 - [x] ตรวจคุณภาพ Thai Language Patterns ก่อน Commit ใน TASK-014-R4
+- [x] วิเคราะห์ความหมายภาษาไทยและจัดทำข้อเสนอคุณภาพบทสนทนาใน TASK-015-R1
+- [x] พัฒนาและตรวจกรอบความหมายที่อนุมัติใน TASK-015-R2
+- [x] ปรับถ้อยคำตอบและตรวจการโหลด Response Amendment ใน TASK-015-R3
+- [x] ตรวจผลทดลองสนทนาของเจ้าของโครงการและบันทึกทิศทาง Cross-platform ใน TASK-015-R4
 - [ ] พัฒนาและวัดผล AI ทีละ Milestone
 
-- **Current Branch** `feat/v0.1-thai-language-analysis` ตามที่เจ้าของโครงการแจ้ง
-- **Current Task** TASK-014-R4 — Thai Pattern Quality Review
+- **Current Branch** `feat/v0.1-thai-conversation-quality` ตามที่เจ้าของโครงการแจ้ง
+- **Current Task** TASK-015-R4 — Owner Conversation Review & Future Architecture
 - **Status** `READY_FOR_COMMIT`
-- **Next Step** เจ้าของโครงการตรวจผลและจัดการ Selective Staging ของ 6 ไฟล์เพื่อ Commit/Push
-- **Reason** ผลตรวจตรงขอบเขต R2 และรักษา Regression ที่อนุมัติ
+- **Next Step** เจ้าของโครงการจัดการ Selective Staging และตรวจผลก่อน Commit/Push
+- **Reason** ผลเรียกตรงและเทสต์เจาะจงตรงสเปก เก็บช่องว่างภาษาและ TASK-016 ไว้ในแผนถัดไป
 - **Git Status** เจ้าของโครงการตรวจเอกสารก่อน Commit/Push · Remote CI และ Merge ของ Branch นี้รอหลักฐาน

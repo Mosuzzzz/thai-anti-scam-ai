@@ -8,6 +8,7 @@ from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
 
+from tests.runtime_fixtures import load_response_templates
 from thai_ai import engine, response
 
 
@@ -85,6 +86,43 @@ class DevelopmentRunnerTests(_CheckoutFixtureTests):
         self.assertEqual(report["primary_metrics"]["accuracy"]["value"], 1)
         self.assertEqual(report["official_metrics"]["accuracy"]["status"], "suppressed")
         self.assertEqual(report["official_baseline_comparison"]["accuracy_delta"]["status"], "suppressed")
+
+    def test_retired_wording_fails_even_when_primary_and_evidence_agree(self):
+        approved = load_response_templates()
+        archived = json.loads((_ROOT / "datasets/regression/v0.1.json").read_bytes())["response_templates"]
+        samples = {
+            "DEV-V01-009": "capabilities",
+            "DEV-V01-021": "help",
+            "DEV-V01-025": "unknown_no_match",
+        }
+        retired = {
+            (archived[name]["intent"], archived[name]["path"]): archived[name]["text"]
+            for name in samples.values()
+        }
+        lookup = response._TemplateRegistry.get
+
+        def return_retired_template(registry, intent, path):
+            if (intent, path) in retired:
+                return retired[intent, path]
+            return lookup(registry, intent, path)
+
+        with patch.object(response._TemplateRegistry, "get", return_retired_template):
+            report = self.runner.run_evaluation(_ROOT)
+
+        self.assertEqual(report["reproducibility"]["status"], "match")
+        for sample_id, template_id in samples.items():
+            with self.subTest(template_id=template_id):
+                row = report["samples"][sample_id]
+                self.assertEqual(row["public_comparison"]["status"], "match")
+                self.assertEqual(row["primary_result"], row["evidence_result"])
+                self.assertEqual(row["response_template"], {
+                    "status": "fail",
+                    "actual": archived[template_id]["text"],
+                    "expected": approved[template_id]["text"],
+                })
+                self.assertEqual(row["contract_status"], "fail")
+                self.assertIn("TEMPLATE_MISMATCH", row["error_categories"])
+        self.assertEqual(report["contract"], {"pass": 20, "fail": 12, "not_verified": 0})
 
     def test_unavailable_evidence_run_remains_distinct_from_a_runtime_exception(self):
         with patch.object(self.runner, "_evidence_pass", return_value=({}, {})):

@@ -7,7 +7,7 @@ import json
 import unittest
 from unittest.mock import patch
 
-from tests.runtime_fixtures import load_cases
+from tests.runtime_fixtures import load_cases, load_response_templates
 from tests.test_resolver import candidate, intro
 from thai_ai.matching import Rule, _DEFAULT_RULES
 from thai_ai.registry import RuleRegistry
@@ -18,8 +18,7 @@ from thai_ai.result import Result
 
 _SPEC = Path(__file__).resolve().parents[1] / "datasets/regression/v0.1.json"
 _R6_APPROVED = json.loads(_SPEC.read_text(encoding="utf-8"))["response_templates"]
-_TASK013 = json.loads(_SPEC.with_name("v0.1-task-013-amendment.json").read_bytes())["response_templates"]
-_APPROVED = {**_R6_APPROVED, **_TASK013}
+_APPROVED = load_response_templates()
 _TEXT_CASES = {case["case_id"]: case for case in load_cases("intent")}
 _RESPONSE_CASES = {case["case_id"]: case for case in load_cases("response")}
 _TEMPLATE_INPUTS = {
@@ -103,7 +102,7 @@ class TemplateTests(unittest.TestCase):
             with self.subTest(text=text), self.assertRaisesRegex(RuntimeError, "^invalid_template_configuration:"):
                 _TemplateRegistry({**approved_catalog(), ("GREETING", "matched"): text})
 
-    def test_missing_explicit_template_does_not_use_identical_no_match_wording(self):
+    def test_missing_explicit_template_does_not_fall_back_to_no_match(self):
         decision, registry = template_decision("unknown_explicit")
         with patch("thai_ai.response._TEMPLATES", _TemplateRegistry.__new__(_TemplateRegistry)) as broken:
             object.__setattr__(broken, "_texts", {("UNKNOWN", "no_match"): _APPROVED["unknown_no_match"]["text"]})
@@ -122,8 +121,8 @@ class TemplateTests(unittest.TestCase):
                 if accepted:
                     decision, registry = template_decision(template_id)
                     result = select_response(decision, registry=registry)
-                    if template_id in _TASK013:
-                        self.assertEqual(result.response, _TASK013[template_id]["text"])
+                    if _APPROVED[template_id] != _R6_APPROVED[template_id]:
+                        self.assertEqual(result.response, _APPROVED[template_id]["text"])
                     else:
                         self.assertTrue(satisfies_rubric(template_id, result.response))
                 else:
@@ -189,7 +188,10 @@ class ResponseIntegrityTests(unittest.TestCase):
                 result = select_response(decision, registry=registry)
                 with self.assertRaises(FrozenInstanceError):
                     result.response = "ตัวอย่าง"
-                expected = _RESPONSE_CASES[cid]["expected_outcome"]["fields"]
+                expected = {
+                    **_RESPONSE_CASES[cid]["expected_outcome"]["fields"],
+                    "response": _APPROVED[template_id]["text"],
+                }
                 wire = json.dumps(asdict(result), ensure_ascii=False, allow_nan=False).encode("utf-8")
                 self.assertEqual(json.loads(wire), expected)
 
