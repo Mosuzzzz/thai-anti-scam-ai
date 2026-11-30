@@ -1,0 +1,36 @@
+{
+  "version": "v0.1",
+  "task_id": "TASK-013",
+  "base": "TASK-005-R6",
+  "response_templates": {
+    "identity": {
+      "intent": "BOT_IDENTITY",
+      "path": "matched",
+      "text": "ผมคือ thai-anti-scam-ai เป็นต้นแบบบอตภาษาไทยที่พัฒนาขึ้นเพื่อช่วยตรวจจับการหลอกลวงครับ",
+      "rubric": "ระบุชื่อโครงการและวัตถุประสงค์ในการพัฒนาต้นแบบตามถ้อยคำที่อนุมัติใน TASK-013-R2"
+    }
+  },
+  "cases": [
+    {
+      "case_id": "COV-IDENTITY",
+      "input": "คุณคือใคร",
+      "expected_intent": "BOT_IDENTITY",
+      "response_template": "identity",
+      "rule_id": "identity.direct"
+    },
+    {
+      "case_id": "COV-CAPABILITIES",
+      "input": "ช่วยอะไรได้บ้าง",
+      "expected_intent": "BOT_CAPABILITIES",
+      "response_template": "capabilities",
+      "rule_id": "capabilities.short-question"
+    },
+    {
+      "case_id": "COV-HELP",
+      "input": "ช่วยหน่อยครับ",
+      "expected_intent": "HELP",
+      "response_template": "help",
+      "rule_id": "help.short-request"
+    }
+  ]
+}

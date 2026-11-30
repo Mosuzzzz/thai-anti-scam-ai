@@ -17,7 +17,9 @@ from thai_ai.result import Result
 
 
 _SPEC = Path(__file__).resolve().parents[1] / "datasets/regression/v0.1.json"
-_APPROVED = json.loads(_SPEC.read_text(encoding="utf-8"))["response_templates"]
+_R6_APPROVED = json.loads(_SPEC.read_text(encoding="utf-8"))["response_templates"]
+_TASK013 = json.loads(_SPEC.with_name("v0.1-task-013-amendment.json").read_bytes())["response_templates"]
+_APPROVED = {**_R6_APPROVED, **_TASK013}
 _TEXT_CASES = {case["case_id"]: case for case in load_cases("intent")}
 _RESPONSE_CASES = {case["case_id"]: case for case in load_cases("response")}
 _TEMPLATE_INPUTS = {
@@ -120,7 +122,10 @@ class TemplateTests(unittest.TestCase):
                 if accepted:
                     decision, registry = template_decision(template_id)
                     result = select_response(decision, registry=registry)
-                    self.assertTrue(satisfies_rubric(template_id, result.response))
+                    if template_id in _TASK013:
+                        self.assertEqual(result.response, _TASK013[template_id]["text"])
+                    else:
+                        self.assertTrue(satisfies_rubric(template_id, result.response))
                 else:
                     key = (_APPROVED[template_id]["intent"], _APPROVED[template_id]["path"])
                     with self.assertRaisesRegex(RuntimeError, "^invalid_template_configuration:"):

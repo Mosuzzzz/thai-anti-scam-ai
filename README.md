@@ -25,6 +25,7 @@
 | Candidate Resolver | เลือก Intent จาก Candidate ที่ผ่าน Guard และหลักฐานบทบาท หรือคืนเหตุผลที่งดตัดสิน |
 | Response Selection | เลือกข้อความตอบกลับจาก Template ที่อนุมัติใน R6 และคืน `Result` พร้อม Rule ID ของผู้ชนะตามเส้นทาง |
 | Engine | ประมวลผลข้อความหนึ่งรายการผ่าน `thai_ai.engine.process_text()` ด้วยชุดกฎเดิมหรือ tuple ของ Rule ที่ระบุ |
+| [Conversational Coverage](datasets/regression/v0.1-task-013-amendment.json) | รองรับ “ช่วยอะไรได้บ้าง” และ “ช่วยหน่อยครับ” แบบตรงวลี และใช้คำตอบ BOT_IDENTITY ที่อนุมัติสำหรับ TASK-013 |
 | [Development Dataset v0.1](datasets/development/v0.1.json) | ข้อความสมมติภาษาไทยและกรณีข้อความว่าง รวม 32 ตัวอย่าง ครบ 8 Intent |
 | [Baseline Evaluator](scripts/evaluate_baseline.py) | ตรวจ JSON และ Schema แล้ววัด Intent Accuracy และ Confusion Matrix ของตัวจำแนก Always-UNKNOWN |
 | [Development Evaluator](docs/v0.1-development-evaluation-plan.md) | เรียก Engine สองรอบบน Development Set ตรวจหลักฐานและบันทึกผลราย Sample ID |
