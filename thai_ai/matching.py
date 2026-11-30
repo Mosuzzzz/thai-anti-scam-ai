@@ -100,6 +100,11 @@ def _find_matches(matching_text: str, rules: tuple[Rule, ...]) -> tuple[_Match, 
 
 _EXPLICIT_ADDRESSEES = ("คุณ", "คุณ ")
 _QUESTION_ADDRESSEES = ("", *_EXPLICIT_ADDRESSEES)
+_NAME_QUESTION_CORE = "ชื่ออะไร"
+_INDIRECT_NAME_QUESTIONS = tuple(
+    f"{frame}คุณ{_NAME_QUESTION_CORE}{ending}"
+    for frame, ending in (("ไม่ทราบว่า", "ครับ"), ("อยากรู้ว่า", ""))
+)
 _ACTION_CAPABILITY_CORES = tuple(
     f"ทำ{question}ได้{range_suffix}"
     for question, range_suffix in product(("อะไร", "ไร"), ("", "บ้าง"))
@@ -117,18 +122,20 @@ def _question_phrases(addressees: tuple[str, ...], cores: tuple[str, ...]) -> tu
     )
 
 
-# Keep the approved literals and expand only the bounded TASK-014 phrase groups.
+# Keep the approved literals and expand the bounded phrase groups.
 # All phrases use the same clause boundaries and contextual guards.
 _DEFAULT_RULES = (
     Rule("greeting.direct", "GREETING", 0, 1,
          ("สวัสดีครับ", "สวัสดีตอนเช้าค่ะ", "หวัดดี", "ทักทายครับ"), ("สวัสดี", "ทักทาย")),
     Rule("identity.direct", "BOT_IDENTITY", 0, 1,
          ("คุณคือใคร", "คุณเป็นใครครับ",
-          *_question_phrases(_QUESTION_ADDRESSEES, ("ชื่ออะไร",)))),
+          *_question_phrases(_QUESTION_ADDRESSEES, (_NAME_QUESTION_CORE,)),
+          *_INDIRECT_NAME_QUESTIONS)),
     Rule("identity.bot-reference", "BOT_IDENTITY", 0, 2,
-         ("นี่คือบอตอะไร", "คุณเป็นบอตใช่ไหม")),
+         ("นี่คือบอตอะไร", "คุณเป็นบอตใช่ไหม", "ขอทราบชื่อบอตหน่อยค่ะ")),
     Rule("capabilities.direct", "BOT_CAPABILITIES", 0, 1,
          ("ขอบเขตความสามารถของคุณคืออะไร", "คุณช่วยเรื่องอะไรได้บ้าง",
+          "คุณทำอะไรไม่ได้บ้าง",
           *_question_phrases(_QUESTION_ADDRESSEES, _ACTION_CAPABILITY_CORES),
           *_question_phrases(_EXPLICIT_ADDRESSEES, _HELP_CAPABILITY_CORES))),
     Rule("capabilities.bot-reference", "BOT_CAPABILITIES", 0, 2,

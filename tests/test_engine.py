@@ -80,12 +80,16 @@ class EngineBehaviorTests(unittest.TestCase):
 
     def test_approved_frozen_and_wire_results(self):
         specific_request = fixture_input(_TEXT_CASES["DEV-026"]["fixture"])
-        for case_id, text in {
-            "WIRE-EMPTY": "", "WIRE-UNKNOWN-NO-MATCH": specific_request,
-            "WIRE-UNKNOWN-EXPLICIT": specific_request,
+        for case_id, (text, template_id) in {
+            "WIRE-EMPTY": ("", "empty"),
+            "WIRE-UNKNOWN-NO-MATCH": (specific_request, "unknown_no_match"),
+            "WIRE-UNKNOWN-EXPLICIT": (specific_request, "unknown_explicit"),
         }.items():
             with self.subTest(case_id=case_id):
-                expected = _RESPONSE_CASES[case_id]["expected_outcome"]["fields"]
+                expected = {
+                    **_RESPONSE_CASES[case_id]["expected_outcome"]["fields"],
+                    "response": _APPROVED[template_id]["text"],
+                }
                 if case_id == "WIRE-UNKNOWN-EXPLICIT":
                     explicit = Rule(expected["rule_id"], "UNKNOWN", 0, 2, (specific_request,))
                     result = process_text(text, rules=(*_DEFAULT_RULES, explicit))

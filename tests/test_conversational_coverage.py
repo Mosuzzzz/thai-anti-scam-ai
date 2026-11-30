@@ -5,6 +5,7 @@ from pathlib import Path
 import unittest
 
 from scripts.development_runner import _mapped_inputs, _read_inputs
+from tests.runtime_fixtures import load_response_templates
 from thai_ai.candidates import collect_candidates
 from thai_ai.engine import process_text
 from thai_ai.matching import _DEFAULT_RULES, _find_matches
@@ -17,7 +18,7 @@ _ROOT = Path(__file__).resolve().parents[1]
 _DATA = _ROOT / "datasets/regression"
 _R6 = json.loads((_DATA / "v0.1.json").read_bytes())["response_templates"]
 _AMENDMENT = json.loads((_DATA / "v0.1-task-013-amendment.json").read_bytes())
-_APPROVED = {**_R6, **_AMENDMENT["response_templates"]}
+_APPROVED = load_response_templates()
 _CASES = {case["case_id"]: case for case in _AMENDMENT["cases"]}
 _CAPABILITY = _CASES["COV-CAPABILITIES"]
 _HELP = _CASES["COV-HELP"]
@@ -65,7 +66,7 @@ class ConversationalCoverageTests(unittest.TestCase):
         for rules in (_DEFAULT_RULES, _DEFAULT_RULES[::-1]):
             result = process_text(text, rules=rules)
             self.assertEqual((result.intent, result.response, result.rule_id),
-                             ("UNKNOWN", _R6["unknown_ambiguity"]["text"], None))
+                             ("UNKNOWN", _APPROVED["unknown_ambiguity"]["text"], None))
 
     def test_existing_reported_speech_guard_filters_each_new_literal(self):
         for case in (_CAPABILITY, _HELP):
@@ -83,7 +84,7 @@ class ConversationalCoverageTests(unittest.TestCase):
                 self.assertEqual(collect_candidates(text).candidates, ())
                 result = process_text(text)
                 self.assertEqual((result.intent, result.response, result.rule_id),
-                                 ("UNKNOWN", _R6["unknown_no_match"]["text"], None))
+                                 ("UNKNOWN", _APPROVED["unknown_no_match"]["text"], None))
 
     def test_short_help_opening_does_not_override_a_following_guarded_request(self):
         for suffix, scope in (("แต่ยังไม่ต้องช่วย", "negated"),
@@ -98,7 +99,7 @@ class ConversationalCoverageTests(unittest.TestCase):
                 self.assertEqual(collect_candidates(text).candidates, ())
                 result = process_text(text)
                 self.assertEqual((result.intent, result.response, result.rule_id),
-                                 ("UNKNOWN", _R6["unknown_no_match"]["text"], None))
+                                 ("UNKNOWN", _APPROVED["unknown_no_match"]["text"], None))
 
     def test_repeated_and_reordered_rules_are_deterministic(self):
         for case in _CASES.values():
@@ -117,18 +118,21 @@ class ConversationalCoverageTests(unittest.TestCase):
                 self.assertEqual(process_text(text).intent, expected)
 
     def test_live_template_registry_uses_only_the_amended_identity_wording(self):
-        archived = {(item["intent"], item["path"]): item["text"] for item in _R6.values()}
+        active = {(item["intent"], item["path"]): item["text"] for item in _APPROVED.values()}
+        archived = {**active, ("BOT_IDENTITY", "matched"): _R6["identity"]["text"]}
         with self.assertRaisesRegex(RuntimeError, "^invalid_template_configuration: BOT_IDENTITY/matched"):
             _TemplateRegistry(archived)
-        active = {**archived, ("BOT_IDENTITY", "matched"): _APPROVED["identity"]["text"]}
         self.assertEqual(_TemplateRegistry(active).get("BOT_IDENTITY", "matched"),
-                         _APPROVED["identity"]["text"])
+                         _AMENDMENT["response_templates"]["identity"]["text"])
 
-    def test_development_evaluator_uses_the_current_identity_template(self):
+    def test_development_evaluator_uses_ordered_response_amendments(self):
         _, expectations = _mapped_inputs(_read_inputs(_ROOT))
         self.assertEqual(len(expectations), 32)
         for index in range(5, 9):
             with self.subTest(sample=index):
                 self.assertEqual(expectations[f"DEV-V01-{index:03d}"]["template_text"],
-                                 _APPROVED["identity"]["text"])
-        self.assertEqual(expectations["DEV-V01-009"]["template_text"], _R6["capabilities"]["text"])
+                                 _AMENDMENT["response_templates"]["identity"]["text"])
+        for index, template_id in ((9, "capabilities"), (21, "help"), (25, "unknown_no_match")):
+            with self.subTest(template=template_id):
+                self.assertEqual(expectations[f"DEV-V01-{index:03d}"]["template_text"],
+                                 _APPROVED[template_id]["text"])

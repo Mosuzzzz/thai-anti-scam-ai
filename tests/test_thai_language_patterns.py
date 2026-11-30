@@ -5,6 +5,7 @@ from pathlib import Path
 import unittest
 
 from scripts.evaluate_baseline import parse_dataset_json
+from tests.runtime_fixtures import load_response_templates
 from thai_ai.candidates import collect_candidates
 from thai_ai.engine import process_text
 from thai_ai.matching import _DEFAULT_RULES, _find_matches
@@ -13,9 +14,7 @@ from thai_ai.resolver import decide
 
 _DATA = Path(__file__).resolve().parents[1] / "datasets/regression"
 _AMENDMENT = parse_dataset_json((_DATA / "v0.1-task-014-amendment.json").read_text(encoding="utf-8"))
-_R6 = parse_dataset_json((_DATA / "v0.1.json").read_text(encoding="utf-8"))
-_TASK013 = parse_dataset_json((_DATA / "v0.1-task-013-amendment.json").read_text(encoding="utf-8"))
-_TEMPLATES = {**_R6["response_templates"], **_TASK013["response_templates"]}
+_TEMPLATES = load_response_templates()
 _CASES = [
     *_AMENDMENT["cases"],
     *(_AMENDMENT["no_match"] | case for case in _AMENDMENT["no_match_cases"]),
