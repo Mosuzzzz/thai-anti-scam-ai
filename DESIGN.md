@@ -332,7 +332,8 @@ Local Verification ยืนยันว่าโค้ดและชุดท�
 | 04f | `feat/v0.1-response-selection` | Response Selection (TASK-010) | READY_FOR_COMMIT · H-039 |
 | 04g | `feat/v0.1-engine-integration` | Engine Integration V0.1 (TASK-011) | READY_FOR_COMMIT · H-040 |
 | 04h | `eval/v0.1-development-evaluation` | Development Evaluation & Error Analysis (TASK-012 Analysis) | ANALYSIS_PENDING_OWNER_REVIEW · H-041 |
-| 04i | `feat/v0.1-conversational-coverage` | Conversational Coverage Refinement (TASK-013) | READY_FOR_OWNER_REVIEW · H-046 |
+| 04i | `feat/v0.1-conversational-coverage` | Conversational Coverage Refinement (TASK-013) | MERGED ตามที่เจ้าของโครงการแจ้ง · H-051 |
+| 04j | `feat/v0.1-thai-language-analysis` | Thai Language Analysis, Behavioral Design & Implementation (TASK-014-R1–R4) | READY_FOR_COMMIT · H-054 |
 | 04 | `feat/v0.1-basic-chatbot` | AI Prototype V0.1 ตามแผนเดิม | PLANNED · รออนุมัติขอบเขตงานต่อ |
 | 05 | `feat/v0.2-intent-variants` | V0.2 | PLANNED |
 | 06 | `feat/v0.3-informal-thai` | V0.3 | PLANNED |
@@ -1087,6 +1088,40 @@ TASK-011 ส่งมอบ `process_text()` และทดสอบ Engine ต
 - เจ้าของโครงการทดลอง `prompt_toolkit` ใน Virtual Environment ภายนอก Repository และได้รูปแบบที่ต้องการ การทดลองล่าสุดได้ Raw Input และคำตอบ GREETING ถูกต้อง 5/5 ปิดการตรวจสอบรอบนี้โดยคงข้อสรุปว่าต้นเหตุของ UNKNOWN ก่อนหน้ายังไม่ยืนยัน
 - แยก Terminal Chat Utility เป็นงานต่างหาก โดยให้ Runtime ใช้เฉพาะ Standard Library ส่วน Manual Review ของ TASK-012 ยัง Pending
 
+### H-051 — `feat/v0.1-thai-language-analysis` / TASK-014-R1
+
+- วันที่ 2026-11-30 · สถานะ `THAI_LANGUAGE_ANALYSIS_COMPLETE_PENDING_OWNER_REVIEW` · ไฟล์ที่เปลี่ยนคือ DESIGN.md และ [Thai Language Analysis & Behavioral Design](docs/v0.1-thai-language-analysis.md)
+- กำหนดผลคาดหวังจากความหมายก่อนเรียก Engine ด้วย `python3 -B -` บน Python 3.14.8 / Darwin arm64 / UCD 16.0.0 (Exit `0`) ทั้ง 7 ข้อความจากเจ้าของโครงการได้ `UNKNOWN / no_match` ในชุดสำรวจ 59 รายการตรงกับ Intent ที่เสนอ 38 และต่าง 21 (BOT_IDENTITY 12, BOT_CAPABILITIES 7, HELP 2) รันซ้ำจากตารางในเอกสารได้ผลและ SHA-256 ของ Input ตรงเดิม ตัวเลขใช้วิเคราะห์ช่องว่างของรูปภาษา
+- เสนอใช้กลุ่มแกนวลีร่วมกับ Pattern ทั้งช่วงแบบจำกัด คงหลักฐานสำหรับ Guard และ Resolver เดิม โดยเฉพาะการถอนคำขอหรือระบุงานเฉพาะหลังวลีเปิด HELP และ C08 สำหรับคำทักนำคำถาม เสนอคง `UNKNOWN` สำหรับ “ทำอะไรบ้าง” กับ “ดีครับ” เมื่อใช้เป็นข้อความเดี่ยว รอเจ้าของโครงการยืนยัน ข้อเสนอถ้อยคำตอบแยกจากการจำแนก Intent
+- Local Test Runner `scripts.run_tests` เรียกจาก Repository Root ด้วย `python3 -B -` และ `runpy.run_module` โดยใช้ fixture ในหน่วยความจำแทนข้อมูล Git ใน Development Runner Tests ได้ `Ran 163 tests`, `OK`, Exit `0` (Pass 163, Failure 0, Error 0, Skip 0) ผลนี้ครอบคลุมชุดทดสอบในเครื่องภายใต้ fixture
+- เจ้าของโครงการยืนยันว่า TASK-013 Merge แล้ว ส่วน TASK-014-R1 รอ Owner Review ก่อน Commit/Push และรอหลักฐาน Remote CI กับ Merge แยกกัน Manual Review ของ TASK-012 ยัง Pending และ Terminal Chat Utility เป็นงานแยก
+- งานถัดไปที่เสนอคือให้เจ้าของโครงการทบทวนป้ายกำกวม ขอบเขต Pattern และถ้อยคำตัวอย่าง เพื่ออนุมัติ Acceptance Cases แบบ Test-first สำหรับรอบ Implementation โดยคง Roadmap เดิมจนกว่าจะตกลงขอบเขต
+
+### H-052 — `feat/v0.1-thai-language-analysis` / TASK-014-R2
+
+- วันที่ 2026-11-30 · `BEHAVIORAL_DESIGN_READY_FOR_APPROVAL` · เพิ่มส่วน Behavioral Design Review ใน [เอกสารวิเคราะห์เดิม](docs/v0.1-thai-language-analysis.md#task-014-r2-behavioral-design-review) และอัปเดต DESIGN.md
+- เจ้าของโครงการยืนยันผลคาดหวังของ 7 ข้อความ รวม `UNKNOWN` สำหรับ “ทำอะไรบ้าง” และ “ดีครับ” ใช้หลักฐาน H-051 กำหนด Pattern และผล Test-first สำหรับ 11 กรณีเป้าหมาย พร้อมคู่ลบและพฤติกรรมเดิม เสนอให้ใช้ Rule ID เดิมกับรูปใหม่ คง C08, R6 และ Template BOT_IDENTITY ตาม TASK-013
+- ตรวจเอกสารและขอบเขตด้วย `python3 -B -` (Exit `0`) โดยเทียบ 11 แถวกับ R1 และ Template ปัจจุบัน 11 เส้นทาง แจงรูปจาก Pattern ได้ 111 วลี มี 5 วลีตรงกฎเดิมด้วย Rule ID เดิม และกรณีลบ 16 รายการอยู่นอกชุดวลีโดยตรง SHA-256 ของส่วน R1 และไฟล์คุ้มครอง 59 ไฟล์ตรงเดิม การตรวจนี้เป็น Static Review ตามขอบเขต R2
+- ขั้นถัดไปเสนอให้เจ้าของโครงการอนุมัติ Pattern, Acceptance Cases และแนวทางทบทวนถ้อยคำก่อนเริ่ม Implementation · Commit/Push รอ Owner Review · Remote CI และ Merge รอหลักฐานแยกกัน
+
+### H-053 — `feat/v0.1-thai-language-analysis` / TASK-014-R3
+
+- วันที่ 2026-11-30 · `THAI_LANGUAGE_IMPLEMENTATION_READY_FOR_REVIEW` · ปรับ `thai_ai/matching.py` ให้ประกอบวลีตามขอบเขต R2 แล้วจับเต็มช่วงด้วย Matcher เดิม เพิ่ม 0 กฎ ปรับชุดวลีของ 4 กฎเดิม รวม 106 รูปใหม่ โดยคง Rule ID, Priority, Specificity, Guards และ Resolver
+- เพิ่ม `datasets/regression/v0.1-task-014-amendment.json` และ `tests/test_thai_language_patterns.py` ตรึง 48 กรณีก่อนแก้ Runtime ปรับ assertion ใน `tests/test_conversational_coverage.py` ให้ตรวจว่าวลีเดิมอยู่ในกลุ่มที่ขยาย ส่วนผลคาดหวังระดับพฤติกรรมคงเดิม อัปเดต DESIGN.md และ [ผล Implementation และตารางก่อน–หลัง](docs/v0.1-thai-language-analysis.md#task-014-r3-thai-language-pattern-implementation)
+- `python3 -B -m unittest -v tests.test_thai_language_patterns` ได้ RED 36 subtest failures รวมครบ 11 เป้าหมาย (5 methods, Error 0, Skip 0, Exit `1`) และ GREEN 5/5 methods, Acceptance Cases 48/48 (Failure 0, Error 0, Skip 0, Exit `0`) ตรวจขอบเขตด้วย `python3 -B -` ผ่าน 111/111 รูป และ `no_match` 23/23 รวม 16 คู่ลบของ R2 (Exit `0`)
+- สำรวจด้วย `python3 -B -` บน Python 3.14.8 / Darwin arm64 / UCD 16.0.0 (Exit `0` ก่อนและหลัง) Intent ตรงผลที่เสนอ 38/59 → 49/59 ดีขึ้นเฉพาะ 11 กรณีที่อนุมัติ คงเดิม 48 ถดถอย 0 Development Set ผ่านเกณฑ์เดิม 32/32 และผลตรงก่อนแก้ครบ รอบแรกของสคริปต์เก็บผล Development ได้ Exit `1` จากการอ้าง `EvaluationSample.text` แก้เป็น `raw_text` และรันซ้ำผ่านก่อนแก้ Matcher
+- Local Test Runner ผ่าน 168/168 (Exit `0`, Failure 0, Error 0, Skip 0) เรียก `scripts.run_tests` ผ่าน `runpy` พร้อม checkout fixture ในหน่วยความจำแทนการเรียก Git ตรวจ Syntax ตาม CI ผ่าน 40 ไฟล์ (Exit `0`) ผลชุดสำรวจและ Development เป็นการตรวจในเครื่อง Manual Review ของ TASK-012 ยัง Pending
+- ตรวจเอกสารด้วย `python3 -B -` (Exit `0`) เทียบตาราง 59 แถวกับผลรันและ SHA-256 ของไฟล์คุ้มครอง 57 ไฟล์ รวมหลักฐานที่ตรึงก่อน RED ตัวตรวจสองครั้งแรกอ่าน newline ท้ายประวัติและแถวหัวข้อ Local ผิด แก้เงื่อนไขในคำสั่งแล้วตรวจซ้ำผ่านโดยใช้ข้อมูลเดิม
+- ขั้นถัดไปให้เจ้าของโครงการตรวจ Diff และผล Acceptance ก่อน Commit/Push เพื่อยืนยันการขยาย Pattern ตามที่อนุมัติ · Remote CI และ Merge ยังรอหลักฐานแยกกัน
+
+### H-054 — `feat/v0.1-thai-language-analysis` / TASK-014-R4
+
+- วันที่ 2026-11-30 · `READY_FOR_COMMIT` · ตรวจขอบเขตและภาษาไทยครบ 106 รูปใหม่ (17/82/5/2 รูปใน `identity.direct`, `capabilities.direct`, `capabilities.short-question`, `help.short-request` ตามลำดับ) รูปทั้งหมดเกิดจากแกน ผู้ถูกถาม คำท้าย และเครื่องหมายที่ R2 กำหนด `ไร` ใช้เฉพาะในแกนถามความสามารถ ส่วนรูปละผู้ถูกถามตีความตามบริบทแชตตรง
+- `python3 -B -` (Exit `0`) ตรวจชุดวลีจาก R2 ผ่าน 111/111 รวม Rule ID, Priority, Specificity และ span ตรวจรูปใหม่ในคำอ้างและเมื่อมีข้อความต่อท้าย 212/212 ได้ `UNKNOWN / no_match` ตามขอบเขตตัวอย่างทั้งสองแบบ ตรวจข้อความเว้นวรรค 5/5 ตรง R2 โดย C08 เก็บคำทักช่วง `[0, 10)` แล้วเลือกคำถาม “ชื่ออะไรครับ” หรือ “คุณ ชื่ออะไร?” ส่วน “ชื่ออะไรครับ ทำไรได้” มีสอง Candidate จึงได้ `ambiguity` รูป “คุณ ชื่ออะไร? ทำไรได้” ได้ `no_match` ตามข้อจำกัดการแบ่งที่ ASCII space แรก
+- `python3 -B -m unittest -v tests.test_conversational_coverage tests.test_thai_language_patterns` ผ่าน 17/17 (Exit `0`, Failure 0, Error 0, Skip 0) ตัวตรวจในหน่วยความจำ (Exit `0`) ยืนยันว่า assertion ของ TASK-013 ยังจับการถอดวลีเดิม การเปลี่ยน Priority และ Candidate ที่เข้ามาแข่งได้ ตรวจ SHA-256 ด้วย `python3 -B -` (Exit `0`) ยืนยัน Amendment และ Tests ตรงกับก่อน RED รวมไฟล์คุ้มครอง 57 ไฟล์ตรงค่าก่อน R3 ผลคาดหวังใน Amendment อ้าง R2 และ Template ที่อนุมัติ
+- อ่านชุดสำรวจเดิมผ่าน `python3 -B -` (Exit `0`) พบ Intent ตรงผลเสนอ 49/59 ส่วน L12, L20, L21, L24, L35, L36, L37, L52, L53 และ L58 ได้ `UNKNOWN / no_match` จากกรอบคำถามทางอ้อม รูปสะกดและลากเสียง คำท้าย หรือช่องว่างนอกขอบเขต [ผลสำรวจรายข้อความ](docs/v0.1-thai-language-analysis.md#เปรียบเทียบผลสำรวจ-59-รายการ)
+- รอบ R4 แก้เฉพาะ DESIGN.md และใช้ผล Full Suite 168/168 จาก H-053 ประกอบการตรวจ ขั้นถัดไปให้เจ้าของโครงการตรวจและจัดการ Selective Staging/Commit ของ 6 ไฟล์ใน TASK-014 · Remote CI และ Merge รอหลักฐาน
+
 ### แบบบันทึกผล Branch (คัดลอกเมื่อเริ่มงาน ไม่ใช่ผลจริง)
 
 ```markdown
@@ -1168,11 +1203,15 @@ TASK-011 ส่งมอบ `process_text()` และทดสอบ Engine ต
 - [x] ประกอบ Engine V0.1 และทดสอบผ่าน Public API ใน TASK-011
 - [x] จัดทำแผน Development Evaluation สำหรับ Owner Review ใน TASK-012
 - [x] ทดสอบและปรับความครอบคลุมบทสนทนาใน TASK-013
+- [x] จัดทำการวิเคราะห์ภาษาไทยและข้อเสนอพฤติกรรมใน TASK-014-R1
+- [x] จัดทำสเปกพฤติกรรมและ Acceptance Cases สำหรับ Owner Review ใน TASK-014-R2
+- [x] พัฒนาและตรวจ Thai Language Patterns ตาม Acceptance Cases ใน TASK-014-R3
+- [x] ตรวจคุณภาพ Thai Language Patterns ก่อน Commit ใน TASK-014-R4
 - [ ] พัฒนาและวัดผล AI ทีละ Milestone
 
-- **Current Branch** `feat/v0.1-conversational-coverage` ตามที่เจ้าของโครงการแจ้ง
-- **Current Task** TASK-013-R4 — Close Investigation
+- **Current Branch** `feat/v0.1-thai-language-analysis` ตามที่เจ้าของโครงการแจ้ง
+- **Current Task** TASK-014-R4 — Thai Pattern Quality Review
 - **Status** `READY_FOR_COMMIT`
-- **Next Step** เจ้าของโครงการตรวจบันทึกก่อนจัดการ Commit และพิจารณา Terminal Chat Utility แยกเป็นอีกงาน
-- **Reason** ผลทดลองช่วยเลือกรูปแบบ Prompt สำหรับ Utility ส่วนต้นเหตุของ UNKNOWN ก่อนหน้ายังรอหลักฐานยืนยัน
-- **Git Status** เจ้าของโครงการตรวจผลก่อนดำเนินการ · Remote CI และ Merge รอหลักฐาน
+- **Next Step** เจ้าของโครงการตรวจผลและจัดการ Selective Staging ของ 6 ไฟล์เพื่อ Commit/Push
+- **Reason** ผลตรวจตรงขอบเขต R2 และรักษา Regression ที่อนุมัติ
+- **Git Status** เจ้าของโครงการตรวจเอกสารก่อน Commit/Push · Remote CI และ Merge ของ Branch นี้รอหลักฐาน

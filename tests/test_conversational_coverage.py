@@ -53,8 +53,9 @@ class ConversationalCoverageTests(unittest.TestCase):
                     [(rule_id, case["expected_intent"], ((0, len(text)),))],
                 )
                 rule = registry.by_id[rule_id]
-                self.assertEqual((rule.intent, rule.priority, rule.specificity, rule.phrases),
-                                 (case["expected_intent"], 0, 1, (text,)))
+                self.assertEqual((rule.intent, rule.priority, rule.specificity),
+                                 (case["expected_intent"], 0, 1))
+                self.assertIn(text, rule.phrases)
                 self.assertEqual(decide(text).winner, candidates[0])
 
     def test_two_direct_intents_keep_the_existing_ambiguity_policy(self):
