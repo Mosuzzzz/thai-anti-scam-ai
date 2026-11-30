@@ -48,7 +48,19 @@ def collect_candidates(
 def _collect_content(
     matching_text: str, registry: RuleRegistry,
 ) -> tuple[tuple[Candidate, ...], tuple[_Match, ...]]:
-    eligible = tuple(match for match in _find_matches(matching_text, registry.rules) if passes_guard(match))
+    matches = _find_matches(matching_text, registry.rules)
+    eligible = tuple(match for match in matches if passes_guard(match))
+    guarded_help_continuation = any(
+        match.pair_side == "following" and match.rule.intent == "HELP"
+        and match.scope in ("negated", "specific_request")
+        for match in matches
+    )
+    if guarded_help_continuation:
+        # A negated or specific continuation governs the new generic HELP opener.
+        eligible = tuple(
+            match for match in eligible
+            if not (match.pair_side == "opening" and match.rule.rule_id == "help.short-request")
+        )
     spans_by_rule: dict[Rule, set[Span]] = {}
     for match in eligible:
         spans_by_rule.setdefault(match.rule, set()).add(match.span)

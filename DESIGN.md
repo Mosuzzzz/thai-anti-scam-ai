@@ -332,6 +332,7 @@ Local Verification ยืนยันว่าโค้ดและชุดท�
 | 04f | `feat/v0.1-response-selection` | Response Selection (TASK-010) | READY_FOR_COMMIT · H-039 |
 | 04g | `feat/v0.1-engine-integration` | Engine Integration V0.1 (TASK-011) | READY_FOR_COMMIT · H-040 |
 | 04h | `eval/v0.1-development-evaluation` | Development Evaluation & Error Analysis (TASK-012 Analysis) | ANALYSIS_PENDING_OWNER_REVIEW · H-041 |
+| 04i | `feat/v0.1-conversational-coverage` | Conversational Coverage Refinement (TASK-013) | READY_FOR_OWNER_REVIEW · H-046 |
 | 04 | `feat/v0.1-basic-chatbot` | AI Prototype V0.1 ตามแผนเดิม | PLANNED · รออนุมัติขอบเขตงานต่อ |
 | 05 | `feat/v0.2-intent-variants` | V0.2 | PLANNED |
 | 06 | `feat/v0.3-informal-thai` | V0.3 | PLANNED |
@@ -605,6 +606,7 @@ TASK-011 ส่งมอบ `process_text()` และทดสอบ Engine ต
 | D-047 | 2026-11-28 | เจ้าของโครงการกำหนด TASK-009 บน `feat/v0.1-candidate-resolver` | ใช้ D1–D4 ทำ Registry, Role Evidence, Resolver และ Input Routing แบบ Test-first ให้ `decide` คืน Decision Record เพื่อทดสอบก่อนเชื่อม Response Selection |
 | D-048 | 2026-11-28 | ใช้ Template R6 แบบคงที่ใน Response Selection (TASK-010) | ใช้แค็ตตาล็อกใน Runtime และเทียบถ้อยคำทุกเส้นทางกับ Regression JSON ผ่านเทสต์ เลือกด้วย Intent และ path จาก Decision ที่ผ่านการตรวจ ทวน Rule Registry แล้วคืน Result เดิม |
 | D-049 | 2026-11-28 | ใช้ `thai_ai.engine.process_text()` เป็น Public API ของ Engine V0.1 (TASK-011) | Engine เป็นเจ้าของ Registry snapshot ต่อการเรียก ส่ง instance เดียวกันผ่านการตัดสินและเลือกคำตอบ ใช้ชุดกฎเริ่มต้นของ TASK-007 และรักษา interface ของ Component |
+| D-050 | 2026-11-30 | เพิ่มวลีตรงสำหรับ BOT_CAPABILITIES และ HELP และใช้ข้อความ BOT_IDENTITY ตาม TASK-013 | เพิ่มกฎเฉพาะวลีเพื่อให้ Rule ID ตรวจย้อนกลับได้ แยกข้อความและผลคาดหวังของงานนี้ไว้ใน [R6 Amendment](datasets/regression/v0.1-task-013-amendment.json) |
 
 ## 11. Development History (บันทึกเพิ่มตามงานจริง)
 
@@ -1053,6 +1055,38 @@ TASK-011 ส่งมอบ `process_text()` และทดสอบ Engine ต
 - รัน Development Evaluator ได้ Exit `0` และรายงานสองรูปแบบตรงกันเมื่อ render Markdown จาก JSON รันซ้ำได้ผลทุกไบต์เมื่อ Working Tree Status คงที่ ครอบคลุม 32/32 Sample IDs ผล Intent ตรง 32/32, การตรวจ Contract อัตโนมัติผ่าน 32/32 และ Manual Review รอผู้ทบทวนทั้ง 32 รายการ Baseline เดิมรันซ้ำได้เท่าเดิม [Markdown](reports/v0.1-development-evaluation.md) · [JSON](reports/v0.1-development-evaluation.json)
 - งานถัดไปให้เจ้าของโครงการทบทวนผลบน Development Set และประเมินความหมายของคำตอบ การอนุมัติผลแบบอิสระใช้ขั้นตอนและชุดข้อมูลแยกต่างหาก Remote CI และ Merge รอหลักฐาน
 
+### H-046 — `feat/v0.1-conversational-coverage` / TASK-013
+
+- `READY_FOR_OWNER_REVIEW` · เพิ่ม `capabilities.short-question` สำหรับ “ช่วยอะไรได้บ้าง” และ `help.short-request` สำหรับ “ช่วยหน่อยครับ” ทั้งสองใช้ Priority 0 และ Specificity 1 กับ Matcher เดิม การปฏิเสธ คำพูดอ้างถึงและข้อความเกี่ยวกับคนอื่นที่ทดสอบยังได้ UNKNOWN หากพบสองเจตนาร่วมกัน Resolver ใช้ผล ambiguity ตามนโยบายเดิม
+- ข้อความ BOT_IDENTITY ที่อนุมัติอยู่ใน [R6 Amendment](datasets/regression/v0.1-task-013-amendment.json) Runtime ใช้ถ้อยคำตรงกับ Amendment เทสต์ทบทวนข้อความ R6 ในฐานะหลักฐานเดิม ส่วน Regression ที่เรียก Runtime ปัจจุบันและ Development Evaluator ใช้ Template ที่มีผลจาก Amendment
+- Test-first ได้ 11 methods, 16 failures รวม subtests, Error 0, Skip 0 (Exit `1`) ก่อนแก้ Runtime คำขอสั้นทั้งสองเป็น UNKNOWN และ BOT_IDENTITY คืนข้อความ R6 หลังแก้ชุดใหม่ผ่าน 11/11 ชุด Regression ที่เกี่ยวข้องผ่าน 86/86 ชุดรวมจาก 151/151 เป็น 162/162 ทั้งหมด Exit `0`, Failure 0, Error 0, Skip 0
+- เทียบผล `process_text()` กับรายงาน TASK-012 บนชุดพัฒนา พบ 28/32 ตรงทั้งสามฟิลด์ และ 4/32 เปลี่ยนเฉพาะข้อความ BOT_IDENTITY Baseline replay ตรงรายงานเดิมทุกไบต์ (Exit `0`) Runner Tests ใช้ fixture ของ Runtime blobs เพื่อทดสอบขั้นตอนที่ต้องมี HEAD ตรงกับ source ส่วนการตรวจจาก Git จริงยังระงับ Official Evaluation เมื่อ Runtime ที่แก้ยังต่างจาก HEAD
+- Quality Gate ผ่าน Syntax ตาม CI 39 ไฟล์, Markdown UTF-8 13 ไฟล์, Relative Links/Anchors 169 จุด และ `git diff --check` (Exit `0`) ค่า SHA-256 ของไฟล์คุ้มครอง 19 ไฟล์ตรงกับก่อนเริ่ม รวม Development Dataset, R6, Baseline และรายงาน TASK-012
+- งานถัดไปให้เจ้าของโครงการตรวจคำตอบและ Rules ใหม่ก่อนดำเนินการ Git ผล Remote CI และ Merge รอหลักฐาน
+
+### H-047 — `feat/v0.1-conversational-coverage` / TASK-013-R1
+
+- `READY_FOR_COMMIT` · พบ False Positive 2 กรณีเมื่อ `help.short-request` เป็นวลีนำของประโยคที่ลงท้ายด้วยการปฏิเสธหรือคำขอเฉพาะที่ Guard รองรับ เพิ่ม Regression 1 method ได้ RED 2 subtest failures (Exit `1`) แล้วแก้ Candidate Collection ให้ตัดเฉพาะวลีนำนี้ก่อนส่งเข้า Resolver ได้ GREEN 12/12 (Exit `0`) ตรวจข้อความเชิงลบ 17/17 และผล Candidate/Resolver 9 กรณีในลำดับกฎปกติและย้อนกลับ (Exit `0`)
+- เทียบ Development Set พบ Intent และ Rule ID ตรงรายงาน TASK-012 32/32 โดย 28 ผลตรงทั้งสามฟิลด์และ 4 ผลเปลี่ยนเฉพาะข้อความ BOT_IDENTITY ตาม Amendment ทดลองคืนข้อความผิดเหมือนกันทั้งสองรอบ 2 กรณี Evaluator ยังให้ Template check เป็น Fail เทียบกับ Amendment ที่อ่านแยกจาก Runtime รายงาน TASK-012 คงเป็นหลักฐานเดิมและ Manual Review รอผู้ทบทวน 32/32
+- Local Suite ผ่าน 163/163 (Exit `0`, Failure 0, Error 0, Skip 0) รันผ่าน Test Runner เดิมโดยใช้ fixture ในหน่วยความจำแทนข้อมูล Git ของ Runner Tests ตรวจ Syntax 39 ไฟล์, UTF-8 ของ Markdown 13 ไฟล์, Relative Links/Anchors 168 จุด และ SHA-256 ของไฟล์คุ้มครอง 8/8 ตรงเดิม (Exit `0`) งานถัดไปให้เจ้าของโครงการตรวจและจัดการ Commit พร้อมติดตาม Manual Review ของ TASK-012
+
+### H-048 — `feat/v0.1-conversational-coverage` / TASK-013-R2
+
+- `READY_FOR_COMMIT` · ใช้ข้อความ BOT_IDENTITY ที่อนุมัติเพื่อสื่อวัตถุประสงค์ของต้นแบบ อัปเดต [R6 Amendment](datasets/regression/v0.1-task-013-amendment.json) และ SHA-256 ที่ Evaluator ใช้ตรวจ การทดสอบเดิมอ่าน Expected Response จาก Amendment
+- RED ก่อนแก้ Runtime พบข้อความเดิม 1 failure (Exit `1`) หลังแก้ Local Suite ผ่าน 163/163 (Exit `0`, Failure 0, Error 0, Skip 0) โดยใช้ fixture ในหน่วยความจำแทนข้อมูล Git เทียบ Development Set แล้ว Intent และ Rule ID ตรงเดิม 32/32 และ 4 ผลเปลี่ยนเฉพาะข้อความ BOT_IDENTITY รายงาน TASK-012 คงไว้เป็นหลักฐานเดิม งานถัดไปรอเจ้าของโครงการจัดการ Selective Staging และ Commit
+
+### H-049 — `feat/v0.1-conversational-coverage` / TASK-013-R3
+
+- `REPRODUCTION_PENDING` · Engine ให้ผลตรงกันสำหรับข้อความตัวอย่างสามวลี 720 ครั้งใน process เดียว (เรียงกลุ่มและสลับลำดับ) และ 180 ครั้งใน 3 process ใหม่ที่ใช้ hash seed ต่างกัน `run_chat.py` ให้ Intent, Rule ID และข้อความตรงกัน 90/90 ครั้งทั้ง pipe และ PTY เมื่อเก็บ trace ในหน่วยความจำ CLI รับ Raw Input ตรงกับที่ส่งและให้ผลเท่ากับ Engine ทั้ง 26/26 กรณีต่อช่องทาง รวมการปฏิเสธ Input (Exit `0`)
+- CLI และ Tests ผูกกับ `process_text()` จาก Checkout เดียวกัน CLI ใช้ `strip().lower()` สำหรับคำสั่งและส่งข้อความต้นฉบับเข้า Engine การเรียกแต่ละครั้งสร้าง Registry ใหม่และข้อมูล Default Rules ตรงกันก่อนและหลังทดลอง ตัวอย่างสมมติ `'สวัส\u200bดีครับ'` คง U+200B ใน Matching Text ทำให้ Candidate ว่างและคืน UNKNOWN แบบ no-match ส่วน NBSP ที่ขอบถูกตัดและ U+200E ได้ ValueError ตามนโยบายเดิม ผลนี้ยังระบุสาเหตุของเหตุการณ์ที่ Owner พบไม่ได้
+- Local Suite ผ่าน 163/163 (Exit `0`, Failure 0, Error 0, Skip 0) ใช้ fixture ในหน่วยความจำแทนการอ่าน Git ของ Runner Tests งานถัดไปเก็บคู่ตัวอย่างที่ตรงและที่ได้ UNKNOWN จาก session จริง โดยบันทึก `repr(raw)`, code points, Matching Text, Candidate/decision, วิธีป้อนข้อความ และ Python/Module Paths ก่อนพิจารณาแก้พฤติกรรม
+
+### H-050 — `feat/v0.1-conversational-coverage` / TASK-013-R4
+
+- `READY_FOR_COMMIT` · เจ้าของโครงการรายงานว่าช่องว่างธรรมดาที่ขอบข้อความไม่มีผลต่อ Intent ในกรณีที่ทดลอง พบ Prompt แสดงผลผิดปกติหลังพิมพ์และลบภาษาไทย การใช้ `readline` และ ASCII Prompt ยังเกิดอาการเดิม การแยก Prompt คนละบรรทัดป้องกันอาการได้ แต่เจ้าของโครงการต้องการคงรูปแบบบรรทัดเดียว
+- เจ้าของโครงการทดลอง `prompt_toolkit` ใน Virtual Environment ภายนอก Repository และได้รูปแบบที่ต้องการ การทดลองล่าสุดได้ Raw Input และคำตอบ GREETING ถูกต้อง 5/5 ปิดการตรวจสอบรอบนี้โดยคงข้อสรุปว่าต้นเหตุของ UNKNOWN ก่อนหน้ายังไม่ยืนยัน
+- แยก Terminal Chat Utility เป็นงานต่างหาก โดยให้ Runtime ใช้เฉพาะ Standard Library ส่วน Manual Review ของ TASK-012 ยัง Pending
+
 ### แบบบันทึกผล Branch (คัดลอกเมื่อเริ่มงาน ไม่ใช่ผลจริง)
 
 ```markdown
@@ -1133,11 +1167,12 @@ TASK-011 ส่งมอบ `process_text()` และทดสอบ Engine ต
 - [x] พัฒนา Response Selection และตรวจ public Result ที่ขอบเขต Component ใน TASK-010
 - [x] ประกอบ Engine V0.1 และทดสอบผ่าน Public API ใน TASK-011
 - [x] จัดทำแผน Development Evaluation สำหรับ Owner Review ใน TASK-012
+- [x] ทดสอบและปรับความครอบคลุมบทสนทนาใน TASK-013
 - [ ] พัฒนาและวัดผล AI ทีละ Milestone
 
-- **Current Branch** `eval/v0.1-development-evaluation` ตามที่เจ้าของโครงการแจ้ง
-- **Current Task** TASK-012-R2 — Development Evaluator Implementation
-- **Status** `EVALUATOR_IMPLEMENTATION_COMPLETE_PENDING_REVIEW`
-- **Next Step** เจ้าของโครงการตรวจ [Development Evaluation](reports/v0.1-development-evaluation.md) และลงผล Manual Review
-- **Reason** การสรุปผลด้านความหมายต้องมีคำตัดสินจากผู้ทบทวน
+- **Current Branch** `feat/v0.1-conversational-coverage` ตามที่เจ้าของโครงการแจ้ง
+- **Current Task** TASK-013-R4 — Close Investigation
+- **Status** `READY_FOR_COMMIT`
+- **Next Step** เจ้าของโครงการตรวจบันทึกก่อนจัดการ Commit และพิจารณา Terminal Chat Utility แยกเป็นอีกงาน
+- **Reason** ผลทดลองช่วยเลือกรูปแบบ Prompt สำหรับ Utility ส่วนต้นเหตุของ UNKNOWN ก่อนหน้ายังรอหลักฐานยืนยัน
 - **Git Status** เจ้าของโครงการตรวจผลก่อนดำเนินการ · Remote CI และ Merge รอหลักฐาน

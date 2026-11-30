@@ -16,10 +16,26 @@ _FIRST = "DEV-V01-001"
 _LAST = "DEV-V01-032"
 
 
-class DevelopmentRunnerTests(unittest.TestCase):
+class _CheckoutFixtureTests(unittest.TestCase):
     def setUp(self):
         self.runner = import_module("scripts.development_runner")
 
+        # Model a pinned checkout independently of whether Runtime edits have been committed.
+        blobs = {path.relative_to(_ROOT).as_posix(): path.read_bytes()
+                 for path in (_ROOT / "thai_ai").rglob("*.py")}
+        read_git = self.runner._git
+
+        def read_checkout(root, *args):
+            if args[:2] == ("cat-file", "blob"):
+                _, _, path = args[-1].partition(":")
+                if path in blobs:
+                    return blobs[path]
+            return read_git(root, *args)
+
+        self.enterContext(patch.object(self.runner, "_git", side_effect=read_checkout))
+
+
+class DevelopmentRunnerTests(_CheckoutFixtureTests):
     def test_two_real_engine_passes_receive_identical_unmodified_inputs(self):
         samples = json.loads((_ROOT / "datasets/development/v0.1.json").read_bytes())["samples"]
         original = engine.select_response, engine._decide_with_registry, response._TemplateRegistry.get
@@ -173,7 +189,7 @@ class DevelopmentRunnerTests(unittest.TestCase):
         self.assertEqual(report["official_baseline_comparison"]["macro_f1_delta"]["status"], "suppressed")
 
 
-class DevelopmentReportTests(unittest.TestCase):
+class DevelopmentReportTests(_CheckoutFixtureTests):
     def test_renderers_share_primary_gate_contract_review_and_baseline_values(self):
         runner = import_module("scripts.development_runner")
         renderer = import_module("scripts.development_report")

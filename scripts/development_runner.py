@@ -25,10 +25,12 @@ from thai_ai.result import Result
 _ROOT = Path(__file__).resolve().parents[1]
 _DATASET = "datasets/development/v0.1.json"
 _REGRESSION = "datasets/regression/v0.1.json"
+_AMENDMENT = "datasets/regression/v0.1-task-013-amendment.json"
 _BASELINE = "reports/baseline-v0.1.json"
 _PINNED = {
     _DATASET: "dde615e2e63116f0f410027833f4f76dcc7928e44814f6e33fc5864078cbcaed",
     _REGRESSION: "5d300acdadcb48d3bce4ea98bf9564a6e5346b81b45864a3c6b843199cc9b948",
+    _AMENDMENT: "5d3f834da2c2c3a7972d7bd598b7cec0d54f1926c90d94e31628861a25959cfd",
     "docs/v0.1-regression-spec.md": "b72681fc9688fca7d9c38b921b3d3aae031d73fbd0cd0c5767647aa5d09b65a7",
     _BASELINE: "c1219b9eab5e806e181e0d02c6525349e8da9f9aee9fdad77636246d7a79e38e",
 }
@@ -126,7 +128,8 @@ def _import_origins(root: Path, manifest: dict) -> dict:
 
 def _read_inputs(root: Path) -> dict:
     inputs = {}
-    for key, path in (("dataset", _DATASET), ("regression", _REGRESSION), ("baseline", _BASELINE)):
+    for key, path in (("dataset", _DATASET), ("regression", _REGRESSION),
+                      ("amendment", _AMENDMENT), ("baseline", _BASELINE)):
         raw = (root / path).read_bytes()
         if _sha256(raw) != _PINNED[path]:
             raise IntegrityError(f"SHA-256 mismatch while reading: {path}")
@@ -140,7 +143,7 @@ def _mapped_inputs(inputs: dict) -> tuple[list[EvaluationSample], dict]:
     if inputs["dataset"]["version"] != "v0.1" or regression["version"] != "v0.1" or len(samples) != 32:
         raise IntegrityError("Expected both V0.1 datasets and exactly 32 Development samples")
     linked = {}
-    templates = regression["response_templates"]
+    templates = {**regression["response_templates"], **inputs["amendment"]["response_templates"]}
     for case in regression["cases"]:
         sample_id = case.get("source_sample_id")
         if sample_id is not None:

@@ -18,10 +18,10 @@ _REQUIRED_TEMPLATES = frozenset((intent, "matched") for intent in INTENTS - {"EM
     ("EMPTY_INPUT", "empty"),
 }
 
-# Verbatim TASK-005-R6 text. The regression JSON remains the independent test oracle.
+# Approved TASK-005-R6 templates with the TASK-013 identity amendment.
 _APPROVED_TEXTS = MappingProxyType({
     ("GREETING", "matched"): "สวัสดีครับ ยินดีที่ได้คุยด้วยครับ",
-    ("BOT_IDENTITY", "matched"): "ผมเป็นต้นแบบบอตภาษาไทยแบบใช้กฎของโครงการ thai-anti-scam-ai ครับ",
+    ("BOT_IDENTITY", "matched"): "ผมคือ thai-anti-scam-ai เป็นต้นแบบบอตภาษาไทยที่พัฒนาขึ้นเพื่อช่วยตรวจจับการหลอกลวงครับ",
     ("BOT_CAPABILITIES", "matched"): (
         "ผมเป็นต้นแบบบอตภาษาไทยแบบใช้กฎ รองรับการทักทาย แนะนำตัว และสนทนาพื้นฐาน "
         "รวมถึงสอบถามรายละเอียดเมื่อคุณต้องการความช่วยเหลือ รุ่นนี้ยังไม่สามารถตรวจจับการหลอกลวงได้ครับ"

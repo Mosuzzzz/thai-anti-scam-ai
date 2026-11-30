@@ -111,6 +111,7 @@ _DEFAULT_RULES = (
           "คุณช่วยเรื่องอะไรได้บ้าง", "คุณช่วยอะไรได้บ้าง")),
     Rule("capabilities.bot-reference", "BOT_CAPABILITIES", 0, 2,
          ("ระบบนี้รองรับการสนทนาเรื่องอะไร", "บอตนี้ทำอะไรได้บ้าง")),
+    Rule("capabilities.short-question", "BOT_CAPABILITIES", 0, 1, ("ช่วยอะไรได้บ้าง",)),
     Rule("thanks.direct", "THANKS", 0, 1,
          ("ขอบคุณครับ", "ขอบใจนะ", "ขอบคุณมากค่ะ", "ขอบคุณสำหรับความช่วยเหลือ", "ขอบคุณ")),
     Rule("farewell.direct", "FAREWELL", 0, 1,
@@ -118,4 +119,5 @@ _DEFAULT_RULES = (
     Rule("help.general", "HELP", 0, 1,
          ("ช่วยด้วยครับ", "ขอความช่วยเหลือหน่อยค่ะ", "ช่วยฉันหน่อย",
           "ช่วยแนะนำวิธีเริ่มต้นหน่อย", "ช่วยเริ่มให้หน่อย"), ("ช่วย",)),
+    Rule("help.short-request", "HELP", 0, 1, ("ช่วยหน่อยครับ",)),
 )
