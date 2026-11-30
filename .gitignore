@@ -35,6 +35,7 @@ htmlcov/
 /secrets/
 *.pem
 *.key
+/feedback/
 
 # macOS metadata and temporary files
 .DS_Store

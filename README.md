@@ -1,80 +1,92 @@
 ![Thai Rule-based Anti-Scam AI — Research Project](docs/assets/ban.png)
 
-*ภาพแสดงแนวคิดงานวิจัย*
-
 # Thai Rule-based Anti-Scam AI
 
-โครงการจบที่ศึกษาการพัฒนา AI ภาษาไทยแบบใช้กฎ เพื่อจำแนกเจตนาอย่างอธิบายได้ และวางพื้นฐานสำหรับการประเมินความเสี่ยงจากการหลอกลวง
+โครงการจบที่ศึกษาการพัฒนา AI ภาษาไทยแบบใช้กฎ เพื่อจำแนกเจตนาอย่างอธิบายได้และวางพื้นฐานสำหรับการประเมินความเสี่ยงในอนาคต
+
+**V0.1 เป็นต้นแบบสนทนาภาษาไทยที่ยังตรวจจับการหลอกลวงไม่ได้**
 
 [![CI on main](https://github.com/siwakon8285/thai-anti-scam-ai/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/siwakon8285/thai-anti-scam-ai/actions/workflows/ci.yml?query=branch%3Amain)
 
-**สถานะ** Engine V0.1 ผ่าน Local Tests · **Python อ้างอิง** 3.14.8 · **Runtime** Python Standard Library
-
-[ความสามารถปัจจุบัน](#current-capabilities) · [สถาปัตยกรรม](#system-architecture) · [เริ่มต้นใช้งาน](#getting-started) · [ผลประเมิน](#testing-and-evaluation) · [เอกสาร](#documentation) · [แผนพัฒนา](#capability-roadmap)
-
-## Project Overview
-
-โครงการศึกษาว่ากฎที่อธิบายและทดสอบได้ช่วยตีความข้อความภาษาไทยได้อย่างไร ต้นแบบบทสนทนา V0.1 มีเป้าหมายจำแนกเจตนาเบื้องต้นและตอบข้อความตาม [Behavior Specification](docs/v0.1-behavior.md)
+[ความสามารถ](#current-capabilities) · [ติดตั้งและเปิดแชต](#getting-started) · [ส่ง Feedback](#ส่ง-feedback-โดยสมัครใจ) · [ทดสอบและผลประเมิน](#testing-and-evaluation) · [แผนพัฒนา](#capability-roadmap)
 
 ## Current Capabilities
 
-| ส่วนที่ใช้งานได้ | สิ่งที่ตรวจสอบได้ |
-| --- | --- |
-| Runtime Foundation | ตรวจชนิดและอักขระดิบ สร้าง Matching Text ด้วย `strip()` และ NFC และตรวจโครงสร้างผลลัพธ์สามฟิลด์ |
-| Candidate Collection | จับวลีที่มีหลักฐานรองรับ ตรวจบริบทของคำปฏิเสธและคำพูดที่ถูกอ้าง และคืน Candidate ที่ผ่านพร้อมตำแหน่งใน Matching Text |
-| Candidate Resolver | เลือก Intent จาก Candidate ที่ผ่าน Guard และหลักฐานบทบาท หรือคืนเหตุผลที่งดตัดสิน |
-| Response Selection | เลือกข้อความตอบกลับจาก Template ที่อนุมัติใน R6 และคืน `Result` พร้อม Rule ID ของผู้ชนะตามเส้นทาง |
-| Engine | ประมวลผลข้อความหนึ่งรายการผ่าน `thai_ai.engine.process_text()` ด้วยชุดกฎเดิมหรือ tuple ของ Rule ที่ระบุ |
-| [Conversational Coverage](datasets/regression/v0.1-task-013-amendment.json) | รองรับ “ช่วยอะไรได้บ้าง” และ “ช่วยหน่อยครับ” แบบตรงวลี และใช้คำตอบ BOT_IDENTITY ที่อนุมัติสำหรับ TASK-013 |
-| [Development Dataset v0.1](datasets/development/v0.1.json) | ข้อความสมมติภาษาไทยและกรณีข้อความว่าง รวม 32 ตัวอย่าง ครบ 8 Intent |
-| [Baseline Evaluator](scripts/evaluate_baseline.py) | ตรวจ JSON และ Schema แล้ววัด Intent Accuracy และ Confusion Matrix ของตัวจำแนก Always-UNKNOWN |
-| [Development Evaluator](docs/v0.1-development-evaluation-plan.md) | เรียก Engine สองรอบบน Development Set ตรวจหลักฐานและบันทึกผลราย Sample ID |
-| [Automated Tests](tests/) | ตรวจ Component, Engine end-to-end, Regression Specification, ชุดข้อมูล และ Evaluator |
+- **Engine V0.1** จำแนกข้อความไทยครั้งละหนึ่งรายการเป็นหนึ่งใน 8 Intent ตามวลีและบริบทที่รองรับ เช่น การทักทาย ถามชื่อหรือความสามารถ และขอความช่วยเหลือทั่วไป
+- **ผลที่ตรวจย้อนกลับได้** `process_text()` คืน Intent ข้อความตอบ และ Rule ID เมื่อมีกฎชนะ ส่วน `decide()` แสดงเหตุผลและหลักฐานของการเลือกหรือการใช้คำตอบสำรอง
+- **Terminal Chat** สนทนาผ่านเทอร์มินัล ดู Debug หรือ Unicode Trace และเลือกส่งออก Feedback หลังตรวจตัวอย่าง
 
-## System Architecture
+### System Architecture
 
-`process_text()` ตรวจ Rule Registry ก่อนประมวลผลข้อความและใช้ snapshot เดียวกันตลอด Pipeline
-
-```mermaid
-flowchart LR
-    input["ข้อความภาษาไทย"] --> text["ตรวจและปรับข้อความ"]
-    registry["ตรวจ Rule Registry"] --> text
-    text -->|content| matches["จับคู่และตรวจบริบท"]
-    matches --> candidates["รวบรวม Candidate"]
-    candidates --> selection["Candidate Resolver"]
-    selection --> decision["Decision Record"]
-    text -->|empty หรือ format-only| decision
-    decision --> response["เลือก Template ที่อนุมัติ"]
-    response --> output["ตรวจ Result"]
-```
-
-## Evaluation Architecture
-
-**Current Implementation** Evaluator อ่าน Dataset แบบ UTF-8 ปฏิเสธคีย์ JSON ซ้ำและค่าตัวเลขที่แปลงเป็นอนันต์ แล้วตรวจ Schema ก่อนส่งแต่ละข้อความให้ตัวจำแนกอ้างอิง [โค้ด Evaluator](scripts/evaluate_baseline.py)
-
-```mermaid
-flowchart LR
-    dataset["Dataset JSON"] --> validation["ตรวจ JSON และ Schema"]
-    validation --> predictor["Always-UNKNOWN"]
-    predictor --> metrics["คำนวณ Metrics"]
-    metrics --> report["รายงาน JSON"]
-```
+Core ใน `thai_ai/` ใช้ Python Standard Library ตรวจ Raw Input และสร้าง Matching Text ก่อนจับคู่ ตรวจบริบท เลือก Intent และเลือกคำตอบจาก Template ที่อนุมัติ Terminal Chat และเครื่องมือประเมินเรียก Engine ผ่าน API แยกกัน [Behavioral Specification](docs/v0.1-behavior.md) · [Engine Integration Contract](DESIGN.md#54-engine-integration-contract-v01)
 
 ## Getting Started
 
-ใช้ Python 3.14.8 เป็นเวอร์ชันอ้างอิงและรันจาก Repository Root
+ใช้ **CPython 3.14.8** ซึ่งเป็นรุ่นอ้างอิงที่ทดสอบ รันคำสั่งจาก Repository Root ใน Checkout ที่มี `run_chat.py` และ `requirements-chat.txt` [Python 3.14.8](https://www.python.org/downloads/release/python-3148/)
 
 ```bash
 git clone https://github.com/siwakon8285/thai-anti-scam-ai.git
 cd thai-anti-scam-ai
-python3 -B --version
-python3 -B -m scripts.run_tests
-python3 -B -m scripts.evaluate_baseline
 ```
 
-Evaluator แสดง JSON ทาง Terminal หากต้องการเก็บผลแยก ให้ใช้ `python3 -B -m scripts.evaluate_baseline --output reports/baseline-local.json`
+### Terminal Chat
 
-เรียก Engine จาก Python เพื่อรับ Intent, ข้อความตอบ และ Rule ID หากใช้ชุดกฎที่กำหนดเอง ให้ส่ง tuple ของ Rule ผ่าน `rules=`
+Terminal Chat ใช้ dependency เสริม `prompt_toolkit==3.0.53` และ `wcwidth==0.9.5` ส่วนการเรียก Core ผ่าน Python ใช้ Standard Library [Version pins](requirements-chat.txt)
+
+**macOS และ Linux** ใช้ Bash หรือ Zsh ตรวจว่า `python3 --version` ได้ `Python 3.14.8` แล้วรัน
+
+```bash
+python3 --version
+python3 -B -m venv .venv
+source .venv/bin/activate
+python3 -B -m pip install -r requirements-chat.txt
+python3 -B run_chat.py
+```
+
+ใช้ `python3 -B -m run_chat` เปิดแบบโมดูลได้เช่นกัน เมื่อเปิดเทอร์มินัลใหม่ให้ activate `.venv` อีกครั้ง
+
+**Windows PowerShell** ใช้ Python จาก Virtual Environment โดยตรง ตรวจว่า `py -3.14 --version` ได้ `Python 3.14.8` แล้วรัน
+
+```powershell
+py -3.14 --version
+py -3.14 -B -m venv .venv
+.\.venv\Scripts\python.exe -B -m pip install -r requirements-chat.txt
+.\.venv\Scripts\python.exe -B run_chat.py
+```
+
+ใช้ `.\.venv\Scripts\python.exe -B -m run_chat` เปิดแบบโมดูลได้ หากไม่มี `py` ให้ตรวจด้วย `python --version` แล้วใช้ `python -B -m venv .venv` เมื่อได้ 3.14.8
+
+**หลักฐานการใช้งาน Terminal Chat** บน macOS arm64 มีผล PTY และ Owner ทดลองสนทนาและส่งออก Feedback ในเทอร์มินัลจริง ส่วนคู่มือ Linux และ Windows PowerShell เป็นขั้นตอนให้ทดลองและยัง `NOT_TESTED`
+
+**เมื่อโปรแกรมแจ้งว่าขาด dependency** ให้ติดตั้งซ้ำด้วย Python จาก Virtual Environment บน macOS/Linux ให้รัน `source .venv/bin/activate` แล้วตรวจว่า `command -v python3` ชี้เข้า `.venv/bin/` หลังติดตั้งตามคู่มือ ให้ตรวจด้วย `python3 -B -m pip check` หรือ `.\.venv\Scripts\python.exe -B -m pip check` บน PowerShell หาก Linux แจ้งว่าขาด `venv` หรือ `ensurepip` ให้ตรวจวิธีเปิดใช้ส่วนนี้ของ Python ตามดิสโทร
+
+### คำสั่ง CLI
+
+เปิดจากเทอร์มินัลแบบโต้ตอบ พิมพ์หรือวาง “สวัสดีครับ” ที่พรอมต์ `คุณ:` แล้วกด Enter พิมพ์ `/` ที่ต้นบรรทัดเพื่อดูเมนู Command Completion และใช้ Tab เลือกคำสั่ง
+
+| คำสั่ง | ผล |
+| --- | --- |
+| `/help` | แสดงรายการคำสั่ง |
+| `/debug` | เปิดหรือปิดการแสดง Intent และ Rule ID ของคำตอบ |
+| `/trace` | เปิดหรือปิดการแสดง Raw Input แบบ escaped, code points และจำนวน code points เมื่อเปิดจะแสดงเวอร์ชันและพาธ Python กับพาธ Engine |
+| `/report` | เลือกคู่ข้อความและคำตอบเพื่อตรวจตัวอย่างและยืนยันส่งออก Feedback |
+| `/reset` | ล้างหน้าจอและวาด Banner ใหม่ โดยคง Debug, Trace และ Feedback History ของรอบเดิม |
+| `/exit` | ออกจากโปรแกรม ใช้ `Ctrl+C` ที่พรอมต์แชต หรือ `Ctrl+D` เมื่อพรอมต์แชตว่างได้เช่นกัน |
+
+### ส่ง Feedback โดยสมัครใจ
+
+1. พิมพ์ `/report` กด Enter เพื่อเลือกคู่ล่าสุด หรือพิมพ์หมายเลขคั่นด้วยจุลภาค เช่น `1,3` โดย `1` คือคู่ล่าสุด
+2. ให้คะแนนแต่ละคู่ด้วย `1` เมื่อตรงเจตนา หรือ `2` เมื่อไม่ตรงเจตนา ช่องเจตนาและความคิดเห็นข้ามได้ด้วย Enter และรับได้ช่องละ 1,000 Unicode code points
+3. ตรวจ JSON Preview ทุกช่องก่อนส่งออก หากพบชื่อจริง เบอร์โทร IP พาธเครื่อง หรือข้อมูลส่วนตัว ให้ยกเลิกแล้วเลือกข้อความอื่น ระหว่างทำรายงาน ใช้ `/cancel` หรือ `Ctrl+C` เพื่อยกเลิก หรือใช้ `Ctrl+D` เมื่อพรอมต์ว่าง
+4. ที่พรอมต์ `ยืนยัน (y/n):` ใช้ `y` หรือ `Y` เพื่อบันทึก หรือ `n` หรือ `N` เพื่อยกเลิก Enter เปล่าหรือค่าอื่นจะถามใหม่ เมื่อบันทึกสำเร็จ โปรแกรมแสดงตำแหน่งไฟล์ `feedback/report-*.json` ส่งไฟล์ที่ตรวจแล้วให้ Owner ด้วยตนเองผ่านช่องทางส่วนตัวที่ตกลงกัน
+
+**Feedback History** อยู่ในหน่วยความจำระหว่างเปิดแชต เก็บสูงสุด **10 คู่ล่าสุดที่เข้าเกณฑ์** สำหรับ `/report` และการเรียกข้อความเดิมด้วยปุ่มลูกศรขึ้น ข้อความที่เก็บได้ยาวไม่เกิน 2,048 และคำตอบไม่เกิน 4,096 Unicode code points เกณฑ์นี้ใช้กับการเก็บคู่ข้อความ ส่วน Engine ยังรับข้อความตามสัญญาเดิม **Conversation Memory** ยังไม่มีใน V0.1 โดย `process_text()` ประมวลผลแต่ละข้อความแยกกัน
+
+Terminal Chat ประมวลผลในเครื่องโดยไม่มี telemetry โปรแกรมเขียน JSON หลังได้รับ Consent เมื่อออกจากแชต คู่ที่ยังไม่ได้ส่งออกจะหายไป รายงาน UTF-8 เก็บข้อความเดิม ผลจาก Engine หมวด Feedback และ `consent` ค่า `engine.source_sha256` ระบุ fingerprint ของ source บนดิสก์เมื่อสร้าง Preview และ `engine.commit` เป็น `null` [Feedback Schema v1](docs/feedback-schema-v1.json)
+
+`raw_input` คงข้อความที่ผู้ทดลองพิมพ์หรือวาง หากปกปิดข้อมูลในสำเนาให้ระบุว่าข้อความถูกแก้ไข ทีมวิจัยเก็บไฟล์ดิบไว้นอก Repository และให้คนทบทวนก่อนใช้ปรับกฎ Feedback แบบสมัครใจใช้ค้นหากรณีศึกษาได้ การวัด Accuracy ต้องใช้ชุดประเมินที่แยกจากข้อความที่ใช้พัฒนากฎ
+
+### เรียก Engine จาก Python
 
 ```python
 from thai_ai.engine import process_text
@@ -85,127 +97,42 @@ assert result.rule_id == "identity.direct"
 print(result.response)
 ```
 
-เรียก Runtime Foundation จาก Python ได้โดยตรง
-
-```python
-from thai_ai.normalization import normalize_text
-
-text = normalize_text("  สวัสดีครับ  ")
-assert text.raw_text == "  สวัสดีครับ  "
-assert text.matching_text == "สวัสดีครับ"
-assert text.kind == "content"
-```
-
-เรียก Candidate Collection เพื่อดูหลักฐานที่ผ่านกฎและ Guard
-
-```python
-from thai_ai.candidates import collect_candidates
-
-collection = collect_candidates("สวัสดีครับ คุณคือใคร")
-assert {candidate.intent for candidate in collection.candidates} == {"GREETING", "BOT_IDENTITY"}
-```
-
-เรียก `decide()` เพื่อดู Intent, กฎผู้ชนะ และเหตุผลของผลตัดสิน
-
-```python
-from thai_ai.resolver import decide
-
-decision = decide("สวัสดีครับ คุณคือใคร")
-assert decision.intent == "BOT_IDENTITY"
-assert decision.rule_id == "identity.direct"
-assert decision.selection_basis == "C08_INTRO_QUESTION"
-```
-
 ## Testing and Evaluation
 
-Test Runner ใช้ `unittest` และ GitHub Actions รันชุดเดียวกันหลังตรวจ Python Syntax Badge แสดงสถานะ CI ของ `main` รายงาน Engine แยกผล end-to-end, การฉีด fault, ผลระดับ Component และกรณี Pending [GitHub Actions](.github/workflows/ci.yml) · [Engine Regression Report](reports/engine-integration-v0.1.md)
-
-| ผล Reference Baseline v0.1 | ค่า |
-| --- | --- |
-| Development Dataset | 32 ตัวอย่าง · 8 Intent |
-| ตัวจำแนกอ้างอิง | Always-UNKNOWN |
-| ผลทำนาย | ถูก 4 · ผิด 28 |
-| Development Intent Accuracy | **12.5%** |
-
-**12.5% เป็นผลของตัวจำแนกอ้างอิงบน Development Dataset** ใช้เป็นจุดเทียบในการพัฒนากฎ ผล Engine บน 32 ตัวอย่างอยู่ในรายงานสำหรับ Owner Review ส่วน Independent Evaluation อยู่ในแผน [Baseline JSON](reports/baseline-v0.1.json) · [Development Markdown](reports/v0.1-development-evaluation.md) · [Development JSON](reports/v0.1-development-evaluation.json)
-
-รัน Development Evaluation จาก Repository Root ด้วย Python 3.14.8 เครื่องมืออ่าน Full HEAD, Working Tree และ Runtime hash แล้วสร้างรายงานคู่ใน `reports/` หากมี bytecode cache ของ Runtime ให้ใช้ `-X pycache_prefix=<เส้นทางว่าง>` เพื่อยืนยันแหล่ง import
+ใช้ Python 3.14.8 จาก Root ของ Git Checkout เพื่อให้ชุด Development Runner ตรวจ source ได้ ชุด `unittest` รันได้ด้วย Standard Library บน PowerShell ใช้ `.\.venv\Scripts\python.exe` แทน `python3` ได้ [CI Workflow](.github/workflows/ci.yml)
 
 ```bash
-python3 -B -m scripts.evaluate_development
+python3 -B -m scripts.run_tests
 ```
 
-## Repository Structure
+Owner รายงาน Full Suite **191/191 ใน 1.051 วินาที** จาก Checkout จริง หลังย้าย bytecode cache ออกนอก Repository ผลนี้เป็นหลักฐาน Local ของ TASK-016 ส่วน CI badge ด้านบนอ้างถึง `main` [Development History](DESIGN.md#11-development-history-บันทึกเพิ่มตามงานจริง)
 
-```text
-thai-anti-scam-ai/
-├── datasets/
-│   ├── development/v0.1.json
-│   └── regression/v0.1.json
-├── docs/
-│   ├── assets/
-│   │   └── ban.png
-│   ├── v0.1-behavior.md
-│   ├── v0.1-behavioral-contract-analysis.md
-│   ├── v0.1-thai-text-processing.md
-│   ├── v0.1-rule-architecture.md
-│   ├── v0.1-regression-spec.md
-│   ├── v0.1-candidate-resolver-analysis.md
-│   └── pybot-reference-and-design-rationale.md
-├── reports/
-│   ├── baseline-v0.1.json
-│   ├── engine-integration-v0.1.md
-│   ├── text-processing-v0.1.json
-│   ├── v0.1-development-evaluation.json
-│   └── v0.1-development-evaluation.md
-├── scripts/
-│   ├── development_report.py
-│   ├── development_runner.py
-│   ├── experiments/text_processing.py
-│   ├── evaluate_baseline.py
-│   ├── evaluate_development.py
-│   └── run_tests.py
-├── tests/
-├── thai_ai/
-│   ├── _evidence.py
-│   ├── _rule_metadata.py
-│   ├── candidates.py
-│   ├── engine.py
-│   ├── guards.py
-│   ├── matching.py
-│   ├── normalization.py
-│   ├── registry.py
-│   ├── resolver.py
-│   ├── response.py
-│   ├── result.py
-│   └── validation.py
-└── DESIGN.md
-```
+`-B` ป้องกันการเขียน bytecode cache ใหม่เมื่อ import และ cache เดิมยังอยู่ หากพบ `Cached bytecode prevents source verification` ให้เก็บผลเดิมไว้ แล้วย้าย `__pycache__` ใต้ `thai_ai/` ไปไว้นอก Repository ด้วยตนเอง หรือใช้ Checkout ที่ source ตรงกันและไม่มี cache ก่อนรันชุดทดสอบอีกครั้ง [Python command-line options](https://docs.python.org/3.14/using/cmdline.html#cmdoption-B)
 
-## Documentation
+### Evaluation Architecture
 
-- [Behavior Specification V0.1](docs/v0.1-behavior.md) — Intent ที่รองรับตามแผน พฤติกรรมที่คาดหวัง และ Proposed Contract
-- [Behavioral Contract Analysis V0.1](docs/v0.1-behavioral-contract-analysis.md) — ขอบเขต Intent การตรวจย้อนกลับ 32 ตัวอย่าง และข้อเสนอด้าน Regression
-- [Thai Text Processing Experiments V0.1](docs/v0.1-thai-text-processing.md) — การทดลอง Unicode และการเทียบรูปข้อความภาษาไทย
-- [Rule Architecture V0.1](docs/v0.1-rule-architecture.md) — ข้อเสนอการเลือก Intent และสัญญาคำตอบ
-- [Regression Specification V0.1](docs/v0.1-regression-spec.md) — กรณีอ้างอิงและผลคาดหวังสำหรับทดสอบก่อนพัฒนา Engine
-- [Development Evaluation Plan](docs/v0.1-development-evaluation-plan.md) — Metrics, Evidence Gate และรูปแบบรายงาน
-- [Candidate Resolver Design V0.1](docs/v0.1-candidate-resolver-analysis.md) — สัญญาการตัดสิน Intent และ Traceability ของ Regression Cases
-- [PyBot Reference Study](docs/pybot-reference-and-design-rationale.md) — กรณีศึกษา PyBot และเหตุผลที่เลือกปรับแนวคิดให้เหมาะกับภาษาไทย
-- [DESIGN.md](DESIGN.md) — สถาปัตยกรรม แนวทางประเมิน และเหตุผลด้านการออกแบบ
+Baseline ใช้ตัวจำแนก Always-UNKNOWN ส่วน Development Evaluator ตรวจ Engine สองรอบ ตรวจหลักฐานและบันทึกผลราย Sample ID [Development Evaluation Plan](docs/v0.1-development-evaluation-plan.md)
+
+| หลักฐานบน Development Set 32 ตัวอย่าง | ผลที่บันทึก |
+| --- | --- |
+| [Reference Baseline](reports/baseline-v0.1.json) | Always-UNKNOWN ตรง Intent 4/32 (12.5%) |
+| [รายงาน TASK-012](reports/v0.1-development-evaluation.md) | Engine ณ รอบที่รายงานตรง Intent 32/32 และผ่านการตรวจ Contract อัตโนมัติ 32/32 |
+| [Manual Review](reports/v0.1-development-evaluation.json) | ยัง Pending 32/32 รายการ |
+
+Development Set เป็นข้อความสมมติที่ใช้พัฒนากฎ ตัวเลขนี้อธิบายพฤติกรรมบนชุดดังกล่าว การประเมินอิสระต้องใช้ชุดข้อมูลแยกและผลที่รายงานนี้ยังไม่ครอบคลุมการตรวจจับการหลอกลวง
 
 ## Capability Roadmap
 
-| ขอบเขต | ความสามารถ |
-| --- | --- |
-| ปัจจุบัน | Engine V0.1 สำหรับข้อความเดียว พร้อมผล Regression ในเครื่องและ Reference Baseline |
-| งาน V0.1 ถัดไป | ทบทวนผล Development Evaluation และ Manual Response Review |
-| ระยะถัดไปตามผลทดลอง | เพิ่มความครอบคลุมของภาษาไทย ศึกษาบริบทและ Session Memory แล้วพัฒนาการประเมินความเสี่ยงและการทดสอบอิสระ |
+Python V0.1 เป็น Reference Implementation เป้าหมายระยะยาวคือแชร์ Core ข้าม Desktop, Android, iOS และ Web สถานะปัจจุบันอยู่ในขั้น Feasibility Research ส่วน Native PoC, Benchmark และการเลือกภาษา Production ยังรอหลักฐาน แผนถัดไปเน้นศึกษาภาษาไทย บริบท Session Memory แบบ in-memory และการประเมินหลายรอบก่อนพิจารณา Scam Detection [Cross-platform Feasibility](docs/cross-platform-feasibility.md) · [Adaptive Roadmap](DESIGN.md#7-roadmap-ตาม-branch-adaptive-roadmap)
 
-ลำดับการเพิ่มความสามารถปรับได้ตามผลการทดลองใน [Adaptive Roadmap](DESIGN.md)
+## Documentation
 
-## Limitations and Ethical Considerations
+- [Behavioral Specification](docs/v0.1-behavior.md) และ [Regression Specification](docs/v0.1-regression-spec.md) สำหรับสัญญาและผลคาดหวัง
+- [Development Evaluation Plan](docs/v0.1-development-evaluation-plan.md) สำหรับเกณฑ์ประเมินและที่มาของรายงาน
+- [DESIGN.md](DESIGN.md) สำหรับแผนที่เอกสาร สถาปัตยกรรม และประวัติการพัฒนา
 
-- กฎปัจจุบันรองรับวลีและบริบทในชุดกฎ V0.1 พิกัดหลักฐานอยู่ใน Matching Text ส่วน Scam Detection ยังอยู่ในแผน
-- ใช้ข้อมูลสมมติหรือข้อมูลที่ได้รับอนุญาตและตัดข้อมูลระบุตัวตน ชุด Held-out สำหรับการประเมินอิสระในอนาคตต้องแยกจากข้อมูลที่ใช้ปรับกฎ
-- หากพัฒนาการประเมินความเสี่ยงในอนาคต ผลต้องอธิบายหลักฐานและข้อจำกัด หลีกเลี่ยงการกล่าวหาบุคคลหรือรับรองความปลอดภัยจากการไม่พบสัญญาณ
+## Attribution
+
+Terminal Chat ใช้ `prompt_toolkit 3.0.53` (BSD 3-Clause) และ `wcwidth 0.9.5` (MIT) [prompt_toolkit บน PyPI](https://pypi.org/project/prompt-toolkit/3.0.53/) · [wcwidth บน PyPI](https://pypi.org/project/wcwidth/0.9.5/)
+
+Banner สีขาวใช้ผล ASCII จาก FIGlet `slant.flf` ของ Glenn Chappell โดย Paul Burton ปรับข้อมูล layout ของฟอนต์ในปี 1996 ตัวแชตเก็บ ASCII Art แบบ static และข้ามภาพเมื่อเทอร์มินัลแคบกว่า 100 คอลัมน์ โดยยังแสดงชื่อ เวอร์ชันและเมนู [Slant font และ attribution](https://www.figlet.org/fonts/slant.flf) · [FIGlet License](https://raw.githubusercontent.com/cmatsuoka/figlet/master/LICENSE)
