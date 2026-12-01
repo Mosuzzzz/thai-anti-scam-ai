@@ -14,12 +14,12 @@
 
 - **Engine V0.1** จำแนกข้อความไทยครั้งละหนึ่งรายการเป็นหนึ่งใน 8 Intent ตามวลีและบริบทที่รองรับ เช่น การทักทาย ถามชื่อหรือความสามารถ และขอความช่วยเหลือทั่วไป
 - **ผลที่ตรวจย้อนกลับได้** `process_text()` คืน Intent ข้อความตอบ และ Rule ID เมื่อมีกฎชนะ ส่วน `decide()` แสดงเหตุผลและหลักฐานของการเลือกหรือการใช้คำตอบสำรอง
-- **Name Memory** Python Session API จำชื่อเรียกหนึ่งค่าต่อ Session และรองรับการถาม ยืนยัน และแก้ชื่อในกรอบที่กำหนด
-- **Terminal Chat** สนทนาแบบข้อความเดี่ยว ดู Debug หรือ Unicode Trace และเลือกส่งออก Feedback หลังตรวจตัวอย่าง การเชื่อม Session Memory อยู่ในแผน
+- **Name Memory** จำชื่อเรียกหนึ่งค่าต่อ Session ผ่าน Terminal Chat หรือ Python Session API รองรับการถาม ยืนยัน และแก้ชื่อในกรอบที่กำหนด
+- **Terminal Chat** สนทนาด้วย Session ที่แยกกันต่อการเปิดโปรแกรม ดู Decision Evidence หรือ Unicode Trace และเลือกส่งออก Feedback หลังตรวจตัวอย่าง
 
 ### System Architecture
 
-Core ใน `thai_ai/` ใช้ Python Standard Library ตรวจ Raw Input และสร้าง Matching Text ก่อนจับคู่ ตรวจบริบท เลือก Intent และเลือกคำตอบจาก Template ที่อนุมัติ Terminal Chat และเครื่องมือประเมินเรียก Engine ผ่าน API แยกกัน [Behavioral Specification](docs/v0.1-behavior.md) · [Engine Integration Contract](DESIGN.md#54-engine-integration-contract-v01)
+Core ใน `thai_ai/` ใช้ Python Standard Library Terminal Chat ส่งข้อความเข้า `transition()` เพื่อจัดการ Name Memory หรือส่งต่อไปยัง Engine แบบข้อความเดี่ยว ส่วนเครื่องมือประเมินเดิมเรียก Engine โดยตรง [Behavioral Specification](docs/v0.1-behavior.md) · [Terminal Integration Contract](docs/v0.1-session-terminal-integration.md)
 
 ## Getting Started
 
@@ -67,6 +67,7 @@ Terminal Chat ใช้ dependency เสริม `prompt_toolkit==3.0.53` แ�
 python3.14 --version
 python3.14 -B -m venv .venv
 ./.venv/bin/python -B -m pip install -r requirements-chat.txt
+./.venv/bin/python -B -m pip check
 ./.venv/bin/python -B run_chat.py
 ```
 
@@ -76,6 +77,7 @@ python3.14 -B -m venv .venv
 py -3.14 --version
 py -3.14 -B -m venv .venv
 .\.venv\Scripts\python.exe -B -m pip install -r requirements-chat.txt
+.\.venv\Scripts\python.exe -B -m pip check
 .\.venv\Scripts\python.exe -B run_chat.py
 ```
 
@@ -83,19 +85,19 @@ py -3.14 -B -m venv .venv
 
 เปิดแชตแบบโมดูลได้โดยเปลี่ยน `run_chat.py` ในบรรทัดสุดท้ายเป็น `-m run_chat` หากโปรแกรมแจ้งว่าขาด dependency ให้รันบรรทัด `-m pip install` ซ้ำด้วย Python ใน `.venv` แล้วตรวจด้วย `-m pip check` หาก Linux แจ้งว่าขาด `venv` หรือ `ensurepip` ให้ตรวจว่าได้ติดตั้งแพ็กเกจ venv ของ Python รุ่นที่เลือกแล้ว
 
-**ผลตรวจ Terminal Chat** มีหลักฐานบน macOS arm64 ผ่าน PTY และ Owner ทดลองสนทนากับส่งออก Feedback Owner รายงานว่าใช้งานได้บนอีกเครื่องหนึ่ง โดยยังรอรายละเอียด OS และสภาพแวดล้อม สถานะ Linux และ Windows ยัง `NOT_TESTED` การแสดงสี Banner บน Dark/Light Theme ยังรอ Owner ตรวจ [Development History](DESIGN.md#h-069--researchpybot-capability-gap--task-017-r5)
+**ผลตรวจ Terminal Chat** macOS arm64 ผ่านการติดตั้ง pins ใน venv ใหม่บนสำเนา source และการสนทนาผ่าน PTY ทั้งแบบ script และ module สถานะ Clean Clone โดย Owner รวมถึง Linux และ Windows ยัง `NOT_TESTED` [Development History](DESIGN.md#h-081--featv01-session-terminal-integration--task-020-r3)
 
 ### คำสั่ง CLI
 
-เปิดจากเทอร์มินัลแบบโต้ตอบ พิมพ์หรือวาง “สวัสดีครับ” ที่พรอมต์ `คุณ:` แล้วกด Enter พิมพ์ `/` ที่ต้นบรรทัดเพื่อดูเมนู Command Completion และใช้ Tab เลือกคำสั่ง
+ที่พรอมต์ `คุณ:` ลองพิมพ์ “ผมชื่อเมฆครับ” แล้วถาม “ผมชื่ออะไรนะ” ระบบจะตอบชื่อที่จำไว้ ใช้ `/reset` แล้วถามซ้ำเพื่อเริ่มจากความจำว่าง การเปิด Terminal Chat อีกครั้งจะเริ่มด้วย Session แยกกัน พิมพ์ `/` ที่ต้นบรรทัดเพื่อดูเมนูคำสั่ง แล้วใช้ Tab เลือก
 
 | คำสั่ง | ผล |
 | --- | --- |
 | `/help` | แสดงรายการคำสั่ง |
-| `/debug` | เปิดหรือปิดการแสดง Intent และ Rule ID ของคำตอบ |
+| `/debug` | แสดง Legacy Intent หรือ Session Status พร้อม Rule ID, เหตุผล, ผลต่อ State และ generation/revision ผล Session แสดงช่วงหลักฐานเมื่อมี |
 | `/trace` | เปิดหรือปิดการแสดง Raw Input แบบ escaped, code points และจำนวน code points เมื่อเปิดจะแสดงเวอร์ชันและพาธ Python กับพาธ Engine |
-| `/report` | เลือกคู่ข้อความและคำตอบเพื่อตรวจตัวอย่างและยืนยันส่งออก Feedback |
-| `/reset` | ล้างหน้าจอและวาด Banner ใหม่ โดยคง Debug, Trace และ Feedback History ของรอบเดิม |
+| `/report` | เลือกคู่ข้อความกับคำตอบในรอบปัจจุบันเพื่อตรวจตัวอย่างและยืนยันส่งออก Feedback |
+| `/reset` | ล้างชื่อและประวัติใน RAM สำหรับลูกศรขึ้นและ `/report` วาดหน้าจอใหม่ แล้วแสดงข้อความยืนยัน คง Debug/Trace และไฟล์ Feedback ที่บันทึกไว้ |
 | `/exit` | ออกจากโปรแกรม ใช้ `Ctrl+C` ที่พรอมต์แชต หรือ `Ctrl+D` เมื่อพรอมต์แชตว่างได้เช่นกัน |
 
 ### ส่ง Feedback โดยสมัครใจ
@@ -107,7 +109,7 @@ py -3.14 -B -m venv .venv
 
 **Feedback History** เก็บใน RAM สูงสุด **10 คู่ล่าสุดที่เข้าเกณฑ์** สำหรับ `/report` และปุ่มลูกศรขึ้น ข้อความที่เก็บได้ยาวไม่เกิน 2,048 และคำตอบไม่เกิน 4,096 Unicode code points เกณฑ์นี้ใช้เฉพาะการเก็บประวัติ
 
-Terminal Chat ประมวลผลในเครื่องโดยไม่มี telemetry และเขียน JSON หลังได้รับ Consent เมื่อออกจากแชต คู่ที่ยังไม่ได้ส่งออกจะหายไป รายงาน UTF-8 เก็บข้อความเดิม ผลจาก Engine หมวด Feedback และหลักฐานการยินยอม [Feedback Schema v1](docs/feedback-schema-v1.json) · [Source fingerprint](DESIGN.md#55-terminal-chat-และ-feedback)
+Terminal Chat ประมวลผลในเครื่องและเขียน JSON หลังได้รับ Consent รายงานที่เลือกเฉพาะผลจาก Engine เดิมใช้ v1 รายงานที่มีผล Session ใช้ v2 ซึ่งแยกชนิดของแต่ละ Turn และเก็บหลักฐาน Session จากผลที่แสดงจริง เมื่อ Reset หรือออกจากแชต คู่ที่ยังไม่ได้ส่งออกจะหายจากประวัติของโปรแกรม ข้อความที่เทอร์มินัลเคยแสดงอาจอยู่ใน scrollback [Feedback Schema v1](docs/feedback-schema-v1.json) · [Feedback Schema v2](docs/feedback-schema-v2.json) · [Source fingerprint](DESIGN.md#55-terminal-chat-และ-feedback)
 
 `raw_input` คงข้อความที่ผู้ทดลองพิมพ์หรือวาง หากปกปิดข้อมูลในสำเนาให้ระบุว่าข้อความถูกแก้ไข ทีมวิจัยเก็บไฟล์ดิบไว้นอก Repository และให้คนทบทวนก่อนใช้ปรับกฎ Feedback แบบสมัครใจใช้ค้นหากรณีศึกษาได้ การวัด Accuracy ต้องใช้ชุดประเมินที่แยกจากข้อความที่ใช้พัฒนากฎ
 
@@ -148,7 +150,9 @@ assert recall.next_state == state
 python3.14 -B -m scripts.run_tests
 ```
 
-Owner ยืนยันว่า TASK-018 ผ่าน Full Suite **229/229** ใน Checkout จริง และผ่าน Remote CI กับ Merge แล้ว CI badge ด้านบนแสดงสถานะของ `main` [ผลตรวจจาก Owner](DESIGN.md#task-018--หลักฐานจาก-owner)
+Owner ยืนยันว่า TASK-019 ผ่าน Full Suite **229/229** ใน **1.091 วินาที** และผ่าน Remote CI กับ Merge แล้ว CI badge ด้านบนแสดงสถานะของ `main` [ผลตรวจจาก Owner](DESIGN.md#task-019--หลักฐานจาก-owner)
+
+ชุดตรวจ TASK-020 รวม **255 methods** โดย Test Runner ค้นพบ **251 methods** ส่วน **4 live methods** ต้องรันแยกใน venv ที่ติดตั้ง pins แล้วด้วย `./.venv/bin/python -B -m unittest -q tests.terminal_session_live` บน macOS/Linux หรือ `.\.venv\Scripts\python.exe -B -m unittest -q tests.terminal_session_live` บน PowerShell [ผลตรวจล่าสุด](DESIGN.md#h-082--featv01-session-terminal-integration--task-020-r4) · [คำสั่ง Clean Clone สำหรับ Owner](docs/v0.1-session-terminal-integration.md#owner-final-gate-จาก-clean-clone)
 
 `-B` ป้องกันการเขียน bytecode cache ใหม่ขณะ import หากพบ `Cached bytecode prevents source verification` ให้ Owner เก็บผลเดิมและรันซ้ำใน Checkout ที่ source ตรงกับ revision และไม่มี cache ใต้ `thai_ai/` [Python command-line options](https://docs.python.org/3.14/using/cmdline.html#cmdoption-B)
 
@@ -166,7 +170,7 @@ Development Set เป็นข้อความสมมติที่ใช�
 
 ## Capability Roadmap
 
-ข้อเสนองานถัดไปคือศึกษาบริบทของคำถามต่อเนื่องและความหลากหลายของคำตอบ Python V0.1 ใช้เป็น Reference Implementation สำหรับการศึกษา Core ข้ามแพลตฟอร์ม [Adaptive Roadmap](DESIGN.md#7-roadmap-ตาม-branch-adaptive-roadmap) · [Cross-platform Feasibility](docs/cross-platform-feasibility.md)
+คำถามต่อเนื่องที่ละประธานหรืออ้างเรื่องเดิมมักได้คำตอบสำรองตามการทดลอง R4 การตอบรับตามบริบท การรับเรื่องที่ผู้ใช้เล่า และความหลากหลายของคำตอบอยู่ในแผนศึกษา [ผลทดลองผ่าน Terminal](docs/v0.1-session-terminal-integration.md#ผลที่พบผ่าน-terminal-จริง) · [Adaptive Roadmap](DESIGN.md#7-roadmap-ตาม-branch-adaptive-roadmap)
 
 ## Documentation
 

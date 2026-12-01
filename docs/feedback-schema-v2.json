@@ -1,0 +1,99 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Thai Anti-Scam AI feedback v2",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "engine", "turns", "consent"],
+  "properties": {
+    "schema_version": {"const": 2},
+    "engine": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["version", "source_sha256", "commit"],
+      "properties": {
+        "version": {"const": "0.1"},
+        "source_sha256": {
+          "type": "string", "minLength": 64, "maxLength": 64, "pattern": "^[a-f0-9]+$",
+          "description": "Fingerprint of the core Python files on disk when the preview is created."
+        },
+        "commit": {"type": "null"}
+      }
+    },
+    "turns": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 10,
+      "items": {"$ref": "#/$defs/turn"},
+      "contains": {"type": "object", "required": ["kind"], "properties": {"kind": {"const": "session"}}}
+    },
+    "consent": {"const": true}
+  },
+  "$defs": {
+    "span": {
+      "description": "Half-open code-point offsets into this turn's stripped, NFC-normalized input.",
+      "type": ["array", "null"],
+      "minItems": 2,
+      "maxItems": 2,
+      "prefixItems": [{"type": "integer", "minimum": 0}, {"type": "integer", "minimum": 1}]
+    },
+    "turn": {
+      "type": "object",
+      "unevaluatedProperties": false,
+      "required": [
+        "kind", "raw_input", "actual_response", "rule_id", "feedback_category",
+        "user_intended_meaning", "user_comment"
+      ],
+      "properties": {
+        "raw_input": {"type": "string", "maxLength": 2048},
+        "actual_response": {"type": "string", "minLength": 1, "maxLength": 4096},
+        "rule_id": {"type": ["string", "null"], "pattern": "^[a-z0-9][a-z0-9.-]*$"},
+        "feedback_category": {"enum": ["correct", "incorrect"]},
+        "user_intended_meaning": {"type": ["string", "null"], "maxLength": 1000},
+        "user_comment": {"type": ["string", "null"], "maxLength": 1000}
+      },
+      "oneOf": [
+        {
+          "required": ["actual_intent"],
+          "properties": {
+            "kind": {"const": "legacy"},
+            "actual_intent": {
+              "enum": ["GREETING", "BOT_IDENTITY", "BOT_CAPABILITIES", "THANKS", "FAREWELL", "HELP", "UNKNOWN", "EMPTY_INPUT"]
+            }
+          }
+        },
+        {
+          "required": [
+            "session_status", "decision_reason", "state_outcome",
+            "generation", "revision", "name_span", "cue_span"
+          ],
+          "properties": {
+            "kind": {"const": "session"},
+            "session_status": {
+              "enum": [
+                "SET", "REPEATED", "CONFLICT", "CORRECTED", "UNKNOWN_NAME", "RECALLED",
+                "CONFIRMED_MATCH", "CONFIRMED_MISMATCH", "INVALID_NAME", "CLARIFY",
+                "WITHDRAWAL_UNSUPPORTED", "AFFIRMATION_CLARIFICATION", "THIRD_PARTY_ACKNOWLEDGED"
+              ]
+            },
+            "decision_reason": {
+              "enum": [
+                "FIRST_NAME", "SAME_VALUE", "EXPLICIT_CORRECTION_REQUIRED", "EXPLICIT_CORRECTION",
+                "NO_PRIOR_NAME", "FOUND", "VALUE_MATCH", "VALUE_MISMATCH", "EMPTY_NAME",
+                "NAME_TOO_LONG", "INVALID_NAME_VALUE", "AMBIGUOUS", "DEFERRED_WITHDRAWAL",
+                "MISSING_CONTEXT", "THIRD_PARTY_STATEMENT"
+              ]
+            },
+            "state_outcome": {"enum": ["WRITE", "KEEP"]},
+            "generation": {"type": "integer", "minimum": 0},
+            "revision": {"type": "integer", "minimum": 0},
+            "name_span": {"$ref": "#/$defs/span"},
+            "cue_span": {"$ref": "#/$defs/span"}
+          },
+          "if": {"properties": {"session_status": {"enum": ["SET", "CORRECTED"]}}},
+          "then": {"properties": {"state_outcome": {"const": "WRITE"}, "revision": {"minimum": 1}}},
+          "else": {"properties": {"state_outcome": {"const": "KEEP"}}}
+        }
+      ]
+    }
+  }
+}
