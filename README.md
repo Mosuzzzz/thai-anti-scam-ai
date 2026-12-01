@@ -15,7 +15,7 @@
 - **Engine V0.1** จำแนกข้อความไทยครั้งละหนึ่งรายการเป็นหนึ่งใน 8 Intent ตามวลีและบริบทที่รองรับ เช่น การทักทาย ถามชื่อหรือความสามารถ และขอความช่วยเหลือทั่วไป
 - **ผลที่ตรวจย้อนกลับได้** `process_text()` คืน Intent ข้อความตอบ และ Rule ID เมื่อมีกฎชนะ ส่วน `decide()` แสดงเหตุผลและหลักฐานของการเลือกหรือการใช้คำตอบสำรอง
 - **Name Memory** Python Session API จำชื่อเรียกหนึ่งค่าต่อ Session และรองรับการถาม ยืนยัน และแก้ชื่อในกรอบที่กำหนด
-- **Terminal Chat** สนทนาผ่านเทอร์มินัล ดู Debug หรือ Unicode Trace และเลือกส่งออก Feedback หลังตรวจตัวอย่าง
+- **Terminal Chat** สนทนาแบบข้อความเดี่ยว ดู Debug หรือ Unicode Trace และเลือกส่งออก Feedback หลังตรวจตัวอย่าง การเชื่อม Session Memory อยู่ในแผน
 
 ### System Architecture
 
@@ -23,30 +23,54 @@ Core ใน `thai_ai/` ใช้ Python Standard Library ตรวจ Raw Input 
 
 ## Getting Started
 
-ใช้ **CPython 3.14.8** ซึ่งเป็นรุ่นอ้างอิงที่ทดสอบ รันคำสั่งจาก Repository Root ใน Checkout ที่มี `run_chat.py` และ `requirements-chat.txt` [Python 3.14.8](https://www.python.org/downloads/release/python-3148/)
+หาก Clone แล้ว ให้เปิดเทอร์มินัลที่ Repository Root ซึ่งมี `run_chat.py` และ `requirements-chat.txt`
 
 ```bash
 git clone https://github.com/siwakon8285/thai-anti-scam-ai.git
 cd thai-anti-scam-ai
 ```
 
+### ติดตั้ง Python
+
+**CPython 3.14.8** เป็นรุ่นอ้างอิงที่โครงการทดสอบ ช่องทางติดตั้งตามระบบอาจให้ Python 3.14 คนละ patch ซึ่งยังไม่มีผลทดสอบของโครงการสำหรับ patch นั้น หากมี Python 3.14.8 อยู่แล้ว ให้ข้ามไปที่ [Terminal Chat](#terminal-chat) และตรวจเวอร์ชันก่อนสร้าง Virtual Environment [ดาวน์โหลด Python 3.14.8](https://www.python.org/downloads/release/python-3148/)
+
+**macOS** ใช้ตัวติดตั้ง macOS จากหน้า Python 3.14.8 เพื่อตรงกับรุ่นอ้างอิง หรือถ้ามี Homebrew ให้ติดตั้ง Python สาย 3.14 ด้วยคำสั่งด้านล่าง Homebrew เลือก patch ตาม Formula [Homebrew Formula](https://formulae.brew.sh/formula/python@3.14)
+
+```bash
+brew install python@3.14
+```
+
+**Windows (PowerShell)** ติดตั้ง Python install manager ตามเอกสารทางการ เปิด PowerShell ใหม่ แล้วใช้คำสั่งด้านล่างเพื่อติดตั้ง Python สาย 3.14 หากต้องการ 3.14.8 ให้เลือก Windows installer ที่ตรงกับสถาปัตยกรรมจากหน้า Python 3.14.8 [คู่มือ Python บน Windows](https://docs.python.org/3.14/using/windows.html)
+
+```powershell
+pymanager install 3.14
+```
+
+**Linux** แพ็กเกจและเวอร์ชันขึ้นกับดิสโทรและคลังที่เปิดใช้ ตัวอย่างสำหรับ Ubuntu ที่มีแพ็กเกจทั้งสองนี้ [คู่มือ APT](https://ubuntu.com/server/docs/how-to/software/package-management/) · [คลังแพ็กเกจ Python 3.14 ของ Ubuntu](https://archive.ubuntu.com/ubuntu/pool/universe/p/python3.14/)
+
+```bash
+sudo apt update
+sudo apt install python3.14 python3.14-venv
+```
+
+หากคลังของดิสโทรไม่มีรุ่นที่ต้องการ ให้ใช้ source จากหน้า Python 3.14.8 และทำตามคู่มือ build โดยใช้ `make altinstall` เพื่อให้ได้คำสั่ง `python3.14` แยกจาก Python ของระบบ [คู่มือ Python บน Unix](https://docs.python.org/3.14/using/unix.html#building-python)
+
 ### Terminal Chat
 
 Terminal Chat ใช้ dependency เสริม `prompt_toolkit==3.0.53` และ `wcwidth==0.9.5` ส่วนการเรียก Core ผ่าน Python ใช้ Standard Library [Version pins](requirements-chat.txt)
 
-**macOS และ Linux** ใช้ Bash หรือ Zsh ตรวจว่า `python3 --version` ได้ `Python 3.14.8` แล้วรัน
+ตรวจผล `--version` จากบรรทัดแรกก่อนสร้าง `.venv` ผล `Python 3.14.8` ตรงกับรุ่นอ้างอิง หากยังเรียก Python สาย 3.14 ไม่ได้ ให้กลับไปที่ [ขั้นตอนติดตั้ง](#ติดตั้ง-python) หลังสร้าง `.venv` ให้เรียก Python ในโฟลเดอร์นั้นโดยตรง [คู่มือ venv](https://docs.python.org/3.14/library/venv.html)
+
+**macOS และ Linux (Bash หรือ Zsh)**
 
 ```bash
-python3 --version
-python3 -B -m venv .venv
-source .venv/bin/activate
-python3 -B -m pip install -r requirements-chat.txt
-python3 -B run_chat.py
+python3.14 --version
+python3.14 -B -m venv .venv
+./.venv/bin/python -B -m pip install -r requirements-chat.txt
+./.venv/bin/python -B run_chat.py
 ```
 
-ใช้ `python3 -B -m run_chat` เปิดแบบโมดูลได้เช่นกัน เมื่อเปิดเทอร์มินัลใหม่ให้ activate `.venv` อีกครั้ง
-
-**Windows PowerShell** ใช้ Python จาก Virtual Environment โดยตรง ตรวจว่า `py -3.14 --version` ได้ `Python 3.14.8` แล้วรัน
+**Windows PowerShell**
 
 ```powershell
 py -3.14 --version
@@ -55,11 +79,11 @@ py -3.14 -B -m venv .venv
 .\.venv\Scripts\python.exe -B run_chat.py
 ```
 
-ใช้ `.\.venv\Scripts\python.exe -B -m run_chat` เปิดแบบโมดูลได้ หากไม่มี `py` ให้ตรวจด้วย `python --version` แล้วใช้ `python -B -m venv .venv` เมื่อได้ 3.14.8
+หากไม่มี `py` ให้ใช้ `python --version` ตรวจว่า `python` เรียกเวอร์ชันที่ต้องการ แล้วใช้ `python -B -m venv .venv` แทนบรรทัดสร้าง environment
 
-**หลักฐานการใช้งาน Terminal Chat** บน macOS arm64 มีผล PTY และ Owner ทดลองสนทนาและส่งออก Feedback ในเทอร์มินัลจริง ส่วนคู่มือ Linux และ Windows PowerShell เป็นขั้นตอนให้ทดลองและยัง `NOT_TESTED` การปรับสี Banner ใน TASK-017-R5 ตรวจ style และ ANSI ผ่าน macOS PTY ส่วนการยืนยันสีที่มองเห็นบน Dark/Light Theme รอ Owner ตรวจ [Development History](DESIGN.md#h-069--researchpybot-capability-gap--task-017-r5)
+เปิดแชตแบบโมดูลได้โดยเปลี่ยน `run_chat.py` ในบรรทัดสุดท้ายเป็น `-m run_chat` หากโปรแกรมแจ้งว่าขาด dependency ให้รันบรรทัด `-m pip install` ซ้ำด้วย Python ใน `.venv` แล้วตรวจด้วย `-m pip check` หาก Linux แจ้งว่าขาด `venv` หรือ `ensurepip` ให้ตรวจว่าได้ติดตั้งแพ็กเกจ venv ของ Python รุ่นที่เลือกแล้ว
 
-**เมื่อโปรแกรมแจ้งว่าขาด dependency** ให้ติดตั้งซ้ำด้วย Python จาก Virtual Environment บน macOS/Linux ให้รัน `source .venv/bin/activate` แล้วตรวจว่า `command -v python3` ชี้เข้า `.venv/bin/` หลังติดตั้งตามคู่มือ ให้ตรวจด้วย `python3 -B -m pip check` หรือ `.\.venv\Scripts\python.exe -B -m pip check` บน PowerShell หาก Linux แจ้งว่าขาด `venv` หรือ `ensurepip` ให้ตรวจวิธีเปิดใช้ส่วนนี้ของ Python ตามดิสโทร
+**ผลตรวจ Terminal Chat** มีหลักฐานบน macOS arm64 ผ่าน PTY และ Owner ทดลองสนทนากับส่งออก Feedback Owner รายงานว่าใช้งานได้บนอีกเครื่องหนึ่ง โดยยังรอรายละเอียด OS และสภาพแวดล้อม สถานะ Linux และ Windows ยัง `NOT_TESTED` การแสดงสี Banner บน Dark/Light Theme ยังรอ Owner ตรวจ [Development History](DESIGN.md#h-069--researchpybot-capability-gap--task-017-r5)
 
 ### คำสั่ง CLI
 
@@ -81,9 +105,9 @@ py -3.14 -B -m venv .venv
 3. ตรวจ JSON Preview ทุกช่องก่อนส่งออก หากพบชื่อจริง เบอร์โทร IP พาธเครื่อง หรือข้อมูลส่วนตัว ให้ยกเลิกแล้วเลือกข้อความอื่น ระหว่างทำรายงาน ใช้ `/cancel` หรือ `Ctrl+C` เพื่อยกเลิก หรือใช้ `Ctrl+D` เมื่อพรอมต์ว่าง
 4. ที่พรอมต์ `ยืนยัน (y/n):` ใช้ `y` หรือ `Y` เพื่อบันทึก หรือ `n` หรือ `N` เพื่อยกเลิก Enter เปล่าหรือค่าอื่นจะถามใหม่ เมื่อบันทึกสำเร็จ โปรแกรมแสดงตำแหน่งไฟล์ `feedback/report-*.json` ส่งไฟล์ที่ตรวจแล้วให้ Owner ด้วยตนเองผ่านช่องทางส่วนตัวที่ตกลงกัน
 
-**Feedback History** อยู่ในหน่วยความจำระหว่างเปิดแชต เก็บสูงสุด **10 คู่ล่าสุดที่เข้าเกณฑ์** สำหรับ `/report` และการเรียกข้อความเดิมด้วยปุ่มลูกศรขึ้น ข้อความที่เก็บได้ยาวไม่เกิน 2,048 และคำตอบไม่เกิน 4,096 Unicode code points เกณฑ์นี้ใช้กับการเก็บคู่ข้อความ ส่วน Engine ยังรับข้อความตามสัญญาเดิม **Terminal Chat** ใช้ `process_text()` ทีละข้อความและยังไม่ได้เชื่อม Session Memory
+**Feedback History** เก็บใน RAM สูงสุด **10 คู่ล่าสุดที่เข้าเกณฑ์** สำหรับ `/report` และปุ่มลูกศรขึ้น ข้อความที่เก็บได้ยาวไม่เกิน 2,048 และคำตอบไม่เกิน 4,096 Unicode code points เกณฑ์นี้ใช้เฉพาะการเก็บประวัติ
 
-Terminal Chat ประมวลผลในเครื่องโดยไม่มี telemetry โปรแกรมเขียน JSON หลังได้รับ Consent เมื่อออกจากแชต คู่ที่ยังไม่ได้ส่งออกจะหายไป รายงาน UTF-8 เก็บข้อความเดิม ผลจาก Engine หมวด Feedback และ `consent` ค่า `engine.source_sha256` ระบุ fingerprint ของ source บนดิสก์เมื่อสร้าง Preview และ `engine.commit` เป็น `null` [Feedback Schema v1](docs/feedback-schema-v1.json)
+Terminal Chat ประมวลผลในเครื่องโดยไม่มี telemetry และเขียน JSON หลังได้รับ Consent เมื่อออกจากแชต คู่ที่ยังไม่ได้ส่งออกจะหายไป รายงาน UTF-8 เก็บข้อความเดิม ผลจาก Engine หมวด Feedback และหลักฐานการยินยอม [Feedback Schema v1](docs/feedback-schema-v1.json) · [Source fingerprint](DESIGN.md#55-terminal-chat-และ-feedback)
 
 `raw_input` คงข้อความที่ผู้ทดลองพิมพ์หรือวาง หากปกปิดข้อมูลในสำเนาให้ระบุว่าข้อความถูกแก้ไข ทีมวิจัยเก็บไฟล์ดิบไว้นอก Repository และให้คนทบทวนก่อนใช้ปรับกฎ Feedback แบบสมัครใจใช้ค้นหากรณีศึกษาได้ การวัด Accuracy ต้องใช้ชุดประเมินที่แยกจากข้อความที่ใช้พัฒนากฎ
 
@@ -100,7 +124,7 @@ print(result.response)
 
 ### Name Memory ผ่าน Session API
 
-`thai_ai.session` เก็บชื่อที่ผู้ใช้ระบุให้เรียกหนึ่งค่าใน snapshot แบบ immutable รองรับการบอกชื่อ เรียกคืน ยืนยัน และแก้ไขโดยระบุการแก้ชื่อชัดเจน ชื่อหลายช่วงในกรอบเขียนต้องคร่อมด้วย `"`. เมื่อชื่อใหม่ขัดกับชื่อเดิม ระบบคงชื่อเดิมและขอประโยคแก้ไขเต็ม
+`thai_ai.session` คืน immutable snapshot ให้ผู้เรียกเก็บใน RAM ชื่อหลายช่วงในกรอบเขียนต้องคร่อมด้วย `"` เมื่อชื่อใหม่ขัดกับชื่อเดิม ระบบคงชื่อเดิมและขอประโยคแก้ไขเต็ม
 
 ```python
 from thai_ai.session import new_session, transition
@@ -114,19 +138,19 @@ assert recall.result.response == "คุณบอกให้ผมเรีย�
 assert recall.next_state == state
 ```
 
-ตัวอย่างเป็น Caller แบบลำดับเดียว แอปที่รับหลายคำขอต้องตรวจ Session ID, generation และ revision ก่อน commit และก่อนเผยแพร่ผล ใช้ `reset_session()` เพื่อเสนอ snapshot ว่างใน generation ใหม่ ระบบเก็บข้อมูลใน RAM การถอนเฉพาะชื่อยังไม่รองรับ เมื่อพบคำท้ายกำกวมในกรอบที่ตรวจได้ เช่น «ค้าบ» ระบบขอให้ขีดขอบชื่อและคง State. ข้อความ «ใช่» ที่ไม่มีเรื่องอ้างถึงจะได้รับคำถามกลับ ส่วนการบอกชื่อเพื่อนที่ชัดเจนจะได้รับคำตอบรับโดยไม่เก็บชื่อเพื่อน [สัญญาและข้อจำกัด](docs/v0.1-name-memory-contract.md#amendment-r51) · [ผลตรวจซ้ำ](docs/v0.1-name-memory-evaluation.md#การตรวจซ้ำ-task-018-r51)
+ตัวอย่างเป็น Caller แบบลำดับเดียว แอปที่รับหลายคำขอต้องตรวจ Session ID, generation และ revision ก่อน commit และเผยแพร่ผล ใช้ `reset_session()` เพื่อสร้าง snapshot ว่างใน generation ใหม่ [Session lifecycle](docs/v0.1-name-memory-contract.md#atomic-transition-และ-lifecycle) · [ขอบเขตพฤติกรรม](docs/v0.1-name-memory-contract.md#amendment-r51)
 
 ## Testing and Evaluation
 
-ใช้ Python 3.14.8 จาก Root ของ Git Checkout เพื่อให้ชุด Development Runner ตรวจ source ได้ ชุด `unittest` รันได้ด้วย Standard Library บน PowerShell ใช้ `.\.venv\Scripts\python.exe` แทน `python3` ได้ [CI Workflow](.github/workflows/ci.yml)
+ใช้ Python 3.14.8 จาก Root ของ Git Checkout เพื่อให้ชุด Development Runner ตรวจ source ได้ ชุด `unittest` รันได้ด้วย Standard Library บน PowerShell ใช้ `py -3.14` หรือ `.\.venv\Scripts\python.exe` ที่ตรวจเวอร์ชันแล้วแทน `python3.14` ได้ [CI Workflow](.github/workflows/ci.yml)
 
 ```bash
-python3 -B -m scripts.run_tests
+python3.14 -B -m scripts.run_tests
 ```
 
-Owner ยืนยันว่า TASK-017 ผ่าน CI และ Merge แล้ว พร้อมรายงาน Full Suite ก่อน Merge **191/191 ใน 2.449 วินาที** ผลนี้เป็น Baseline ของ TASK-018 R5.1 ผ่าน **217 test methods / 1,433 subtests** แบบไม่เรียก Git รวม Session Tests **38/38** และ regression เดิม **179/179**. Full Suite ของ Checkout คาด **229 methods** และรอ Owner รัน CI badge ด้านบนอ้างถึง `main` [ผลประเมิน R5](docs/v0.1-name-memory-evaluation.md)
+Owner ยืนยันว่า TASK-018 ผ่าน Full Suite **229/229** ใน Checkout จริง และผ่าน Remote CI กับ Merge แล้ว CI badge ด้านบนแสดงสถานะของ `main` [ผลตรวจจาก Owner](DESIGN.md#task-018--หลักฐานจาก-owner)
 
-`-B` ป้องกันการเขียน bytecode cache ใหม่เมื่อ import และ cache เดิมยังอยู่ หากพบ `Cached bytecode prevents source verification` ให้เก็บผลเดิมไว้ แล้วย้าย `__pycache__` ใต้ `thai_ai/` ไปไว้นอก Repository ด้วยตนเอง หรือใช้ Checkout ที่ source ตรงกันและไม่มี cache ก่อนรันชุดทดสอบอีกครั้ง [Python command-line options](https://docs.python.org/3.14/using/cmdline.html#cmdoption-B)
+`-B` ป้องกันการเขียน bytecode cache ใหม่ขณะ import หากพบ `Cached bytecode prevents source verification` ให้ Owner เก็บผลเดิมและรันซ้ำใน Checkout ที่ source ตรงกับ revision และไม่มี cache ใต้ `thai_ai/` [Python command-line options](https://docs.python.org/3.14/using/cmdline.html#cmdoption-B)
 
 ### Evaluation Architecture
 
@@ -142,18 +166,13 @@ Development Set เป็นข้อความสมมติที่ใช�
 
 ## Capability Roadmap
 
-Python V0.1 เป็น Reference Implementation เป้าหมายระยะยาวคือแชร์ Core ข้าม Desktop, Android, iOS และ Web สถานะปัจจุบันอยู่ในขั้น Feasibility Research ส่วน Native PoC, Benchmark และการเลือกภาษา Production ยังรอหลักฐาน แผนถัดไปศึกษาบริบทสำหรับคำถามต่อเนื่องและ Response Diversity ก่อนพิจารณา Scam Detection [Cross-platform Feasibility](docs/cross-platform-feasibility.md) · [Adaptive Roadmap](DESIGN.md#7-roadmap-ตาม-branch-adaptive-roadmap)
+ข้อเสนองานถัดไปคือศึกษาบริบทของคำถามต่อเนื่องและความหลากหลายของคำตอบ Python V0.1 ใช้เป็น Reference Implementation สำหรับการศึกษา Core ข้ามแพลตฟอร์ม [Adaptive Roadmap](DESIGN.md#7-roadmap-ตาม-branch-adaptive-roadmap) · [Cross-platform Feasibility](docs/cross-platform-feasibility.md)
 
 ## Documentation
 
 - [Behavioral Specification](docs/v0.1-behavior.md) และ [Regression Specification](docs/v0.1-regression-spec.md) สำหรับสัญญาและผลคาดหวัง
-- [Development Evaluation Plan](docs/v0.1-development-evaluation-plan.md) สำหรับเกณฑ์ประเมินและที่มาของรายงาน
-- [PyBot Capability Gap Analysis](docs/pybot-capability-gap-analysis.md) สำหรับผลศึกษาแบบ static และข้อเสนอด้าน Thai NLU, Session และการประเมินหลายข้อความที่รอ Owner Review
-- [PyBot Repository Architecture](docs/pybot-repository-architecture.md) สำหรับบัญชีซอร์สและกลไกที่ตรวจแบบ static เพื่อใช้เป็นกรณีศึกษาในการออกแบบ
-- [Session Behavioral Contract](docs/v0.1-multi-turn-behavior-design.md#task-017-r3--session-behavioral-contract) สำหรับประวัติการออกแบบขอบเขต Name Memory ขั้นแรก
-- [Thai Name Memory Research](docs/v0.1-name-memory-research.md) สำหรับผลตรวจ PyBot แบบ static และข้อเสนอพฤติกรรมภาษาไทย
-- [Thai Name Memory Contract](docs/v0.1-name-memory-contract.md) สำหรับข้อกำหนด Name Memory และพฤติกรรมสนทนาใน Session. การคำนวณข้ามข้อความยังอยู่นอกขอบเขต
-- [DESIGN.md](DESIGN.md) สำหรับแผนที่เอกสาร สถาปัตยกรรม และประวัติการพัฒนา
+- [Name Memory Contract](docs/v0.1-name-memory-contract.md) และ [ผลประเมิน Name Memory](docs/v0.1-name-memory-evaluation.md) สำหรับพฤติกรรมและข้อจำกัดของ Session API
+- [แผนที่เอกสาร](DESIGN.md#65-แผนที่เอกสาร) รวมงานวิจัยภาษาไทย การศึกษา PyBot และรายงานการทดลอง
 
 ## Attribution
 
