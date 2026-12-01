@@ -23,11 +23,12 @@
 - [x] TASK-016 — `feat/v0.1-interactive-terminal-chat` — Terminal Chat และ Feedback [H-065](#h-065--researchpybot-capability-gap--task-017-r1)
 - [x] TASK-017 — `research/pybot-capability-gap` — ศึกษาช่องว่าง PyBot และออกแบบ Session [H-070](#h-070--featv01-session-memory--task-018-r1)
 - [x] TASK-018 — `feat/v0.1-session-memory` — Name Memory ผ่าน Session API [Owner Gate, CI และ Merge](#task-018--หลักฐานจาก-owner)
-- [ ] TASK-019 — `docs/markdown-cleanup` — จัดระเบียบ Markdown และคู่มือติดตั้ง Python · [รอ Owner Final Gate](#h-078--docsmarkdown-cleanup--task-019-r2)
+- [x] TASK-019 — `docs/markdown-cleanup` — จัดระเบียบ Markdown และคู่มือติดตั้ง Python [Owner Gate, CI และ Merge](#task-019--หลักฐานจาก-owner)
+- [ ] TASK-020 — `feat/v0.1-session-terminal-integration` — เชื่อม Session กับ Terminal Chat [พร้อมตรวจ Owner Final Gate](#h-082--featv01-session-terminal-integration--task-020-r4)
 
-**สถานะระบบ** Name Memory ใช้ผ่าน Python Session API ส่วน Terminal Chat ยังใช้ Engine แบบข้อความเดี่ยวและเก็บ Feedback History แยกกัน Manual Review ของ TASK-012 ยัง Pending 32/32 รายการ [สถาปัตยกรรมปัจจุบัน](#5-สถาปัตยกรรม-ai-ของเรา) · [รายงาน TASK-012](reports/v0.1-development-evaluation.md)
+**สถานะระบบ** Name Memory ใช้ผ่าน Terminal Chat และ Python Session API ส่วนข้อความทั่วไปใช้ผลจาก Engine แบบข้อความเดี่ยวผ่าน Session delegation Manual Review ของ TASK-012 ยัง Pending 32/32 รายการ [สถาปัตยกรรมปัจจุบัน](#5-สถาปัตยกรรม-ai-ของเรา) · [รายงาน TASK-012](reports/v0.1-development-evaluation.md)
 
-**งานถัดไป** Owner ตรวจเอกสารและรัน Full Suite ใน Checkout ก่อน Commit ของ TASK-019 จากนั้นกำหนดขอบเขตการเชื่อม Session Memory กับ Terminal Chat สำหรับผู้ใช้ที่ Clone ใหม่ [Adaptive Roadmap](#7-roadmap-ตาม-branch-adaptive-roadmap)
+**งานถัดไป** Owner รัน Full Suite และ Live Suite ใน Clean Clone ของ revision ที่จะส่ง ตรวจ Name Memory, Reset และการแยก Session ตามสัญญา [คำสั่ง Owner Final Gate](docs/v0.1-session-terminal-integration.md#owner-final-gate-จาก-clean-clone)
 
 ## 1. วัตถุประสงค์และขอบเขต
 
@@ -148,7 +149,7 @@ Codex เสนอ Memory ใน V0.1; เอกสารนี้เสนอ�
 
 ```mermaid
 flowchart LR
-    CLI[Terminal Chat] --> API[process_text]
+    CLI[Terminal Chat] --> Session[transition]
     App[Python Caller] --> API
     App --> Session[transition]
     Session --> Name[Name Memory]
@@ -213,13 +214,13 @@ Engine แชร์เส้นทางตั้งแต่ Normalization ถ�
 
 ### 5.5 Terminal Chat และ Feedback
 
-CLI เรียก `process_text()` ทีละข้อความ Feedback History ใช้เรียกข้อความเดิมและเลือกชุดส่งออกหลัง Consent ส่วน `/reset` วาดหน้าจอใหม่และคงประวัติเดิม [คู่มือใช้งาน](README.md#getting-started) · [วิธีส่ง Feedback](README.md#ส่ง-feedback-โดยสมัครใจ)
+CLI ถือ Session State ใน RAM เรียก `transition()` ต่อข้อความ ตรวจ version และ Turn ID ก่อน commit แล้วจึงแสดงผล Feedback History ใช้เรียกข้อความเดิมและเลือกชุดส่งออกหลัง Consent `/reset` ล้างความจำกับ history ในโปรแกรมและคง Debug/Trace [คู่มือใช้งาน](README.md#getting-started) · [สัญญา Caller](docs/v0.1-session-terminal-integration.md#สัญญา-caller-และการเผยแพร่ผล)
 
-Feedback Schema v1 คำนวณ `engine.source_sha256` ตอนสร้าง Preview โดยเรียงไฟล์ `.py` ใน Core ตามพาธเทียบกับ `thai_ai/` แล้วป้อนพาธ POSIX แบบ UTF-8, NUL และ SHA-256 แบบไบต์ของแต่ละไฟล์เข้า digest ค่า `engine.commit` เป็น `null` ขั้นตรวจ source เทียบ revision เป็นหน้าที่ของ Official Gate [Feedback Schema v1](docs/feedback-schema-v1.json) · [Source fingerprint](terminal_feedback.py) · [Development Runner](scripts/development_runner.py)
+รายงาน Legacy-only ใช้ v1 ส่วนรายงานที่มีผล Session ใช้ v2 ทั้งสองคำนวณ `engine.source_sha256` ตอนสร้าง Preview โดยเรียงไฟล์ `.py` ใน Core ตามพาธเทียบกับ `thai_ai/` แล้วป้อนพาธ POSIX แบบ UTF-8, NUL และ SHA-256 แบบไบต์ของแต่ละไฟล์เข้า digest ค่า `engine.commit` เป็น `null` ค่า hash อ้างถึง source บนดิสก์ในเวลานั้น การยืนยัน loaded runtime และ revision มีขั้นตรวจแยกใน Development Runner [Feedback Schema v1](docs/feedback-schema-v1.json) · [Feedback Schema v2](docs/feedback-schema-v2.json) · [Source fingerprint](terminal_feedback.py) · [Development Runner](scripts/development_runner.py)
 
 ### 5.6 Name Memory ผ่าน Python Session API
 
-`thai_ai.session` เก็บชื่อเรียกหนึ่งค่าต่อ Session ผ่าน immutable snapshot ใน RAM `new_session()`, `transition()` และ `reset_session()` แยกจาก Engine แบบข้อความเดี่ยว Caller ถือ State และตรวจ Session ID, generation และ revision ก่อน commit หรือเผยแพร่ผล API รองรับการบอกชื่อ เรียกคืน ยืนยัน และแก้ไขตามกรอบที่ระบุ รวมการถามกลับเมื่อหลักฐานไม่พอ การถอนเฉพาะชื่อ การเชื่อม Terminal Chat และ State สำหรับบริบททั่วไปอยู่ในงานอนาคต [Name Memory Contract](docs/v0.1-name-memory-contract.md) · [Amendment R5.1](docs/v0.1-name-memory-contract.md#amendment-r51) · [ตัวอย่าง API](README.md#name-memory-ผ่าน-session-api)
+`thai_ai.session` เก็บชื่อเรียกหนึ่งค่าต่อ Session ผ่าน immutable snapshot ใน RAM `new_session()`, `transition()` และ `reset_session()` แยกจาก Engine แบบข้อความเดี่ยว Caller ถือ State และตรวจ Session ID, generation และ revision ก่อน commit หรือเผยแพร่ผล API รองรับการบอกชื่อ เรียกคืน ยืนยัน และแก้ไขตามกรอบที่ระบุ รวมการถามกลับเมื่อหลักฐานไม่พอ การถอนเฉพาะชื่อและ State สำหรับบริบททั่วไปอยู่ในงานอนาคต [Name Memory Contract](docs/v0.1-name-memory-contract.md) · [Amendment R5.1](docs/v0.1-name-memory-contract.md#amendment-r51) · [ตัวอย่าง API](README.md#name-memory-ผ่าน-session-api)
 
 ## 6. หน้าที่และ Workflow
 
@@ -302,7 +303,7 @@ TASK-018 พบ `Runtime source file list differs from HEAD` เมื่อร�
 | ทดลองใช้และพัฒนา | [README](README.md) · [AGENTS](AGENTS.md) · [Development History](#11-development-history-บันทึกเพิ่มตามงานจริง) |
 | สัญญา Engine และ Regression | [Behavioral Specification](docs/v0.1-behavior.md) · [Regression Specification R6](docs/v0.1-regression-spec.md) · [Behavioral Contract Analysis](docs/v0.1-behavioral-contract-analysis.md) · [Rule Architecture](docs/v0.1-rule-architecture.md) · [Candidate Resolver Design](docs/v0.1-candidate-resolver-analysis.md) |
 | ภาษาไทยและคุณภาพบทสนทนา | [Text Processing Experiments](docs/v0.1-thai-text-processing.md) · [Thai Language Analysis](docs/v0.1-thai-language-analysis.md) · [Conversation Quality](docs/v0.1-thai-conversation-quality.md) |
-| Session และ Name Memory | [Multi-turn Design](docs/v0.1-multi-turn-behavior-design.md) · [Name Memory Research](docs/v0.1-name-memory-research.md) · [Contract R2.1 และ Amendment R5.1](docs/v0.1-name-memory-contract.md) · [ร่าง R2 ที่เก็บเดิม](docs/v0.1-name-memory-contract-r2-draft.md) · [Name Memory Evaluation](docs/v0.1-name-memory-evaluation.md) |
+| Session และ Name Memory | [Multi-turn Design](docs/v0.1-multi-turn-behavior-design.md) · [Name Memory Research](docs/v0.1-name-memory-research.md) · [Contract R2.1 และ Amendment R5.1](docs/v0.1-name-memory-contract.md) · [ร่าง R2 ที่เก็บเดิม](docs/v0.1-name-memory-contract-r2-draft.md) · [Name Memory Evaluation](docs/v0.1-name-memory-evaluation.md) · [Terminal Integration Contract ที่เสนอ](docs/v0.1-session-terminal-integration.md) |
 | PyBot และการพอร์ต | [PyBot Reference Mapping](docs/pybot-reference-and-design-rationale.md) · [Capability Gap Analysis](docs/pybot-capability-gap-analysis.md) · [Repository Architecture](docs/pybot-repository-architecture.md) · [Cross-platform Feasibility](docs/cross-platform-feasibility.md) |
 | หลักฐานประเมิน | [Development Evaluation Plan](docs/v0.1-development-evaluation-plan.md) · [Engine Integration Report](reports/engine-integration-v0.1.md) · [TASK-012 Development Evaluation](reports/v0.1-development-evaluation.md) |
 
@@ -314,8 +315,8 @@ TASK-018 พบ `Runtime source file list differs from HEAD` เมื่อร�
 
 เมื่อพัฒนาความสามารถใหม่ ให้ตรวจว่าผู้ใช้ที่ Clone Repository ใหม่ตั้งค่าและใช้งานได้ตาม README บนสภาพแวดล้อมที่ตั้งใจรองรับ ใช้หลักฐานการทดสอบจริงระบุสถานะของแต่ละแพลตฟอร์ม
 
-- [ ] **Context-aware Conversation และ Response Diversity** ศึกษาการตอบรับ ปฏิเสธ เล่าเรื่อง และถามต่อเนื่อง ทดลองอ้างบริบทแบบระบุชนิด แล้วกำหนดเกณฑ์วัดการตอบซ้ำและ Decision Evidence ก่อนขยาย State [ผลประเมิน Name Memory](docs/v0.1-name-memory-evaluation.md#ข้อเสนอด้าน-context-aware-conversation-และ-response-diversity)
-- [ ] **การต่อ Session Memory กับ Terminal Chat** ให้ผู้ใช้เริ่มจาก Clean Clone ติดตั้ง dependencies ตาม README และใช้ Name Memory ได้โดยไม่แก้ Source Code หรือพึ่งพา absolute path ที่ hardcode ไว้ แยก State ของแต่ละ Session และรองรับการเริ่มกับ Reset ตามสัญญา ออกแบบขั้นตอนสำหรับ macOS, Linux และ Windows แล้วระบุแพลตฟอร์มที่ยังไม่มีหลักฐานเป็น `NOT_TESTED` [Session lifecycle](docs/v0.1-name-memory-contract.md#atomic-transition-และ-lifecycle)
+- [ ] **Context-aware Conversation และ Response Diversity** ศึกษาการตอบรับ ปฏิเสธ เล่าเรื่อง และถามต่อเนื่อง ทดลองอ้างบริบทแบบระบุชนิด แล้วกำหนดเกณฑ์วัดการตอบซ้ำและ Decision Evidence ก่อนขยาย State [ผลประเมิน Name Memory](docs/v0.1-name-memory-evaluation.md#ข้อเสนอด้าน-context-aware-conversation-และ-response-diversity) · [ผลประเมิน Terminal R4](docs/v0.1-session-terminal-integration.md#ผลที่พบผ่าน-terminal-จริง)
+- [ ] **ประเมิน Session Memory ใน Terminal Chat และตรวจ Clean Clone** ตรวจการสนทนาหลาย Turn, Reset, isolation และ Feedback บน macOS, Linux และ Windows ตามหลักฐานจริง [Acceptance Plan](docs/v0.1-session-terminal-integration.md#test-first-และเกณฑ์-clean-clone)
 - [ ] **การประเมินบทสนทนาและการพอร์ต** ดำเนิน Manual Review ของ TASK-012 และกำหนดเกณฑ์หลาย Turn ก่อนขยายพฤติกรรม ส่วน Native PoC และ Benchmark รอขอบเขตที่อนุมัติ [Evaluation Plan](docs/v0.1-development-evaluation-plan.md) · [Cross-platform Feasibility](docs/cross-platform-feasibility.md)
 - [ ] **Scam Detection และแอปพลิเคชัน** พิจารณาเมื่อพื้นฐานบทสนทนา ภาษาไทย การอธิบายผล และเกณฑ์ทดสอบพร้อมตามที่ Owner อนุมัติ [Conversation Readiness](docs/v0.1-thai-conversation-quality.md#conversation-readiness-ก่อนพิจารณา-scam-detection)
 
@@ -1196,6 +1197,54 @@ TASK-018 พบ `Runtime source file list differs from HEAD` เมื่อร�
 - **Targeted tests** `python3.14 -B -m unittest -q tests.test_foundation tests.test_dataset tests.test_regression_spec tests.test_session_foundation tests.test_session_name` ได้ `Ran 70 tests` และ `OK` ใน 0.169 วินาที Exit `0` (Pass 70, Failure 0, Error 0, Skip 0)
 - **Integrity** SHA-256 ของไฟล์นอก Markdown 65 ไฟล์และ Markdown ที่ไม่ได้แก้ 21 ไฟล์ตรงเดิม รวมร่าง Name Memory R2 และ Regression Specification R6 ประวัติถึง H-077 ตรงทุกไบต์ สำรวจไฟล์โดยตัด `.git/` และไม่ใช้ Git ignore configuration ชุด Selective Staging สะสมยังเป็น 8 พาธใน H-077
 - **งานถัดไป** Owner ตรวจคู่มือและรัน `python3 -B -m scripts.run_tests` ใน Checkout จริงก่อน Commit เพื่อยืนยันชุดเต็ม 229 tests Remote CI และ Merge ของ TASK-019 รอหลักฐาน จากนั้นจึงพิจารณาเกณฑ์ Clean Clone สำหรับ Session Memory ใน Terminal Chat ตาม §7
+
+### H-079 — `feat/v0.1-session-terminal-integration` / TASK-020-R1
+
+- 2026-12-01 · `SESSION_TERMINAL_INTEGRATION_CONTRACT_READY_FOR_OWNER_REVIEW`
+- ตรวจ CLI, Session, Legacy Engine, เทสต์และ Feedback แล้วเสนอ Terminal เป็น Caller ของ `transition()` พร้อม version guard ก่อน commit และแสดงผล เสนอ Reset ล้างความจำกับ history ที่เรียกคืนได้โดยคง Debug/Trace และใช้ Feedback v1 สำหรับผล Legacy ล้วน กับ v2 สำหรับรายงานที่มีผล Session [Integration Contract](docs/v0.1-session-terminal-integration.md)
+- อ่าน PyBot แบบ static 4 ไฟล์จาก revision `7d63c7fbebb44c7e466e5c8b5c1f341ab767929e` ทาง HTTPS พร้อม SHA-256 รายไฟล์ ใช้แนวคิดให้ Caller ถือ lifecycle และแยกการตรวจ Reset ที่ State กับ Terminal การเลือกคำตอบเลี่ยงซ้ำเป็นงานศึกษาภายหลัง
+- `python3 -B -m unittest -q tests.test_foundation tests.test_dataset tests.test_regression_spec tests.test_engine tests.test_session_foundation tests.test_session_name tests.test_run_chat` ได้ `Ran 99 tests` และ `OK` ใน 0.184 วินาที Exit `0` (Pass 99, Failure 0, Error 0, Skip 0) `python3 -B -` ตรวจผ่าน Session API ด้วยข้อความสมมติ 16 Turn และ recall หลัง Reset อีก 1 Turn ได้ Exit `0` พบข้อความสั้นและข้อความอ้างบริบท 5 กรณีใช้ fallback เดียวกันและคง State
+- **Closing Gate** `python3 -B -` Exit `0` ตรวจ Markdown แบบ static 24 ไฟล์ ลิงก์ภายในและ anchors 537 จุด ตัวอย่าง Python ใน README 2/2 และ `bash -n` 5/5 ตรวจ SHA-256 ของไฟล์นอก Markdown 65 ไฟล์และเอกสารเดิมที่ไม่ได้แก้ 21 ไฟล์ตรงก่อนงาน รวม Legacy Contract, Name Memory Contract, frozen documents และทั้ง 6 Datasets ประวัติถึง H-078 ตรงทุกไบต์ สำรวจโดยตัด `.git/` และไม่ใช้ Git ignore configuration
+- แก้ `README.md`, `DESIGN.md` และเพิ่ม `docs/v0.1-session-terminal-integration.md` Terminal Chat ปัจจุบันยังใช้ Legacy Engine Linux และ Windows ยัง `NOT_TESTED` สำหรับ Terminal ผล Clean Clone และการเชื่อม Session ยังเป็นแผนทดสอบ Manual Review TASK-012 ยัง Pending 32/32
+- **งานถัดไป** Owner พิจารณาข้อเสนอ Reset, Debug และ Feedback versioning พร้อม expected results ก่อนอนุมัติ Test-first ผล Full Suite และ Remote CI ของ TASK-020 ยังรอหลักฐาน
+
+#### TASK-019 — หลักฐานจาก Owner
+
+- Owner รายงาน Full Suite **229/229 ใน 1.091 วินาที** และยืนยันว่า Remote CI ผ่านและ Merge แล้ว พร้อมระบุ commit `eb0b1f59490add3f52b4d757142542538799dc70`
+
+### H-080 — `feat/v0.1-session-terminal-integration` / TASK-020-R2
+
+- 2026-12-01 · `SESSION_TERMINAL_TEST_FIRST_READY_FOR_IMPLEMENTATION` · Owner เห็นชอบ Session lifecycle, Reset, Debug, Trace และ Feedback versioning ของ R1
+- เพิ่มเทสต์ตาม Mandatory M01–M12 แยก `tests/test_terminal_session_integration.py` (Standard Library) และ `tests/terminal_session_live.py` (PromptSession และ History จริงผ่าน pinned dependencies) ทดสอบ output failure แยกจากการปฏิเสธก่อน commit ตัวอย่าง JSON และเงื่อนไข v1/v2 อยู่ใน [Contract clarification](docs/v0.1-session-terminal-integration.md#ข้อชี้แจงสำหรับ-test-first-r2)
+- **Existing Regression** `python3 -B -m unittest -q` กับ 20 โมดูลเดิมยกเว้น `tests.test_development_runner` ได้ `Ran 217 tests` ใน 0.510 วินาทีและ `OK` (Exit `0`, Pass 217, Failure 0, Error 0, Skip 0) เว้นโมดูลดังกล่าวเพราะมีจุดเรียก Git
+- **RED** รัน `python3 -B - tests.test_terminal_session_integration` ด้วยตัวนับ `unittest` ผ่าน stdin ได้ 22 methods ใน 0.030 วินาที (Pass 2, Fail 20, assertion failures รวม subtests 39, Error 0, Skip 0) ส่วน `./.venv/bin/python -B - tests.terminal_session_live` ได้ 4 methods ใน 0.629 วินาที (Pass 1, Fail 3, assertion failures รวม subtests 6, Error 0, Skip 0) ทั้งสอง Exit `1` รวม 31 subtests (Pass 2, Fail 29, Error 0) จุด RED คือ CLI ยังใช้ Legacy, history ก่อน Reset ยังถูกโหลด และยังไม่มี Feedback ผล Session เก็บ v1 shape และ consent เดิมผ่านในเทสต์ Compatibility
+- รอบร่างใช้ `-m unittest -q` กับสองโมดูลเดียวกันและได้ RED 38 assertions จาก 20 methods กับ RED 5 assertions จาก 4 methods ตามลำดับ (Exit `1` ทั้งคู่, Error 0) รอบสุดท้ายเพิ่มกรณีผลจาก Session ที่ปิดแล้ว, EOF ของ input stream และตรวจ Feedback เมื่อเขียนไม่ครบ พร้อมใช้ DummyOutput สำหรับการเทียบข้อความในชุด live
+- **สภาพแวดล้อม** macOS arm64 ใช้ CPython 3.14.8, prompt_toolkit 3.0.53 และ wcwidth 0.9.5 ใน venv เดิม `./.venv/bin/python -B -m pip check` Exit `0` และ `No broken requirements found.` การทดลองสำเนา Runtime เปิดทั้งสอง entry points ได้ แต่ผล Name Memory ยัง RED ผล Clean Clone พร้อมติดตั้งใหม่และ Linux/Windows ยัง `NOT_TESTED`
+- **Closing Gate** `python3 -B -` Exit `0` ตรวจ Markdown 24 ไฟล์ ลิงก์และ anchors 539 จุด ตัวอย่าง Python ใน README 2/2, `bash -n` 5/5, syntax ไฟล์เทสต์ใหม่ 2/2 และ JSON v2 อ่านได้ SHA-256 ของไฟล์นอก Markdown เดิม 65 ไฟล์ตรงก่อนงาน รวม Runtime, Tests เดิม, schema v1, Datasets 6 ไฟล์, CI และ dependencies รักษาเนื้อหา R1 และ History ถึง H-079 ทุกไบต์ รวม Legacy/Name Memory Contracts และ frozen documents สำรวจโดยตัด `.git/` และไม่อาศัย Git ignore configuration
+- **ไฟล์สะสม R1–R2** `README.md`, `DESIGN.md`, `docs/v0.1-session-terminal-integration.md`, `tests/test_terminal_session_integration.py` และ `tests/terminal_session_live.py` คู่มือยังระบุ Terminal Chat ใช้ Legacy Engine และ Manual Review TASK-012 Pending 32/32
+- **งานถัดไป** R3 Implement ให้ Mandatory Tests ผ่านและทวนลำดับ commit ก่อน I/O ใน source จากนั้นตรวจคู่มือและ Owner Clean Clone ส่วน Full Suite, Remote CI และ Merge ของ TASK-020 ยังรอหลักฐาน
+
+### H-081 — `feat/v0.1-session-terminal-integration` / TASK-020-R3
+
+- 2026-12-01 · `SESSION_TERMINAL_INTEGRATION_READY_FOR_EVALUATION`
+- เชื่อม Terminal เป็น Caller ของ `transition()` ตาม R1 ยืนยัน Session ID, generation, revision และ Turn ID ก่อนรับ `next_state` จากนั้นจึงแสดงผลและเก็บคู่ที่แสดงสำเร็จ ใช้หลักฐาน PyBot R1 เรื่อง Caller lifecycle โดยคง Name Memory และ Legacy Engine เดิม
+- `/reset` ใช้ `reset_session()` ล้าง deque และ reset PromptSession buffer ก่อนวาดหน้าจอ คง Debug/Trace และไฟล์ที่ยืนยันแล้ว Debug แยก Intent ออกจาก Session Status และ Feedback เลือก [v1](docs/feedback-schema-v1.json) หรือ [v2](docs/feedback-schema-v2.json) จากผลที่เลือก ลายนิ้วมือ Core ยังอ้างไฟล์บนดิสก์ ณ เวลา Preview
+- **RED → GREEN** `python3 -B - tests.test_terminal_session_integration` และ `./.venv/bin/python -B - tests.terminal_session_live` ใช้ตัวนับ `unittest` ผ่าน stdin จาก RED 23 methods และ 45 assertion failures เป็น Pass 22/22 ใน 0.040 วินาที และ Pass 4/4 ใน 0.704 วินาที รวม 31/31 subtests, Failure 0, Error 0, Skip 0, Exit 0 ทั้งสองชุด `python3 -B -m unittest -q` กับ 20 โมดูลเดิมชุดเดียวกับ R2 ผ่าน 217/217 ใน 0.552 วินาที Exit 0 ตรวจผล proposals ผิดรูปเพิ่ม 4/4 ผ่าน `python3 -B -` Exit 0 ยืนยันว่าไม่ commit/แสดงผลหรือ retry
+- **Regression ที่จุดเรียกเดิม** `python3 -B -m unittest -q tests.test_run_chat` รอบแรกหลังเชื่อม Exit `1` พบ 11 failures และ 1 error เพราะ spy เดิมดักการเรียก `engine.process_text()` โดยตรง ย้าย spy ไปที่ `transition()` คง assertions และผลคาดหวังของ R2 ทั้งหมด
+- **ติดตั้งและ PTY** macOS arm64 ใช้สำเนา source ที่มีช่องว่างในพาธกับ venv ใหม่ CPython 3.14.8 ติดตั้ง `prompt_toolkit 3.0.53` และ `wcwidth 0.9.5` ตาม pins และ `pip check` ผ่าน Exit `0` กรณีเปิดก่อนติดตั้ง Exit `1` พร้อมวิธีติดตั้ง PTY 110 และ 80 คอลัมน์ผ่านทั้ง script จาก cwd อื่นและ module รวม Unicode, Backspace, เคอร์เซอร์, Reset, ลูกศรขึ้น, Debug/Trace, `/exit` และ Ctrl+D. การตรวจ Clean Clone โดย Owner รวม Linux/Windows ยัง `NOT_TESTED`
+- **Closing Gate** `python3 -B -` Exit `0` ยืนยัน SHA-256 ของไฟล์นอก Markdown ที่คุ้มครอง 64 ไฟล์ รวม Datasets 6/6, Core, schema v1 และเทสต์ R2 ประวัติถึง H-080 และเนื้อหา Contract R1/R2 ตรงเดิม ตรวจ Markdown 24 ไฟล์ ลิงก์ภายใน 547 จุด ตัวอย่าง Python ใน README 2/2, `bash -n` 5/5, Python syntax ของไฟล์ที่แก้ 3/3, ขอบเขต enum ของ schema v2 และลำดับ commit ก่อน I/O ของ Caller สำรวจโดยตัด `.git/` และไม่อาศัย Git ignore configuration
+- **ไฟล์สะสม R1–R3** `README.md`, `DESIGN.md`, `docs/v0.1-session-terminal-integration.md`, `docs/feedback-schema-v2.json`, `run_chat.py`, `terminal_feedback.py`, `tests/test_run_chat.py`, `tests/test_terminal_session_integration.py` และ `tests/terminal_session_live.py`
+- **งานถัดไป** Owner รัน Test Runner 251 methods และ live suite 4 methods ใน venv ตาม README รวม 255 methods แล้วประเมินการใช้งานจาก Clean Clone ผล Full Suite, Remote CI และ Merge ของ TASK-020 ยังรอหลักฐาน Manual Review TASK-012 Pending 32/32
+
+### H-082 — `feat/v0.1-session-terminal-integration` / TASK-020-R4
+
+- 2026-12-01 · `SESSION_TERMINAL_INTEGRATION_READY_FOR_OWNER_FINAL_GATE`
+- เทียบ Caller กับสัญญาและเทสต์ M01–M12 ผ่านการตรวจ raw input, transition หนึ่งครั้ง, version/Turn ID, stale results, failures ก่อน commit, output failure หลัง commit และ Session isolation เทียบ Legacy Result ครบสามฟิลด์และ State ที่คงเดิมจาก Development Set เดิม 32 ตัวอย่างในสอง Session snapshots ด้วย `python3 -B -` ได้ 64/64, Exit 0 คืนเฉพาะส่วน spy ของ `tests/test_run_chat.py` ในหน่วยความจำแล้วได้ SHA-256 ตรงไฟล์ก่อน R3 จึงยืนยันว่า assertions เดิมครบ
+- **ผลจริงบน macOS arm64, CPython 3.14.8** `python3 -B -m unittest -q` กับ 20 โมดูลเดิมผ่าน 217/217 ใน 0.500 วินาที `python3 -B -m unittest -q tests.test_terminal_session_integration` ผ่าน 22/22 ใน 0.024 วินาที และ `./.venv/bin/python -B -m unittest -q tests.terminal_session_live` ผ่าน 4/4 ใน 0.658 วินาที ทั้งสามชุด Exit 0, Failure 0, Error 0, Skip 0 ชุด Live เรียก PromptSession, History, คีย์จริง, pipe EOF และ entry points ในพาธย้ายจริง `./.venv/bin/python -B -m pip check` ผ่าน Exit 0 และเวอร์ชัน dependency ตรง pins ทั้งสองรายการ หลักฐานการติดตั้งบน venv ใหม่อยู่ที่ H-081
+- **PTY และ Privacy** สองโปรแกรมแยก Session, Reset ซ้ำได้ generation 2, ลูกศรขึ้นและ `/report` เข้า Turn เก่าไม่ได้, flags คงเดิม และไฟล์ที่อนุมัติสามไฟล์มี SHA-256 เดิม ตรวจ v1/v2 ทั้งสามชนิดผ่านพร้อม Preview ตรงไฟล์, ปฏิเสธ/ยกเลิกแล้วไม่เขียน การทดลอง PTY เสริมครั้งแรก Exit 1 เพราะส่ง Ctrl+C ก่อนพรอมต์รับอินพุต รอบรอพรอมต์แล้วส่งผ่าน Exit 0 ไม่พบข้อบกพร่องตามสัญญาที่ต้องแก้ Runtime
+- **บทสนทนา 34 Turn** เทียบความหมายที่เขียนไว้ก่อนรัน Intent 6/10, Context 3/9, Memory 13/13 และ fallback เดิม 17/34 มี 10 ครั้งติดกัน ตัวอย่างคำถามอ้างเรื่องเดิม การเล่าเรื่อง และอารมณ์ยังได้ fallback ใช้ PyBot R1 ประกอบข้อเสนอเพื่อศึกษาคำถามละประธาน การตอบรับหรือปฏิเสธตามบริบท และวัดการตอบซ้ำก่อนเพิ่มกฎ [วิธีและผล R4](docs/v0.1-session-terminal-integration.md#การประเมิน-terminal-r4)
+- **Closing Gate** R4 แก้ `README.md`, `DESIGN.md` และเอกสาร Terminal ฉบับเดิม ตรวจด้วย `python3 -B -` Exit 0 ไฟล์นอก Markdown SHA-256 ตรงเดิม 68/68 รวม dataset JSON 6/6 ฉบับร่าง Name Memory ที่ตรึงไว้และประวัติถึง H-081 ตรงทุกไบต์ ตรวจ Python syntax 49/49, Markdown 24 ไฟล์และลิงก์ภายใน 557 จุด, ตัวอย่าง Python 2/2, `bash -n` 6/6 และอ่านตัวอย่าง PowerShell ผล schema v1/v2 จาก PTY ผ่าน 3/3 และกรณีปฏิเสธ schema 4/4 ใช้ข้อมูลสมมติในโฟลเดอร์ชั่วคราวเท่านั้น
+- **งานถัดไป** Owner รัน Test Runner 251 methods และ live suite 4 methods รวม 255 methods ตาม [ขั้นตอน Clean Clone](docs/v0.1-session-terminal-integration.md#owner-final-gate-จาก-clean-clone) Clean Clone, Linux และ Windows ยัง `NOT_TESTED` ผล Full Suite, Remote CI และ Merge ของ TASK-020 ยังรอหลักฐาน Manual Review TASK-012 Pending 32/32
 
 ### แบบบันทึกผล Branch (คัดลอกเมื่อเริ่มงาน ไม่ใช่ผลจริง)
 

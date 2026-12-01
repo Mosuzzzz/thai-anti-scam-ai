@@ -11,7 +11,7 @@ import unittest
 from unittest.mock import Mock, call, patch
 
 import run_chat
-from thai_ai import engine
+from thai_ai import engine, session as session_api
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -35,9 +35,10 @@ class TerminalChatTests(unittest.TestCase):
         def display(text, style="", *, end="\n"):
             print(text, end=end)
 
-        with redirect_stdout(output), patch.object(engine, "process_text", wraps=engine.process_text) as process:
+        with redirect_stdout(output), patch.object(session_api, "transition", wraps=session_api.transition) as transition:
             status = run_chat.chat(session, display, **chat_options)
-        return status, output.getvalue(), session, process.call_args_list
+        raw_calls = [call(request.args[0]) for request in transition.call_args_list]
+        return status, output.getvalue(), session, raw_calls
 
     def test_raw_thai_unicode_and_empty_input_reach_engine_in_normal_mode(self):
         raw = "  สวัสดีครับ\u00a0"

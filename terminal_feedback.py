@@ -1,20 +1,45 @@
 """Collect and export selected terminal turns after explicit consent."""
 
+from dataclasses import dataclass, field
 from hashlib import sha256
 import json
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 
 from thai_ai import engine
+from thai_ai.result import Result
+from thai_ai.session import SessionResult, Status
 
 
 ENGINE_VERSION = "0.1"
-SCHEMA_VERSION = 1
+LEGACY_SCHEMA_VERSION = 1
+SESSION_SCHEMA_VERSION = 2
 MAX_TURNS = 10
 MAX_INPUT_POINTS = 2048
 MAX_RESPONSE_POINTS = 4096
 MAX_NOTE_POINTS = 1000
 CATEGORIES = {"1": "correct", "2": "incorrect"}
+
+
+@dataclass(frozen=True, slots=True)
+class FeedbackTurn:
+    """A published reply and the version at which it was accepted."""
+
+    raw_input: str = field(repr=False)
+    result: SessionResult
+    generation: int
+    revision: int
+
+    @property
+    def legacy(self) -> Result | None:
+        if self.result.status is Status.DELEGATED:
+            return self.result.response
+        return None
+
+    @property
+    def response(self) -> str:
+        legacy = self.legacy
+        return legacy.response if legacy is not None else self.result.response
 
 
 class _Cancelled(Exception):
@@ -43,9 +68,12 @@ def _json(value, *, indent=None):
 
 def _select_turns(prompt, recent):
     choices = {str(number): turn for number, turn in enumerate(reversed(recent), 1)}
-    for number, (raw, result) in choices.items():
+    for number, turn in choices.items():
+        raw = turn.raw_input
+        legacy = turn.legacy
+        label = legacy.intent if legacy is not None else turn.result.status
         snippet = _json(raw[:60]) + ("..." if len(raw) > 60 else "")
-        print(f"  {number}. {snippet} [{result.intent}]")
+        print(f"  {number}. {snippet} [{label}]")
 
     while True:
         text = _answer(prompt, "เลือกข้อความ (Enter = ล่าสุด หรือพิมพ์ 1,3): ").strip()
@@ -63,23 +91,40 @@ def _note(prompt, question):
         print(f"กรอกได้สูงสุด {MAX_NOTE_POINTS} code points")
 
 
-def _describe_turn(prompt, raw, result):
-    print(f"\nข้อความ {_json(raw)}")
-    print(f"คำตอบ {_json(result.response)}")
+def _describe_turn(prompt, turn, version):
+    print(f"\nข้อความ {_json(turn.raw_input)}")
+    print(f"คำตอบ {_json(turn.response)}")
     while True:
         category = _answer(prompt, "ผลคำตอบ (1 = ตรงเจตนา, 2 = ไม่ตรงเจตนา): ").strip()
         if category in CATEGORIES:
             break
         print("เลือก 1 หรือ 2 หรือพิมพ์ /cancel")
-    return {
-        "raw_input": raw,
-        "actual_intent": result.intent,
-        "actual_response": result.response,
-        "rule_id": result.rule_id,
-        "feedback_category": CATEGORIES[category],
-        "user_intended_meaning": _note(prompt, "เจตนาที่ต้องการสื่อ (Enter เพื่อข้าม): "),
-        "user_comment": _note(prompt, "ความคิดเห็น (Enter เพื่อข้าม): "),
-    }
+    record = {"raw_input": turn.raw_input}
+    legacy = turn.legacy
+    if legacy is not None:
+        record.update(actual_intent=legacy.intent, actual_response=legacy.response, rule_id=legacy.rule_id)
+        if version == SESSION_SCHEMA_VERSION:
+            record["kind"] = "legacy"
+    else:
+        evidence = turn.result.evidence
+        record.update(
+            kind="session",
+            actual_response=turn.response,
+            rule_id=evidence.rule_id,
+            session_status=turn.result.status,
+            decision_reason=evidence.reason,
+            state_outcome=evidence.outcome,
+            generation=turn.generation,
+            revision=turn.revision,
+            name_span=evidence.name_span,
+            cue_span=evidence.cue_span,
+        )
+    record.update(
+        feedback_category=CATEGORIES[category],
+        user_intended_meaning=_note(prompt, "เจตนาที่ต้องการสื่อ (Enter เพื่อข้าม): "),
+        user_comment=_note(prompt, "ความคิดเห็น (Enter เพื่อข้าม): "),
+    )
+    return record
 
 
 def _source_fingerprint():
@@ -119,9 +164,11 @@ def collect_feedback(prompt, recent, directory):
 
     try:
         chosen = _select_turns(prompt, recent)
-        turns = [_describe_turn(prompt, raw, result) for raw, result in chosen]
+        has_session_reply = any(turn.legacy is None for turn in chosen)
+        version = SESSION_SCHEMA_VERSION if has_session_reply else LEGACY_SCHEMA_VERSION
+        turns = [_describe_turn(prompt, turn, version) for turn in chosen]
         report = {
-            "schema_version": SCHEMA_VERSION,
+            "schema_version": version,
             "engine": {"version": ENGINE_VERSION, "source_sha256": _source_fingerprint(), "commit": None},
             "turns": turns,
             "consent": True,
