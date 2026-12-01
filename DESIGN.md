@@ -1,36 +1,33 @@
 # DESIGN — Thai Rule-based Anti-Scam AI
 
-> เอกสารกลางสำหรับการออกแบบ แผนพัฒนา และประวัติการทดลองของโครงการจบ
->
-> - ฉบับเอกสาร 0.2 (ปรับสถานะและ Adaptive Roadmap) | วันที่ 30 พฤศจิกายน 2569 (2026-11-30)
-> - V0.1 มี Engine แบบข้อความเดี่ยว Name Memory ผ่าน Python Session API และ Terminal Chat พร้อม Feedback Export ที่ Owner ทดลองบน macOS ผลประเมินชุดพัฒนาที่เผยแพร่มาจาก TASK-012 ซึ่งยังรอ Manual Review การประเมินอิสระและ Scam Detection อยู่ในแผน
-> - Repository: `thai-anti-scam-ai` (ชื่อที่เจ้าของโครงการเลือก); ชื่อทางการของงานวิจัยยังไม่สรุป
+> สถาปัตยกรรม แผนพัฒนา และหลักฐานการทดลองของโครงการ `thai-anti-scam-ai` อัปเดตสถานะ 1 ธันวาคม 2569 (2026-12-01)
 
 ## Development Progress
 
-รายการนี้ติ๊กเมื่อมีบันทึกว่า Owner ยืนยัน Merge แล้ว หลักฐานการเริ่มโครงการบน `main` อยู่ใน [H-004](#h-004--main--repository-initialization)
+ติ๊กเมื่อ Owner ยืนยัน Merge ส่วน Branch ที่อยู่ระหว่างตรวจหรือยังไม่มีหลักฐาน Merge ให้คงช่องว่างไว้ หลักฐานเริ่มโครงการบน `main` อยู่ใน [H-004](#h-004--main--repository-initialization) และ [H-007](#h-007--choreproject-foundation--ปิด-task-002)
 
-- [x] TASK-002 — `chore/project-foundation` — วางโครงสร้างโครงการ [H-007](#h-007--choreproject-foundation--ปิด-task-002)
-- [x] TASK-003 — `ci/github-actions` — เพิ่ม Local Runner และ CI [H-010](#h-010--cigithub-actions--ปิด-task-003-และ-task-003-r1)
-- [x] TASK-004 — `test/v0.1-baseline` — ชุดพัฒนาและ baseline [H-020](#h-020--testv01-baseline--ปิด-task-004-และ-readme-refinement)
-- [x] TASK-005 — `design/v0.1-behavioral-contract` — สัญญาภาษาและ Regression V0.1 [H-030](#h-030--designv01-behavioral-contract--ปิด-task-005)
+- [x] TASK-002 — `chore/project-foundation` — โครงสร้างโครงการ [H-007](#h-007--choreproject-foundation--ปิด-task-002)
+- [x] TASK-003 — `ci/github-actions` — Local Runner และ CI [H-010](#h-010--cigithub-actions--ปิด-task-003-และ-task-003-r1)
+- [x] TASK-004 — `test/v0.1-baseline` — ชุดพัฒนาและ Baseline [H-020](#h-020--testv01-baseline--ปิด-task-004-และ-readme-refinement)
+- [x] TASK-005 — `design/v0.1-behavioral-contract` — สัญญาพฤติกรรมและ Regression V0.1 [H-030](#h-030--designv01-behavioral-contract--ปิด-task-005)
 - [x] TASK-006 — `feat/v0.1-runtime-foundation` — Validation, NFC และ Result [H-033](#h-033--featv01-runtime-foundation--ปิด-task-006-และ-task-006-r1)
 - [x] TASK-007 — `feat/v0.1-rule-matching-guards` — Matcher, Guards และ Candidates [H-035](#h-035--featv01-rule-matching-guards--ปิด-task-007)
-- [ ] TASK-008 — `design/v0.1-candidate-resolver` — ออกแบบ Resolver และ Decision Evidence · Pending Confirmation [H-037](#h-037--designv01-candidate-resolver--task-008-r1)
-- [ ] TASK-009 — `feat/v0.1-candidate-resolver` — พัฒนา Resolver · Pending Confirmation [H-039](#h-039--featv01-response-selection--task-010)
-- [ ] TASK-010 — `feat/v0.1-response-selection` — เลือก Response Template · Pending Confirmation [H-039](#h-039--featv01-response-selection--task-010)
-- [ ] TASK-011 — `feat/v0.1-engine-integration` — ประกอบ Stateless Engine · Pending Confirmation [H-040](#h-040--featv01-engine-integration--task-011)
-- [ ] TASK-012 — `eval/v0.1-development-evaluation` — ประเมิน Development Set · Pending Confirmation [H-045](#h-045--evalv01-development-evaluation--task-012-r2)
+- [ ] TASK-008 — `design/v0.1-candidate-resolver` — ออกแบบ Resolver · รอหลักฐาน Merge [H-037](#h-037--designv01-candidate-resolver--task-008-r1)
+- [ ] TASK-009 — `feat/v0.1-candidate-resolver` — พัฒนา Resolver · รอหลักฐาน Merge [H-038](#h-038--featv01-candidate-resolver--task-009)
+- [ ] TASK-010 — `feat/v0.1-response-selection` — เลือก Response Template · รอหลักฐาน Merge [H-039](#h-039--featv01-response-selection--task-010)
+- [ ] TASK-011 — `feat/v0.1-engine-integration` — ประกอบ Stateless Engine · รอหลักฐาน Merge [H-040](#h-040--featv01-engine-integration--task-011)
+- [ ] TASK-012 — `eval/v0.1-development-evaluation` — ประเมิน Development Set · รอหลักฐาน Merge [H-045](#h-045--evalv01-development-evaluation--task-012-r2)
 - [x] TASK-013 — `feat/v0.1-conversational-coverage` — เพิ่มความครอบคลุมบทสนทนา [H-051](#h-051--featv01-thai-language-analysis--task-014-r1)
 - [x] TASK-014 — `feat/v0.1-thai-language-analysis` — วิเคราะห์และเพิ่มกรอบภาษาไทย [H-055](#h-055--featv01-thai-conversation-quality--task-015-r1)
-- [x] TASK-015 — `feat/v0.1-thai-conversation-quality` — ปรับความหมายและถ้อยคำตอบ [H-059](#h-059--featv01-interactive-terminal-chat--task-016-r1)
+- [x] TASK-015 — `feat/v0.1-thai-conversation-quality` — ปรับการตีความและถ้อยคำตอบ [H-059](#h-059--featv01-interactive-terminal-chat--task-016-r1)
 - [x] TASK-016 — `feat/v0.1-interactive-terminal-chat` — Terminal Chat และ Feedback [H-065](#h-065--researchpybot-capability-gap--task-017-r1)
 - [x] TASK-017 — `research/pybot-capability-gap` — ศึกษาช่องว่าง PyBot และออกแบบ Session [H-070](#h-070--featv01-session-memory--task-018-r1)
-- [ ] TASK-018 — `feat/v0.1-session-memory` — In Progress
-  - R1 ศึกษากลไกชื่อเทียบ PyBot · R2 และ R2.1 ร่างและปรับสัญญาที่ Owner อนุมัติสำหรับ Test-first ใน R3 · R3 ทำ State Foundation และเทสต์ · R4 เพิ่ม Name Memory และตรวจผ่านชุดเป้าหมาย
-  - R5 ประเมิน 32 ข้อความบนสอง State และบทสนทนา 15 Turn · R5.1 แก้กรณีเขียนชื่อผิดที่พบและทดสอบซ้ำ · คงรายการเปิดไว้จน Owner รัน Full Suite และยืนยัน Merge
+- [x] TASK-018 — `feat/v0.1-session-memory` — Name Memory ผ่าน Session API [Owner Gate, CI และ Merge](#task-018--หลักฐานจาก-owner)
+- [ ] TASK-019 — `docs/markdown-cleanup` — จัดระเบียบ Markdown และคู่มือติดตั้ง Python · [รอ Owner Final Gate](#h-078--docsmarkdown-cleanup--task-019-r2)
 
-งานในอนาคตอยู่ใน [Adaptive Roadmap](#7-roadmap-ตาม-branch-adaptive-roadmap) และเพิ่มเข้ารายการนี้เมื่อเริ่มงานจริง อัปเดตสถานะเมื่อมีหลักฐานใหม่
+**สถานะระบบ** Name Memory ใช้ผ่าน Python Session API ส่วน Terminal Chat ยังใช้ Engine แบบข้อความเดี่ยวและเก็บ Feedback History แยกกัน Manual Review ของ TASK-012 ยัง Pending 32/32 รายการ [สถาปัตยกรรมปัจจุบัน](#5-สถาปัตยกรรม-ai-ของเรา) · [รายงาน TASK-012](reports/v0.1-development-evaluation.md)
+
+**งานถัดไป** Owner ตรวจเอกสารและรัน Full Suite ใน Checkout ก่อน Commit ของ TASK-019 จากนั้นกำหนดขอบเขตการเชื่อม Session Memory กับ Terminal Chat สำหรับผู้ใช้ที่ Clone ใหม่ [Adaptive Roadmap](#7-roadmap-ตาม-branch-adaptive-roadmap)
 
 ## 1. วัตถุประสงค์และขอบเขต
 
@@ -150,21 +147,18 @@ Codex เสนอ Memory ใน V0.1; เอกสารนี้เสนอ�
 ### 5.1 Prototype V0.1
 
 ```mermaid
-flowchart TD
-    A[CLI หรือ Unit Test] --> B[Engine]
-    B --> C[Normalization]
-    C --> D[Intent Matching]
-    D --> E[Rule Selection]
-    E --> F[Response Template หรือ Fallback]
-    F --> G[Result: Intent / Rule ID / Response]
-    G --> A
+flowchart LR
+    CLI[Terminal Chat] --> API[process_text]
+    App[Python Caller] --> API
+    App --> Session[transition]
+    Session --> Name[Name Memory]
+    Session -->|Delegated| API
+    API --> Normalize[Validation / Normalization]
+    Normalize --> Decide[Candidates / Guards / Decision]
+    Decide --> Result[Response Template / Result]
 ```
 
-Engine แยกจาก CLI กฎมีลำดับชัดเจนและให้ผลซ้ำได้เมื่อ Input กับชุดกฎตรงกัน Engine ตรวจ Raw Input ก่อนสร้าง Matching Text ด้วย `strip() + NFC` และส่งข้อผิดพลาดตามสัญญา ส่วนคำตอบ `UNKNOWN` มาจากเส้นทางที่ตัดสินได้ตามปกติ
-
-TASK-004 กำหนด Intent V0.1 แปดประเภท ได้แก่ `GREETING`, `BOT_IDENTITY`, `BOT_CAPABILITIES`, `THANKS`, `FAREWELL`, `HELP`, `UNKNOWN` และ `EMPTY_INPUT` ตาม D-013 ข้อกำหนดฉบับปัจจุบันแยกคำถามความสามารถออกจากการขอความช่วยเหลือทั่วไป และแยกข้อความว่างออกจากข้อความนอกขอบเขต [ข้อกำหนดพฤติกรรม AI V0.1](docs/v0.1-behavior.md)
-
-Public API ใช้ข้อกำหนดที่ต่อยอดจาก D-014 โดย `process_text()` รับ built-in `str` และคืน `Result` ที่มี `intent`, `response` ภาษาไทย และ `rule_id` ตามสัญญาใน §5.4 Core ใช้ Python Standard Library ส่วน Terminal Chat ใช้ dependency เสริมของตนเอง
+Engine ให้ผลซ้ำเมื่อ Input กับชุดกฎตรงกัน `process_text()` คืน Intent เดียวจากแปดประเภท ส่วน `decide()` เปิดผลตัดสินและหลักฐานสำหรับการตรวจย้อนกลับ พฤติกรรม `UNKNOWN` และ `EMPTY_INPUT` ใช้เส้นทางตามสัญญา [Behavioral Specification](docs/v0.1-behavior.md) · [Engine Integration Contract](#54-engine-integration-contract-v01)
 
 ### 5.2 เป้าหมายสถาปัตยกรรมระยะยาว
 
@@ -191,33 +185,15 @@ Risk Result ควรมีระดับความเสี่ยง ปร�
 - ใช้ Behavioral Specification, Regression Tests และ Python Reference ตรวจความเทียบเท่าของ Engine หากเปลี่ยนภาษา โดยเทียบเวอร์ชันและนโยบาย Unicode, พฤติกรรม Regex แบบเต็มช่วง และการแปลง Evidence Span ให้ตรงพิกัด Unicode code points แบบครึ่งเปิดใน Matching Text
 - TASK-016 ส่งมอบ Terminal Chat กับ Feedback Export และศึกษาการแชร์ Core ข้ามแพลตฟอร์มบนเอกสารและ Python Reference การทดลอง PoC, Benchmark และการเลือกภาษาสำหรับ Production ยังอยู่ในอนาคต เริ่มพิจารณา Scam Detection เมื่อพื้นฐานภาษาไทยและบทสนทนาผ่านเกณฑ์ที่ตกลงกับเจ้าของโครงการ [Feasibility Research](docs/cross-platform-feasibility.md) · [เกณฑ์ความพร้อมบทสนทนา](docs/v0.1-thai-conversation-quality.md#conversation-readiness-ก่อนพิจารณา-scam-detection)
 
-### 5.3 โครงสร้าง Repository ระยะแรก (ข้อเสนอ; มี README เริ่มต้นแล้ว)
+### 5.3 โครงสร้าง Repository
 
-```text
-thai-anti-scam-ai/            # ชื่อ Repository ที่เลือกแล้ว
-├── README.md
-├── DESIGN.md
-├── AGENTS.md
-├── .gitignore
-├── thai_ai/
-│   ├── __init__.py
-│   ├── __main__.py
-│   ├── engine.py
-│   ├── normalization.py
-│   ├── intents.py
-│   └── responses.py
-├── tests/
-│   ├── __init__.py
-│   └── test_intents.py
-├── datasets/
-│   └── development/
-├── docs/
-│   └── research/
-│       └── pybot-study.md
-└── reports/
-```
-
-สร้างเท่าที่ใช้จริงในแต่ละ Branch ไม่ต้องสร้างไฟล์เปล่าทั้งหมดพร้อมกัน เพิ่ม `context.py`, Knowledge Base และ Risk Modules เมื่อถึง Milestone ที่เกี่ยวข้อง เก็บ Held-out Evaluation แยกจาก Workspace ที่ Codex อ่านได้ ไม่ Commit ข้อมูลส่วนตัวหรือชุดประเมินที่ต้องปิดบังลง GitHub; `.gitignore` ไม่ใช่เครื่องมือป้องกันการเข้าถึงของ Agent
+| พาธ | หน้าที่ |
+| --- | --- |
+| [thai_ai/](thai_ai/) | Core, กฎภาษาไทย และ Python Session API |
+| [run_chat.py](run_chat.py) · [terminal_feedback.py](terminal_feedback.py) | Terminal Chat และ Feedback Export |
+| [tests/](tests/) · [scripts/](scripts/) | Regression, Test Runner, Evaluator และเครื่องมือทดลอง |
+| [datasets/](datasets/) · [reports/](reports/) | Development/Regression Sets และผลการทดลองตามรอบ |
+| [docs/](docs/) | สัญญาพฤติกรรม งานวิจัย และข้อมูลอ้างอิง |
 
 ### 5.4 Engine Integration Contract V0.1
 
@@ -237,57 +213,29 @@ Engine แชร์เส้นทางตั้งแต่ Normalization ถ�
 
 ### 5.5 Terminal Chat และ Feedback
 
-Terminal Chat ใช้ Python API เดียวกับ Tests เก็บสูงสุด 10 คู่ที่เข้าเกณฑ์ในหน่วยความจำของ CLI เพื่อเรียกข้อความเดิมและเลือกส่งออกหลัง Consent คำสั่ง `/reset` วาดหน้าจอใหม่และคงประวัตินี้ไว้ Banner แสดง FIGlet Slant ที่ความกว้างอย่างน้อย 100 คอลัมน์ ทั้งแบบเต็มและแบบย่อใช้ default foreground ของ Terminal Theme และชื่อกับเวอร์ชันเป็นตัวหนา `process_text()` ทำงานแบบข้อความเดี่ยวโดยไม่อ่านประวัติจาก CLI [วิธีติดตั้ง](README.md#getting-started) · [วิธีส่ง Feedback](README.md#ส่ง-feedback-โดยสมัครใจ)
+CLI เรียก `process_text()` ทีละข้อความ Feedback History ใช้เรียกข้อความเดิมและเลือกชุดส่งออกหลัง Consent ส่วน `/reset` วาดหน้าจอใหม่และคงประวัติเดิม [คู่มือใช้งาน](README.md#getting-started) · [วิธีส่ง Feedback](README.md#ส่ง-feedback-โดยสมัครใจ)
 
-Feedback Schema v1 ระบุ `engine.source_sha256` เป็น SHA-256 ที่คำนวณเมื่อสร้าง Preview โดยเรียงไฟล์ `.py` ใน Core ตามพาธเทียบกับ `thai_ai/` แล้วรวมพาธแบบ POSIX เข้ารหัส UTF-8 ตามด้วย NUL และ SHA-256 แบบไบต์ของแต่ละไฟล์ ค่า `engine.commit` เป็น `null` fingerprint จึงระบุ source บนดิสก์ในรอบนั้น ส่วนการตรวจ source ที่โหลดและเทียบกับ revision เป็นหน้าที่ของ Official Gate ของ Development Evaluator [Feedback Schema v1](docs/feedback-schema-v1.json) · [Source fingerprint](terminal_feedback.py) · [Development Runner](scripts/development_runner.py)
+Feedback Schema v1 คำนวณ `engine.source_sha256` ตอนสร้าง Preview โดยเรียงไฟล์ `.py` ใน Core ตามพาธเทียบกับ `thai_ai/` แล้วป้อนพาธ POSIX แบบ UTF-8, NUL และ SHA-256 แบบไบต์ของแต่ละไฟล์เข้า digest ค่า `engine.commit` เป็น `null` ขั้นตรวจ source เทียบ revision เป็นหน้าที่ของ Official Gate [Feedback Schema v1](docs/feedback-schema-v1.json) · [Source fingerprint](terminal_feedback.py) · [Development Runner](scripts/development_runner.py)
+
+### 5.6 Name Memory ผ่าน Python Session API
+
+`thai_ai.session` เก็บชื่อเรียกหนึ่งค่าต่อ Session ผ่าน immutable snapshot ใน RAM `new_session()`, `transition()` และ `reset_session()` แยกจาก Engine แบบข้อความเดี่ยว Caller ถือ State และตรวจ Session ID, generation และ revision ก่อน commit หรือเผยแพร่ผล API รองรับการบอกชื่อ เรียกคืน ยืนยัน และแก้ไขตามกรอบที่ระบุ รวมการถามกลับเมื่อหลักฐานไม่พอ การถอนเฉพาะชื่อ การเชื่อม Terminal Chat และ State สำหรับบริบททั่วไปอยู่ในงานอนาคต [Name Memory Contract](docs/v0.1-name-memory-contract.md) · [Amendment R5.1](docs/v0.1-name-memory-contract.md#amendment-r51) · [ตัวอย่าง API](README.md#name-memory-ผ่าน-session-api)
 
 ## 6. หน้าที่และ Workflow
 
 | ผู้รับผิดชอบ | หน้าที่ |
 | --- | --- |
-| เจ้าของโครงการ | อนุมัติขอบเขต เปิด Branch เอง ส่ง Prompt รัน Git ตรวจ Diff Commit Push Merge Tag และส่งผลกลับ |
-| ChatGPT | วางแผน ออกแบบเกณฑ์ทดสอบ เขียน Prompt และสคริปต์ Git ให้ผู้ใช้รัน ตรวจรายงาน เสนอการแก้ไขและจัดทำ DESIGN.md |
-| Codex | สร้าง/แก้โค้ดและเอกสารตาม Prompt รัน Test/Benchmark รายงานคำสั่ง ผลจริง ไฟล์ที่เปลี่ยน ข้อผิดพลาด และข้อจำกัด |
-
-ข้อบังคับสำหรับ `AGENTS.md` และทุก Prompt: Codex ห้ามรันคำสั่ง Git ทั้งหมด (รวมคำสั่งอ่านสถานะ) ห้ามแก้ `.git` หรือจัดการ Remote/Branch/Commit/Push/Merge ห้ามแตะโครงการอื่น ไม่เพิ่ม Dependency หรือเปลี่ยน Scope โดยพลการ ไม่อ่าน Held-out Evaluation ขณะพัฒนา ไม่รายงานผลผ่านหากไม่ได้รัน เจ้าของโครงการแจ้งชื่อ Branch ให้ Codex ผ่าน Prompt แทนการให้ Agent ตรวจด้วย Git
+| เจ้าของโครงการ | อนุมัติ Scope ตรวจงาน จัดการ Git และยืนยันหลักฐาน CI กับ Merge |
+| ChatGPT | ช่วยวางแผน ออกแบบเกณฑ์ทดสอบ และทบทวนผล |
+| Codex | พัฒนาและตรวจตาม Scope พร้อมบันทึกหลักฐานและข้อจำกัด |
 
 ### 6.1 Git Branch Strategy ที่เสนอ
 
-- ใช้ `main` เป็นเส้นหลักที่ผ่านการตรวจสอบแล้ว ไม่ต้องมี `develop` เพิ่มในช่วงแรก
-- เริ่มด้วย Commit เอกสารตั้งต้นบน `main` ที่เจ้าของโครงการสร้างเอง (เอกสารยังไม่ยืนยันว่า AI ใช้งานได้) จากนั้นทำทีละ Branch โดยแยกจาก `main` ล่าสุดที่ผ่านการ Merge
-- ใช้ชื่อ `chore/…`, `test/…`, `feat/…`, `research/…`, `eval/…`, `fix/…` ตามงาน; ชื่อใน Roadmap เป็นข้อเสนอ ไม่ใช่ Branch ที่มีอยู่จริง
-- ใช้ Adaptive Roadmap ตามข้อตกลงล่าสุด: ชื่อ จำนวน ลำดับ Branch และ Milestone ไม่ตายตัว สามารถเพิ่ม แทรก แยก รวม หรือปรับเปลี่ยนได้ตามหลักฐานและความจำเป็น บันทึกเหตุผล ผลกระทบ และแผนใหม่ใน Decision Log/Development History โดยไม่เขียนทับประวัติที่เกิดขึ้นจริง
-- Push Branch เพื่อสำรองและตรวจสอบความคืบหน้าได้ระหว่างทำงาน แต่ Merge เมื่อผ่านเกณฑ์และบันทึก History แล้วเท่านั้น; เจ้าของโครงการเลือกใช้ Pull Request หรือ Merge ในเครื่องตามความเหมาะสม
-- เสนอ Tag แบบ `v0.1.0` เป็นต้น เมื่อ Milestone ผ่านจริง ห้าม Tag เวอร์ชันที่ยังไม่พร้อม ห้าม Force Push, Reset แบบทำลายข้อมูล หรือแก้ประวัติเดิมโดยไม่อนุมัติ
-
-```mermaid
-flowchart TD
-    A[main ล่าสุดที่ตรวจแล้ว] --> B[เจ้าของโครงการสร้าง Branch]
-    B --> C[ChatGPT กำหนด Scope และ Acceptance Criteria]
-    C --> D[Codex เขียน Test ก่อนปรับกฎ]
-    D --> E[Codex พัฒนาและรัน Test]
-    E --> F{ผ่านเกณฑ์หรือไม่}
-    F -- ไม่ผ่าน --> G[บันทึกผลและวิเคราะห์ข้อผิดพลาด]
-    G --> D
-    F -- ผ่าน --> H[ตรวจรายงานและอัปเดต DESIGN.md]
-    H --> I[เจ้าของโครงการตรวจ Diff / Commit / Push]
-    I --> J[เจ้าของโครงการ Merge เข้า main]
-    J --> K[ตรวจผลและ Tag หากเป็น Milestone]
-    K --> A
-```
-
-หมายเหตุ: ควร Push/Commit งานระหว่าง Branch เมื่อเหมาะสม ไม่ต้องรอจนเสร็จทั้งหมดเพื่อสำรองงาน และควรเก็บผลทดสอบที่ไม่ผ่านด้วย เมื่อ Merge แล้วให้บันทึก Commit/Tag/PR จริงเพิ่มเติมใน DESIGN.md ใน Commit ถัดไปหากจำเป็น (ไม่ใส่ SHA ของ Commit ที่กำลังสร้างเอง เพราะไม่สามารถทราบล่วงหน้า)
+ทำทีละ Branch จาก `main` ล่าสุดที่ผ่านการตรวจ Owner จัดการ Commit และ Push ระหว่างงานตามความเหมาะสม Merge หลังผ่านเกณฑ์และบันทึก History แล้ว พิจารณา Tag เมื่อผลตรวจรองรับ Milestone การแก้ประวัติต้องได้รับอนุมัติ [Adaptive Roadmap](#7-roadmap-ตาม-branch-adaptive-roadmap)
 
 ### 6.2 Definition of Done ของทุก Branch
 
-1. มี Scope, งานที่ไม่ทำ และ Acceptance Criteria ก่อนเริ่ม
-2. มี Test Cases และ Expected Result ก่อนแก้กฎ (Branch เอกสารใช้เกณฑ์ตรวจเอกสารแทน)
-3. Codex รายงานผลรันจริง พร้อมคำสั่ง Exit Status/จำนวน Pass/Fail/Skip และข้อจำกัด; ไม่เปลี่ยน Expected Result เพียงเพื่อให้ผ่าน
-4. รัน Regression Tests ทั้งหมดที่เกี่ยวข้อง เก็บ Baseline และผลเปรียบเทียบเมื่อมีความหมาย
-5. ChatGPT และเจ้าของโครงการตรวจ Diff รายงาน และการเปลี่ยน Scope
-6. ทุก Branch ต้องอัปเดต DESIGN.md ก่อนเจ้าของโครงการ Commit และ Push ตาม D-012 โดยบันทึกงาน เหตุผล การเปลี่ยนแผน ผลทดสอบจริง และข้อจำกัด เก็บรายงานขนาดใหญ่ไว้ใน `reports/` แล้วลิงก์จาก DESIGN.md
-7. ทุก TASK ผ่าน Documentation Consistency ก่อนส่งมอบและปิดงานตาม AGENTS.md
-8. เจ้าของโครงการ Commit, Push, Merge และ Tag ตามความเหมาะสม ตรวจผลบน `main` หลัง Merge หากยังไม่ผ่านให้คงสถานะ Blocked หรือ Failed และรอแก้ไขก่อนเริ่ม Milestone ถัดไป
+ตรวจ Scope, Acceptance Criteria, ผล Regression หรือผลตรวจเอกสาร และบันทึก DESIGN.md ก่อน Owner ดำเนินการ Commit และ Push ตาม D-012 ข้อกำหนดการทำงานอยู่ใน [AGENTS.md](AGENTS.md)
 
 ### 6.3 Continuous Integration (เพิ่มใน TASK-003)
 
@@ -337,259 +285,60 @@ Local Verification ยืนยันว่าโค้ดและชุดท�
 
 ### ทิศทางการพัฒนา AI ภาษาไทยให้เป็นธรรมชาติ
 
-Owner กำหนดให้ขยาย Rule-based AI ตามประโยชน์ต่อผู้ใช้ ความครอบคลุม ความถูกต้อง Explainability ประสิทธิภาพ ความปลอดภัย และ Maintainability. จำนวน Rules, Modules, Intents, Source Files และความซับซ้อนให้ประเมินจากหลักฐานและผลต่อการดูแลระบบ ขอบเขต Name Memory ขั้นแรกใน R3/R4 เป็น implementation boundary ของรอบนี้
+เป้าหมายคือให้ผู้ใช้รู้สึกว่ากำลังสนทนากับ Rule-based AI ที่เข้าใจสิ่งที่พูดจริง ๆ ให้เข้าใจภาษาพูดและภาษาพิมพ์ คำผิด คำย่อ คำลากเสียง กิริยา เจตนา การละประธานหรือกรรม และการอ้างถึงบุคคล สิ่งของ หรือเหตุการณ์จากบริบทก่อนหน้า ตีความอารมณ์และลักษณะการสื่อสารตามหลักฐาน รองรับการตอบรับ การเล่าเรื่อง และคำถามต่อเนื่อง แล้วเลือกคำตอบที่เป็นธรรมชาติ หลากหลาย ลด generic fallback และลดการตอบซ้ำ
 
-เป้าหมายระยะยาวครอบคลุมภาษาพูดและภาษาพิมพ์จริง คำผิด คำย่อ คำลากเสียง คำลงท้าย การละประธานและกรรม โครงสร้างประโยคและกิริยา เจตนาเดียวหรือหลายเจตนาในข้อความเดียว บริบท การอ้างถึง การเปลี่ยนหัวข้อ การแก้ไข อารมณ์ ลักษณะการสื่อสาร คำถามไม่สมบูรณ์หรือคำถามต่อเนื่อง และการเลือกคำตอบที่เป็นธรรมชาติและลดการตอบซ้ำตามบริบท ตัวอย่าง «ดีคับ», «ทำไร», «ชื่อไร», «อันนั้น» และ «ไม่ใช่แบบนั้น» ใช้เป็นจุดเริ่มศึกษารูปภาษา โดย Intent หรือ State Transition ของแต่ละรูปยังต้องผ่าน Behavioral Contract
-
-เทียบ PyBot ตามนโยบายอ้างอิง ค้นรูปกฎที่ประกอบกันได้ คำทางเลือก กรอบไวยากรณ์ semantic guards การแก้การอ้างถึง และการเลือกถ้อยคำก่อนเสนอกฎเพิ่ม ใช้ผลทดสอบที่ตรวจซ้ำได้เพื่อประเมินการขยายทีละขั้น [นโยบายการพัฒนาภาษาไทย](AGENTS.md#ทิศทางการพัฒนา-ai-ภาษาไทยให้เป็นธรรมชาติ)
+ขยายขนาดและโครงสร้างตามคุณภาพ ความครอบคลุม ความถูกต้อง Explainability ประสิทธิภาพ ความปลอดภัย และ Maintainability ใช้ผลวิจัยเปรียบเทียบ PyBot อย่างต่อเนื่องประกอบการเลือกแนวทาง แล้วตรวจด้วยสัญญาพฤติกรรมภาษาไทยและ Test-first [แนวทาง Natural Thai AI](AGENTS.md#ทิศทางการพัฒนา-ai-ภาษาไทยให้เป็นธรรมชาติ) · [นโยบายวิจัยอ้างอิง](AGENTS.md#continuous-reference-research-policy)
 
 ### 6.4 Engineering Principles และ Quality Gate
 
-ให้ความถูกต้อง ความน่าเชื่อถือ ความเสถียร และการดูแลต่อได้มาก่อนความเร็ว เลือกเทคโนโลยีและ Algorithm จากหลักฐาน ความเหมาะสม ข้อจำกัด และมาตรฐานทางวิศวกรรม Python Standard Library เป็นจุดเริ่มต้น การใช้ Dependency ภายนอกต้องมีเหตุผล ผลการศึกษา ความเหมาะสม License และการอนุมัติก่อนใช้ [Engineering Principles สำหรับ Agent](AGENTS.md#engineering-principles)
+ก่อน Commit และ Push ตรวจ Acceptance Criteria และระดับข้อค้นพบ ใช้ `NEEDS_REVISION` เมื่อมี BLOCKER หรือ HIGH ที่กระทบเกณฑ์ และใช้ `READY_FOR_COMMIT` เมื่อผ่านเกณฑ์สำหรับขั้นนั้น บันทึก Remote CI และ Merge เมื่อ Owner ยืนยันแยกจากผลในเครื่อง [Engineering Principles](AGENTS.md#engineering-principles)
 
-ให้พัฒนา ทดสอบ วิเคราะห์ข้อผิดพลาด และปรับกฎหลายรอบได้ใน Version เดิม เก็บหลักฐานที่ทำซ้ำได้ อธิบายผลจากกฎที่ทำงานจริง ตรวจผล Regression และปกป้องข้อมูลส่วนตัว การเพิ่ม Version ต้องมีความสามารถและผลทดสอบรองรับ และการปรับ Roadmap ต้องบันทึกเหตุผลและขออนุมัติ
-
-**ก่อน Commit และ Push** ตรวจงานตาม Acceptance Criteria ทบทวนผลจริงและข้อจำกัด อัปเดต DESIGN.md แล้วจัดระดับข้อค้นพบเป็น BLOCKER, HIGH, MEDIUM หรือ LOW หากพบ BLOCKER หรือ HIGH ที่กระทบเกณฑ์ ให้ใช้ `NEEDS_REVISION` และระบุงานแก้ไข ให้ใช้ `READY_FOR_COMMIT` เมื่อผลตรวจผ่านและไม่มีประเด็นที่ขัดขวางการส่งงาน
-
-**ก่อน Merge** ตรวจหลักฐาน Remote CI แยกจาก Local Verification และบันทึก Git ตามข้อมูลที่เจ้าของโครงการยืนยัน
+TASK-018 พบ `Runtime source file list differs from HEAD` เมื่อรายการไฟล์ Runtime ใน Working Tree ต่างจาก HEAD Owner ตรวจ staged tree ผ่าน candidate commit ใน temporary detached worktree แล้วตรวจ committed tree และ Full Suite ซ้ำใน Checkout จริงก่อน Push วิธีนี้คงการตรวจ Source Integrity และ Expected Results เดิม งานเอกสารที่รายการ source คงเดิมใช้ Checkout ปกติได้ [ขั้นตอนของ Owner](AGENTS.md#source-integrity-ก่อน-commit-และ-push) · [ผลที่บันทึก](#task-018--หลักฐานจาก-owner)
 
 ### 6.5 แผนที่เอกสาร
 
-| ประเภท | เอกสารและขอบเขตที่ใช้ |
+| เรื่อง | แหล่งอ้างอิง |
 | --- | --- |
-| Current Documentation | [README.md](README.md) สำหรับผู้ทดลอง · [AGENTS.md](AGENTS.md) สำหรับข้อกำหนดงาน · DESIGN.md §5.1 และ §5.4–5.5 สำหรับระบบปัจจุบัน · [Behavioral Specification](docs/v0.1-behavior.md) สำหรับสัญญาและทางไปยัง amendments · [Feedback Schema v1](docs/feedback-schema-v1.json) สำหรับรูปแบบไฟล์ |
-| Historical Record | §11 เก็บผลแต่ละรอบ · [Regression Specification R6](docs/v0.1-regression-spec.md) เป็นฐานที่ตรึง SHA-256 และใช้กับ amendments · [Evaluation Plan](docs/v0.1-development-evaluation-plan.md) เก็บวิธีและขอบเขต TASK-012 · [reports/](reports/) เก็บผลตามรอบ ส่วนเอกสาร PyBot, Behavioral Contract, Rule Architecture, Resolver, Thai Text Processing และการศึกษาภาษาไทยใน `docs/` ระบุผลตาม Task และ Snapshot ของตน |
-| Reference Research | [PyBot Repository Architecture](docs/pybot-repository-architecture.md) ระบุ snapshot, coverage และทางเลือกที่เทียบกับโครงการ · [Continuous Reference Research Policy](AGENTS.md#continuous-reference-research-policy) ใช้เลือก subsystem ตามงาน |
-| Session and Roadmap | [Name Memory Contract](docs/v0.1-name-memory-contract.md) ข้อกำหนด R2.1 ที่ใช้อ้างอิงการ Implement Name Memory ขั้นแรก · [PyBot Capability Gap Analysis](docs/pybot-capability-gap-analysis.md) ศึกษา source และเสนอเกณฑ์ Thai NLU กับ Session ที่รอ Owner Review · DESIGN.md §5.2 และ §7 สำหรับเป้าหมายและ Adaptive Roadmap · [Cross-platform Feasibility](docs/cross-platform-feasibility.md) มีข้อค้นพบจาก Python Reference และข้อเสนอ Platform Adapters กับแผน PoC ที่รอทดลอง |
+| ทดลองใช้และพัฒนา | [README](README.md) · [AGENTS](AGENTS.md) · [Development History](#11-development-history-บันทึกเพิ่มตามงานจริง) |
+| สัญญา Engine และ Regression | [Behavioral Specification](docs/v0.1-behavior.md) · [Regression Specification R6](docs/v0.1-regression-spec.md) · [Behavioral Contract Analysis](docs/v0.1-behavioral-contract-analysis.md) · [Rule Architecture](docs/v0.1-rule-architecture.md) · [Candidate Resolver Design](docs/v0.1-candidate-resolver-analysis.md) |
+| ภาษาไทยและคุณภาพบทสนทนา | [Text Processing Experiments](docs/v0.1-thai-text-processing.md) · [Thai Language Analysis](docs/v0.1-thai-language-analysis.md) · [Conversation Quality](docs/v0.1-thai-conversation-quality.md) |
+| Session และ Name Memory | [Multi-turn Design](docs/v0.1-multi-turn-behavior-design.md) · [Name Memory Research](docs/v0.1-name-memory-research.md) · [Contract R2.1 และ Amendment R5.1](docs/v0.1-name-memory-contract.md) · [ร่าง R2 ที่เก็บเดิม](docs/v0.1-name-memory-contract-r2-draft.md) · [Name Memory Evaluation](docs/v0.1-name-memory-evaluation.md) |
+| PyBot และการพอร์ต | [PyBot Reference Mapping](docs/pybot-reference-and-design-rationale.md) · [Capability Gap Analysis](docs/pybot-capability-gap-analysis.md) · [Repository Architecture](docs/pybot-repository-architecture.md) · [Cross-platform Feasibility](docs/cross-platform-feasibility.md) |
+| หลักฐานประเมิน | [Development Evaluation Plan](docs/v0.1-development-evaluation-plan.md) · [Engine Integration Report](reports/engine-integration-v0.1.md) · [TASK-012 Development Evaluation](reports/v0.1-development-evaluation.md) |
 
 ## 7. Roadmap ตาม Branch (Adaptive Roadmap)
 
-แผนด้านล่างเป็นทิศทางเบื้องต้น ไม่ใช่รายการงานที่ล็อกไว้; ทบทวนก่อนเริ่มแต่ละ Branch ตามผลการศึกษาและการทดสอบ
+[Development Progress](#development-progress) เก็บ Branch ที่เริ่มจริง ส่วนข้อเสนอด้านล่างรอ Owner กำหนดขอบเขต ชื่อ และลำดับตามผลวิจัยและทรัพยากร ตัวอย่างการปรับแผนที่เกิดขึ้นแล้วคือแทรก CI ก่อน Baseline (D-011) ตรึงสัญญาพฤติกรรมก่อนเริ่ม Runtime (D-032/D-041) และนำ Name Memory ขั้นแรกเข้ามาใน V0.1 หลังศึกษาช่องว่างจาก PyBot จากเดิมที่ D-007 เสนอไว้ใน V0.5 [แผนเดิมและเหตุผล](#10-decision-log) · [หลักฐาน TASK-017](#h-070--featv01-session-memory--task-018-r1)
 
-เดิมหลัง Project Foundation มีแผนเข้าสู่ `test/v0.1-baseline` ตาม H-006 ต่อมาเจ้าของโครงการเสนอเพิ่ม GitHub Actions CI เพื่อลดความผิดพลาดจากการตรวจด้วยมือ จึงแทรก `ci/github-actions` ก่อน Baseline ตาม D-011 ชื่อและลำดับของ Branch และ Task ในอนาคตยังปรับได้เมื่อเจ้าของโครงการอนุมัติและบันทึกเหตุผลไว้
+### ข้อเสนองานที่ยังไม่เริ่ม
 
-สถานะที่ใช้: `PLANNED`, `IN_PROGRESS`, `BLOCKED`, `FAILED`, `VERIFIED` (ผ่านเกณฑ์แต่ยังไม่ Merge), `READY_FOR_COMMIT` (ผ่านเกณฑ์สำหรับขั้นก่อน Commit และเอกสารพร้อมให้เจ้าของโครงการดำเนินการ), `NEEDS_REVISION` (พบประเด็นที่ต้องแก้ก่อนปิด Branch), `MERGED` (ยืนยัน Merge จริง) ส่วนงานก่อนมี Git ใช้ `PRE-REPO` ไม่สร้างประวัติย้อนหลังว่าเป็น Commit ที่เกิดขึ้นจริง
+เมื่อพัฒนาความสามารถใหม่ ให้ตรวจว่าผู้ใช้ที่ Clone Repository ใหม่ตั้งค่าและใช้งานได้ตาม README บนสภาพแวดล้อมที่ตั้งใจรองรับ ใช้หลักฐานการทดสอบจริงระบุสถานะของแต่ละแพลตฟอร์ม
 
-| ลำดับ | Branch | Milestone | สถานะ |
-| --- | --- | --- | --- |
-| 00 | `main` — เอกสารตั้งต้น | เริ่ม Repository | เจ้าของโครงการยืนยันแล้ว |
-| 01 | `chore/project-foundation` | โครงสร้างและข้อกำหนด (TASK-002) | MERGED |
-| 02 | `ci/github-actions` | GitHub Actions CI (TASK-003) | MERGED · Remote CI ผ่านตามที่เจ้าของโครงการยืนยัน |
-| 03 | `test/v0.1-baseline` | AI Behavior Specification & Baseline Evaluation (TASK-004) | MERGED · PR #4 · Remote CI ผ่านตามหลักฐานจากเจ้าของโครงการ |
-| 03a | `design/v0.1-behavioral-contract` | Behavioral Contract & Regression Engineering (TASK-005 Analysis Phase) | ANALYSIS_COMPLETE_PENDING_REVIEW |
-| 03b | `design/v0.1-behavioral-contract` | Thai Text Processing Research & Experiments (TASK-005-R1) | RESEARCH_COMPLETE_PENDING_REVIEW |
-| 03c | `design/v0.1-behavioral-contract` | Rule Architecture, Conflict Resolution & Response Contract (TASK-005-R2) | DESIGN_COMPLETE_PENDING_REVIEW |
-| 03d | `design/v0.1-behavioral-contract` | Regression Engineering & Behavioral Contract Validation (TASK-005-R3) | REGRESSION_SPEC_COMPLETE_PENDING_REVIEW |
-| 03e | `design/v0.1-behavioral-contract` | Final Contract & Quality Review (TASK-005-R4) | NEEDS_REVISION |
-| 03f | `design/v0.1-behavioral-contract` | Regression Validator Reliability & Contract Finalization (TASK-005-R5) | REVIEW_COMPLETE_PENDING_OWNER_APPROVAL |
-| 03g | `design/v0.1-behavioral-contract` | Contract Approval & Finalization (TASK-005-R6) | MERGED · PR #5 · หลักฐานใน H-030 |
-| 04a | `feat/v0.1-runtime-foundation` | AI Runtime Foundation (TASK-006 และ R1) | MERGED ตามที่เจ้าของโครงการแจ้ง · H-033 |
-| 04b | `feat/v0.1-rule-matching-guards` | Rule Matching & Context Guards (TASK-007) | MERGED · Remote CI ผ่านตามที่เจ้าของโครงการยืนยัน · H-035 |
-| 04c | `design/v0.1-candidate-resolver` | Candidate Resolver Design & Behavioral Analysis (TASK-008) | ANALYSIS_COMPLETE_PENDING_OWNER_REVIEW · H-036 |
-| 04d | `design/v0.1-candidate-resolver` | Candidate Resolver Design Decision Closure (TASK-008-R1) | DESIGN_REVISION_COMPLETE_PENDING_OWNER_REVIEW · H-037 |
-| 04e | `feat/v0.1-candidate-resolver` | Candidate Resolver Implementation (TASK-009) | READY_FOR_COMMIT · H-038 |
-| 04f | `feat/v0.1-response-selection` | Response Selection (TASK-010) | READY_FOR_COMMIT · H-039 |
-| 04g | `feat/v0.1-engine-integration` | Engine Integration V0.1 (TASK-011) | READY_FOR_COMMIT · H-040 |
-| 04h | `eval/v0.1-development-evaluation` | Development Evaluation & Error Analysis (TASK-012 Analysis) | ANALYSIS_PENDING_OWNER_REVIEW · H-041 |
-| 04i | `feat/v0.1-conversational-coverage` | Conversational Coverage Refinement (TASK-013) | MERGED ตามที่เจ้าของโครงการแจ้ง · H-051 |
-| 04j | `feat/v0.1-thai-language-analysis` | Thai Language Analysis, Behavioral Design & Implementation (TASK-014-R1–R4) | MERGED · Remote CI ผ่านตามที่เจ้าของโครงการยืนยัน · H-055 |
-| 04k | `feat/v0.1-thai-conversation-quality` | Thai Semantic Analysis, Conversation Quality & Pattern Implementation (TASK-015-R1–R4) | MERGED · Remote CI ผ่านตามที่เจ้าของโครงการยืนยัน · H-059 |
-| 04l | `feat/v0.1-interactive-terminal-chat` | Terminal Chat, Feedback, Cross-platform Feasibility และ Final Documentation Audit (TASK-016) | READY_FOR_OWNER_FINAL_GATE · H-064 |
-| 04 | `feat/v0.1-basic-chatbot` | AI Prototype V0.1 ตามแผนเดิม | PLANNED · รออนุมัติขอบเขตงานต่อ |
-| 05 | `feat/v0.2-intent-variants` | V0.2 | PLANNED |
-| 06 | `feat/v0.3-informal-thai` | V0.3 | PLANNED |
-| 07 | `feat/v0.4-negation-ambiguity` | V0.4 | PLANNED |
-| 08 | `feat/v0.5-session-memory` | V0.5 | PLANNED |
-| 09 | `feat/v0.6-multi-intent` | V0.6 | PLANNED |
-| 10 | `feat/v0.7-knowledge-base` | V0.7 | PLANNED |
-| 11 | `feat/v0.8-scam-risk-detection` | V0.8 | PLANNED |
-| 12 | `feat/v0.9-explanation-advice` | V0.9 | PLANNED |
-| 13 | `eval/v1.0-release-readiness` | V1.0 | PLANNED |
-| 14 | ยังไม่กำหนด | Application | รอเลือกขอบเขต |
+- [ ] **Context-aware Conversation และ Response Diversity** ศึกษาการตอบรับ ปฏิเสธ เล่าเรื่อง และถามต่อเนื่อง ทดลองอ้างบริบทแบบระบุชนิด แล้วกำหนดเกณฑ์วัดการตอบซ้ำและ Decision Evidence ก่อนขยาย State [ผลประเมิน Name Memory](docs/v0.1-name-memory-evaluation.md#ข้อเสนอด้าน-context-aware-conversation-และ-response-diversity)
+- [ ] **การต่อ Session Memory กับ Terminal Chat** ให้ผู้ใช้เริ่มจาก Clean Clone ติดตั้ง dependencies ตาม README และใช้ Name Memory ได้โดยไม่แก้ Source Code หรือพึ่งพา absolute path ที่ hardcode ไว้ แยก State ของแต่ละ Session และรองรับการเริ่มกับ Reset ตามสัญญา ออกแบบขั้นตอนสำหรับ macOS, Linux และ Windows แล้วระบุแพลตฟอร์มที่ยังไม่มีหลักฐานเป็น `NOT_TESTED` [Session lifecycle](docs/v0.1-name-memory-contract.md#atomic-transition-และ-lifecycle)
+- [ ] **การประเมินบทสนทนาและการพอร์ต** ดำเนิน Manual Review ของ TASK-012 และกำหนดเกณฑ์หลาย Turn ก่อนขยายพฤติกรรม ส่วน Native PoC และ Benchmark รอขอบเขตที่อนุมัติ [Evaluation Plan](docs/v0.1-development-evaluation-plan.md) · [Cross-platform Feasibility](docs/cross-platform-feasibility.md)
+- [ ] **Scam Detection และแอปพลิเคชัน** พิจารณาเมื่อพื้นฐานบทสนทนา ภาษาไทย การอธิบายผล และเกณฑ์ทดสอบพร้อมตามที่ Owner อนุมัติ [Conversation Readiness](docs/v0.1-thai-conversation-quality.md#conversation-readiness-ก่อนพิจารณา-scam-detection)
 
-### 00 — `main` / เอกสารตั้งต้น
+ศึกษาคำอ้างถึงและคณิตศาสตร์เชิงบริบทตามกรณีที่จำเป็น โดยตรวจตัวอ้างอิง เจตนา จำนวน หน่วย ขอบเขต และความกำกวมก่อนใช้ตัวดำเนินการที่อนุญาต ห้ามใช้ `eval()` กับข้อความผู้ใช้ [ข้อจำกัดและข้อเสนอจาก TASK-017](docs/pybot-capability-gap-analysis.md#7-mathematical-reasoning-analysis) · [เกณฑ์พฤติกรรมหลาย Turn](docs/v0.1-multi-turn-behavior-design.md)
 
-**เป้าหมาย:** เริ่ม Repository อย่างโปร่งใสก่อนให้ Codex สร้างโค้ด
+### ชื่อ Milestone ที่เคยเสนอ
 
-- เจ้าของโครงการเลือกชื่อ `thai-anti-scam-ai` แล้ว; ทบทวนขอบเขต V0.1 และยืนยันสถานะ Remote/สิทธิ์การเข้าถึง GitHub ตามจริง
-- สร้าง Repository ด้วยตนเอง เก็บ README เริ่มต้นและ DESIGN.md ฉบับที่ตกลงแล้ว ไม่ Commit ความลับหรือ Held-out Data
-- ตรวจสถานะ Git, Initial Commit และ Remote ก่อนบันทึก DESIGN.md และ Push; ไม่สร้าง Repository หรือ Remote ซ้ำหากมีอยู่แล้ว
+ชื่อต่อไปนี้เก็บเพื่ออ้างแผนเดิม การอนุมัติและหลักฐานของแต่ละ Branch จริงอยู่ใน Development Progress ข้อเสนอ `feat/v0.1-basic-chatbot` และ Tag `v0.1.0` เป็นส่วนของแผนต้นแบบก่อนแยกงานเป็น TASK-006 เป็นต้นมา
 
-**เกณฑ์ผ่าน:** เจ้าของโครงการยืนยัน Repository, Branch `main`, Commit เริ่มต้น และผล Push จริง; ไม่อ้างว่า AI สร้างเสร็จ
+| ชื่อ Branch ที่เสนอ | Tag ที่เสนอ | ขอบเขตและเกณฑ์เดิม |
+| --- | --- | --- |
+| `feat/v0.2-intent-variants` | `v0.2.0` | รูปคำหลายแบบต่อ Intent ตรวจ Priority, False Matches และ Regression พร้อมรายงาน Intent Accuracy และ Error Analysis |
+| `feat/v0.3-informal-thai` | `v0.3.0` | ภาษาพูด คำย่อ คำลงท้าย คำผิด และ Unicode ที่เลือก รักษาข้อความต้นฉบับและทดสอบรูปที่รองรับ |
+| `feat/v0.4-negation-ambiguity` | `v0.4.0` | ทดสอบคู่ยืนยัน ปฏิเสธ และคำอ้าง จัดลำดับกฎและถามเพิ่มเมื่อกำกวม |
+| `feat/v0.5-session-memory` | `v0.5.0` | Multi-turn Tests ของ Intent, Slot, State, Reset และ Session Isolation เก็บข้อมูลใน RAM ตามสัญญา |
+| `feat/v0.6-multi-intent` | `v0.6.0` | ตรวจทั้งกรณีที่แยกเจตนาได้และกรณีที่ต้องคงข้อความร่วมกัน รักษาบริบทและคำปฏิเสธ |
+| `feat/v0.7-knowledge-base` | `v0.7.0` | ตกลง Taxonomy กับอาจารย์ เก็บแหล่งที่มา วันที่ตรวจ ID สัญญาณและข้อจำกัด ทดสอบ Retrieval และ Fallback เพิ่ม Index เมื่อมีผลวัดรองรับ |
+| `feat/v0.8-scam-risk-detection` | `v0.8.0` | ตรึง Label ก่อนเขียนกฎ แยก Signal Extraction จาก Risk Assessment ตรวจข้อความปกติ เสี่ยง กำกวม ปฏิเสธ และข้อมูลไม่พอ รายงาน Precision, Recall, F1, FPR/FNR และ Abstention |
+| `feat/v0.9-explanation-advice` | `v0.9.0` | เชื่อมกฎที่ทำงานจริงกับคำอธิบายและคำแนะนำจากแหล่งทางการ ทดสอบ Risk, Reason และ Advice รวมกรณีหลักฐานไม่พอ |
+| `eval/v1.0-release-readiness` | `v1.0.0` | ตกลงเกณฑ์ ตรึง Engine และ Dataset ให้ Owner ประเมิน Held-out และรายงาน Metrics, เวลา, RAM และข้อจำกัด หากไม่ผ่านให้กลับไปพัฒนาด้วย Development Data และกำหนดชุดประเมินอิสระใหม่ |
+| Application ยังไม่เลือก Branch | | หารือ Text Detection, OCR, Speech-to-Text หรือ AI Assistant หลัง Engine ผ่านเกณฑ์ ศึกษาสิทธิ์ของ OS โดยเฉพาะเสียงระหว่างโทร ความเป็นส่วนตัวและการทดลองกับมนุษย์ |
 
-### 01 — `chore/project-foundation`
-
-**เป้าหมาย:** เตรียมสภาพโครงการที่เล็กและตรวจสอบได้
-
-- สร้าง `AGENTS.md` ระบุข้อห้าม Git, ขอบเขต, การรายงานผล และข้อกำหนด Dataset
-- ปรับ README, `.gitignore`, เก็บกรณีศึกษา PyBot และจัดโครงสร้าง Package เท่าที่จำเป็น
-- ตรวจ Python และแนวทาง Virtual Environment; สร้างเมื่อจำเป็นเท่านั้น ไม่ติดตั้ง Dependency ภายนอก
-
-**เกณฑ์ผ่าน:** เอกสารตรงข้อตกลง ไม่มีโค้ด Scam Detection หรือ Dependency เกิน Scope ไม่มีไฟล์ส่วนตัว และผู้ใช้ตรวจรายการไฟล์ก่อน Commit
-
-### 02 — `ci/github-actions` / TASK-003 GitHub Actions CI
-
-**เป้าหมาย:** เพิ่มการตรวจ Syntax และชุดทดสอบอัตโนมัติก่อนเริ่มพัฒนา AI Engine ตามข้อเสนอของเจ้าของโครงการ
-
-**เกณฑ์ผ่าน:** Workflow ใช้ Official Actions แบบ Pin Full SHA และสิทธิ์อ่านเท่านั้น ชุดทดสอบ Local ผ่าน และเจ้าของโครงการยืนยันการรันบน GitHub Actions หลัง Push รายละเอียดอยู่ในข้อ 6.3 และ H-008 ถึง H-010
-
-### 03 — `test/v0.1-baseline` / TASK-004 AI Behavior Specification & Baseline Evaluation
-
-**เป้าหมาย:** กำหนดสัญญาพฤติกรรมก่อนเขียนกฎเพื่อป้องกันการปรับข้อสอบตามคำตอบ
-
-- ระบุ Taxonomy แปดประเภทและ Proposed Input/Output Contract พร้อม Expected Behavior ใน Test Specification
-- สร้าง Development Dataset สมมติพร้อม Case ID และประเมิน Always-UNKNOWN ใน Evaluation Script แยกจาก AI Runtime
-- ทดสอบ Dataset และสูตรคำนวณด้วย `unittest` เก็บ Behavior Specification ไว้สร้าง Behavioral Regression Tests เมื่อมี Engine ใน TASK-005
-
-**เกณฑ์ผ่าน:** Dataset ผ่าน Validation ผล Reference Baseline รันซ้ำได้ สูตรคำนวณผ่าน Test ที่ทราบคำตอบ และ Local Suite ผ่านโดยไม่ Skip เพื่อปกปิดข้อผิดพลาด
-
-#### TASK-004-R3 — README Project Homepage & Visual Documentation
-
-ปรับ Project Homepage และ Project Overview ให้เห็น Current Capabilities และ Planned Capabilities ชัดเจน เพิ่ม AI System Architecture Diagram, Development and CI Workflow, Iterative Rule Refinement Workflow, Getting Started, Testing and Evaluation Guide, Repository Structure, Documentation Index และ Development Roadmap
-
-ใช้ Mermaid ที่แก้ไขต่อได้ แยก Current Implementation จาก Planned Architecture และจัดทำแผนภาพของโครงการเองโดยไม่คัดลอกจาก PyBot งานเอกสารผ่านการตรวจในเครื่องและอยู่ในสถานะ `READY_FOR_COMMIT` ตาม H-014 ส่วน Remote CI ยังรอหลักฐานของ Branch นี้
-
-### 03a — `design/v0.1-behavioral-contract` / TASK-005 Analysis Phase
-
-เจ้าของโครงการกำหนดให้แทรกการวิเคราะห์สัญญาพฤติกรรมก่อน Prototype เพื่อระบุขอบเขต Intent, ตรวจตัวอย่างพัฒนา, แยกนโยบาย Input/Output และออกแบบ Regression ที่ตรวจย้อนกลับได้ ขอบเขตนี้ใช้การตรวจเอกสารและการสังเกต Python String Operations ในหน่วยความจำ ผลทดลอง TASK-005-R1 บันทึกใน H-024 ข้อเสนอทางเทคนิคและเกณฑ์ Implementation รอทบทวน [Behavioral Contract Analysis V0.1](docs/v0.1-behavioral-contract-analysis.md)
-
-### 04 — `feat/v0.1-basic-chatbot` / AI Prototype V0.1 ตามแผนเดิม
-
-เดิมเสนอให้ใช้ TASK-005 สำหรับ Prototype ต่อมาแยกงานออกแบบและตรวจ Contract ไว้ใน TASK-005 ถึง R6 ก่อนวางแผน Prototype ใน TASK-006
-
-เจ้าของโครงการกำหนด TASK-006 ให้ทำ Input Validation, Normalization และ Result Contract บน `feat/v0.1-runtime-foundation` ตาม D-041 ผลอยู่ใน H-031 งาน Prototype ที่เหลือใช้แผนทดสอบตามลำดับ Dependency [Test Integration Plan](docs/v0.1-regression-spec.md#test-integration-plan)
-
-TASK-007 ส่งมอบ Candidate Collection แล้ว TASK-008 วิเคราะห์ขั้นตัดสินจาก Candidate เหล่านั้นก่อนลงมือเขียน Resolver งานถัดไปที่เสนอคืออนุมัติสัญญาระหว่าง Collection กับ Resolver แล้วจึงกำหนด Branch และเกณฑ์ Test-first สำหรับการ Implementation งาน Response Selection และ Engine Integration ยัง Pending ตามลำดับ Dependency เดิม [Candidate Resolver Analysis](docs/v0.1-candidate-resolver-analysis.md)
-
-หลัง Review TASK-008 เจ้าของโครงการอนุมัติ D1–D4 ใน TASK-008-R1 รายละเอียดสเปกพร้อมให้ตรวจทาน ขั้นที่เสนอถัดไปคือ Rule Registry, การผลิต Role Evidence และ Resolver แบบ Test-first ส่วนจุดประกอบ Input Routing กับ Response Selection รอกำหนดขอบเขตตามลำดับ Dependency [Candidate Resolver Design Specification](docs/v0.1-candidate-resolver-analysis.md)
-
-TASK-009 ส่งมอบ Registry, Role Evidence, Resolver และ Input Routing ถึง Decision Record ขั้นที่เสนอถัดไปคือ Response Selection จาก Template ที่อนุมัติใน R6 แล้วประกอบและตรวจ public Result ตามแผนเดิม ผลตรวจอยู่ใน H-038
-
-TASK-010 ส่งมอบ `select_response()` สำหรับสร้าง public Result จาก Decision Record และ Template R6 งานถัดไปที่เสนอคือ Engine Integration ตามลำดับเดิมเพื่อทดสอบผลและข้อผิดพลาดผ่านจุดเข้าเดียว ผลตรวจอยู่ใน H-039
-
-TASK-011 ส่งมอบ `process_text()` และทดสอบ Engine ตาม §5.4 ขั้นที่เสนอถัดไปคือประเมิน Engine ด้วย Development Set และ Evaluator เดิมหลังเจ้าของโครงการอนุมัติ โดยคง Independent Evaluation ตามลำดับที่ตกลง [Engine Regression Report](reports/engine-integration-v0.1.md)
-
-**เป้าหมาย:** สร้าง Rule-based Chatbot ภาษาไทยตัวแรกที่รันจริง
-
-- Implement Normalization, Intent Matching, ลำดับกฎ, Response Template, Unknown Fallback และ CLI
-- ทดสอบ Intent/Response, ข้อความว่าง, การเรียกซ้ำ และการปิด CLI
-- รัน Automated Test และบันทึก Benchmark แรกบนเครื่องจริง
-
-**เกณฑ์ผ่าน:** ผ่านชุด Functional Tests ที่ตกลงไว้ทั้งหมด มีผล Test/Benchmark จริง CLI และ Engine แยกกัน ไม่มี Runtime LLM หรือ Dependency ภายนอก; เสนอ Tag `v0.1.0` หลัง Merge และยืนยันผล
-
-### 05 — `feat/v0.2-intent-variants`
-
-**เป้าหมาย:** รองรับประโยคที่มีเจตนาเดิมแต่ใช้รูปคำต่างกัน
-
-- สร้างชุดประโยคหลายรูปสำหรับ Intent เดิม พร้อมข้อความคล้ายกันแต่คนละเจตนา
-- เพิ่ม Pattern และกฎที่สื่อความหมายทั่วไป แทนการจำข้อสอบทีละประโยค
-- ตรวจ Priority และ False Matches
-
-**เกณฑ์ผ่าน:** ผ่าน Acceptance Cases ใหม่และ Regression V0.1; รายงาน Intent Accuracy และ Error Analysis บนชุดที่ระบุชัดเจน; เสนอ Tag `v0.2.0`
-
-### 06 — `feat/v0.3-informal-thai`
-
-**เป้าหมาย:** รองรับภาษาไทยไม่เป็นทางการในขอบเขตที่กำหนด
-
-- ทดสอบคำย่อ คำลงท้าย ภาษาพูด คำสะกดผิดที่เลือก การเว้นวรรคและ Unicode
-- รักษาข้อความต้นฉบับและหลีกเลี่ยงการ Normalize จนเปลี่ยนความหมาย
-
-**เกณฑ์ผ่าน:** ผ่านชุดกรณีภาษาไม่เป็นทางการที่ตกลงไว้และ Regression เดิม รายงานกรณีที่ยังไม่รองรับ; เสนอ Tag `v0.3.0`
-
-### 07 — `feat/v0.4-negation-ambiguity`
-
-**เป้าหมาย:** แยกการยืนยัน การปฏิเสธ และข้อความกำกวม
-
-- ทดสอบคู่ประโยคที่ต่างกันด้วยคำปฏิเสธและบริบท รวมข้อความยกตัวอย่างคำพูด
-- ออกแบบลำดับกฎขัดแย้งและ Fallback ที่ถามเพิ่มเมื่อข้อมูลไม่พอ
-
-**เกณฑ์ผ่าน:** ผ่านชุด Negation/Ambiguity ที่กำหนดและ Regression เดิม ไม่ตัดสินเกินข้อมูล; เสนอ Tag `v0.4.0`
-
-### 08 — `feat/v0.5-session-memory`
-
-**เป้าหมาย:** ทำให้ AI ใช้ข้อมูลบทสนทนาต่อเนื่องได้ภายใน Session
-
-- เพิ่ม Session State, Slot Extraction (เช่น ชื่อสมมติ), การเรียกคืนข้อมูล การแก้ไข และ Reset
-- ทดสอบแนะนำตัว ถามชื่อ เปลี่ยนชื่อ ปฏิเสธชื่อ ข้อความไม่ชัดเจน และแยก Session
-- ไม่เก็บข้อมูลข้าม Session หรือเขียนข้อมูลส่วนตัวลง Disk โดยอัตโนมัติ
-
-**เกณฑ์ผ่าน:** ผ่าน Multi-turn Tests ทั้ง Intent, Slot, State และ Reset; Regression เดิมผ่าน; เสนอ Tag `v0.5.0`
-
-### 09 — `feat/v0.6-multi-intent`
-
-**เป้าหมาย:** รองรับหลายเจตนาในข้อความเดียวภายในขอบเขตที่ระบุ
-
-- แยกส่วนข้อความเมื่อมีหลักฐานเพียงพอ รักษาคำปฏิเสธและบริบท
-- กำหนดลำดับคำตอบและการจัดการ Conflict ไม่เดาความหมายเกินหลักฐาน
-
-**เกณฑ์ผ่าน:** ผ่านชุดหลายเจตนาและกรณีที่ไม่ควรแยกข้อความพร้อม Regression; เสนอ Tag `v0.6.0`
-
-### 10 — `feat/v0.7-knowledge-base`
-
-**เป้าหมาย:** เพิ่มฐานความรู้ด้านการป้องกันภัยที่ตรวจสอบที่มาได้
-
-- กำหนด Taxonomy ของภัยร่วมกับอาจารย์ก่อนสร้างกฎตรวจจับ; รองรับหมวดซ้อนกันตามความจำเป็น
-- ศึกษาแหล่งทางการและบันทึก Source URL, วันที่ตรวจสอบ, Rule/Knowledge ID, สัญญาณที่สังเกตได้, ข้อจำกัดและคำแนะนำ
-- พัฒนาการค้นคืน Entry แบบเรียบง่ายและ Unknown Fallback; เพิ่ม Index เมื่อมีผลวัดว่าจำเป็น
-
-**เกณฑ์ผ่าน:** ทุก Entry ที่ใช้มีแหล่งอ้างอิงและตรวจสอบได้ ผ่าน Knowledge Retrieval Tests และ Regression; เสนอ Tag `v0.7.0`
-
-แหล่งตั้งต้นที่ต้องตรวจใหม่ก่อนอ้างเป็นข้อเท็จจริง: [ธปท.](https://www.bot.or.th/), [ETDA](https://www.etda.or.th/), [ศูนย์ต่อต้านข่าวปลอม](https://www.antifakenewscenter.com/), [NIST Phish Scale](https://csrc.nist.gov/pubs/tn/2276/final)
-
-### 11 — `feat/v0.8-scam-risk-detection`
-
-**เป้าหมาย:** ตรวจจับสัญญาณเสี่ยงจากข้อความโดยไม่กล่าวหาบุคคล
-
-- กำหนดประเภทภัยที่รองรับและ Expected Labels ก่อนทำกฎ
-- แยก Risk Signal Extraction จาก Risk Assessment; เก็บ Rule ID และหลักฐานข้อความอย่างเหมาะสม
-- รองรับข้อความปกติ เสี่ยง กำกวม ปฏิเสธ และข้อมูลไม่พอ ใช้ข้อมูลสมมติหรือได้รับอนุญาตเท่านั้น
-
-**เกณฑ์ผ่าน:** ผ่าน Functional/Safety Tests ที่กำหนดและ Regression; รายงาน Precision, Recall, F1, False Positive/Negative และ Abstention ตามชุดที่ระบุ ไม่อ้างคะแนนเป็นความน่าจะเป็น; เสนอ Tag `v0.8.0`
-
-### 12 — `feat/v0.9-explanation-advice`
-
-**เป้าหมาย:** อธิบายผลและแนะนำวิธีป้องกันที่ปลอดภัย
-
-- สร้าง Explanation จากกฎที่ทำงานจริง พร้อมหลักฐานที่จำเป็นและข้อจำกัด
-- เชื่อมคำแนะนำกับแหล่งทางการและแยกช่องทางตรวจสอบจากข้อมูลติดต่อที่น่าสงสัย
-- ทดสอบความสอดคล้องระหว่าง Risk, Reason, Advice และกรณีหลักฐานไม่พอ
-
-**เกณฑ์ผ่าน:** คำอธิบายตรวจย้อนกลับได้ทุกกรณีที่ทดสอบ ไม่มีการยืนยันความผิดโดยไม่มีหลักฐาน และผ่าน Regression/Safety Tests; เสนอ Tag `v0.9.0`
-
-### 13 — `eval/v1.0-release-readiness`
-
-**เป้าหมาย:** ประเมิน AI อย่างเป็นอิสระก่อนพิจารณานำไปใช้งานจริง
-
-- กำหนดเกณฑ์เชิงตัวเลข จำนวนตัวอย่าง และวิธีประเมินร่วมกับอาจารย์ก่อนเปิด Held-out Set
-- Freeze เวอร์ชัน Engine และ Dataset; เจ้าของโครงการรัน Held-out Evaluation ในพื้นที่ที่ Codex ไม่สามารถอ่านได้
-- รายงาน Accuracy, Precision, Recall, F1, FPR, FNR, Abstention, Context/Negation Accuracy, เวลา และ RAM ตามขอบเขต พร้อมความผิดพลาดและข้อจำกัด
-- หากไม่ผ่าน ห้ามปรับกฎจากคำตอบใน Held-out เดิมแล้วอ้างผลเดิมเป็นการประเมินอิสระ ให้กลับไปปรับด้วย Development Data และกำหนดชุดประเมินอิสระใหม่ตามแผน
-
-**เกณฑ์ผ่าน:** ผ่านเกณฑ์ที่ตกลงไว้จริง มีหลักฐานทำซ้ำได้และตรวจ Safety/Privacy แล้ว จึงเสนอ Tag `v1.0.0`; หากไม่ผ่านคงสถานะยังไม่พร้อม
-
-### 14 — Application (ยังไม่เลือก Branch)
-
-หลังผ่านเกณฑ์ AI Engine จึงหารืออาจารย์ว่าจะเลือก Text Detection, OCR จากภาพ, Speech-to-Text จากเสียงที่ได้รับอนุญาต, AI Assistant หรือรูปแบบอื่น การตรวจเสียงระหว่างโทรจริงมีข้อจำกัดสิทธิ์ของระบบปฏิบัติการ ไม่ถือว่าเป็น Requirement ที่อนุมัติแล้ว ต้องพิจารณาเครื่องมือแปลงข้อมูล ความเป็นส่วนตัว และการทดลองกับมนุษย์ก่อนเลือกแพลตฟอร์มและ Branch เพิ่มเติม
-
-### หัวข้อศึกษาหลัง TASK-016 (Proposed)
-
-Owner สนใจความสามารถของ PyBot เพิ่มเติมหลังทดลอง Conversation Memory และ Contextual Arithmetic ให้เริ่มจาก **PyBot Capability Gap Analysis** ใน TASK ถัดไปที่ได้รับอนุมัติ กลับไปตรวจรายงาน TASK-001 และแหล่งอ้างอิงจริง แยกสิ่งที่ยืนยันจากการทดลองหรือ source ออกจากข้อสันนิษฐาน แล้วใช้ผลกำหนดเกณฑ์สำหรับโครงการโดยไม่คัดลอก Implementation [TASK-001](#4-กรณีศึกษา-pybot-phase-2--task-001) · [PyBot Reference Mapping](docs/pybot-reference-and-design-rationale.md)
-
-| หัวข้อ | สิ่งที่ต้องศึกษา |
-| --- | --- |
-| Thai Natural Language Understanding และ Entity Extraction | ตรวจขอบเขตวลี ภาษาพูด การละประธาน จำนวน หน่วย และการอ้างถึงคำนาม พร้อมเก็บช่วงข้อความและกรณีคลุมเครือ |
-| Session Memory และ Conversation State | ให้ความสำคัญกับหน่วยความจำแบบ in-memory ของแต่ละ Session กำหนดการเริ่ม Session ใหม่ การ Reset และข้อมูลที่เข้าถึงได้ตามสัญญา แยก State แต่ละ Session และแยก Feedback History ไว้ที่ CLI พิจารณาคง `process_text()` แบบ stateless กับ Session API แยกเป็นข้อเสนอที่รอทบทวน |
-| Context และ Reference Resolution / Multi-turn Conversation | ศึกษาว่าคำอ้าง เช่น “เรื่องแรก” หรือ “ชิ้นเดิม” มีตัวอ้างอิงเมื่อใด กำหนดเกณฑ์การถามย้ำเมื่อหลักฐานไม่พอและตรวจการเปลี่ยนหัวข้อระหว่างรอบ |
-| Rule-based Mathematical Reasoning | แยกการเข้าใจคำถาม การดึงจำนวนและหน่วย การระบุสิ่งที่อ้างถึงจากบริบท และการคำนวณด้วยตัวดำเนินการที่อนุญาต ห้ามใช้ `eval()` กับข้อความผู้ใช้ ต้องตรวจหน่วย ขอบเขต และความกำกวมก่อนคำนวณ |
-| Knowledge Base และ Domain-specific Modules | ประเมินแหล่งข้อมูลที่ตรวจย้อนกลับได้ ขอบเขตของแต่ละโดเมน และวิธีกำกับความไม่แน่นอน |
-| Multi-turn Evaluation | กำหนดผลคาดหวังต่อ Turn/Session ก่อนพัฒนา ตรวจการอ้างอิง การถามกลับ การเริ่มใหม่หรือ Reset และการไม่ปะปนระหว่าง Session แยกกรณีพัฒนาจากชุดประเมินอิสระ |
-| Scam Detection | พิจารณาเมื่อมีหลักฐานว่าพื้นฐานภาษาไทย บริบท การอธิบายผล และเกณฑ์ประเมินพร้อมตามที่ Owner อนุมัติ |
-
-ลำดับ ขอบเขต และ Milestone ปรับได้ตามหลักฐานและทรัพยากร โดยให้ Owner อนุมัติก่อนเริ่มแต่ละงาน
-
-### Context-aware Conversation และ Response Diversity
-
-หลัง Owner ตรวจผล Name Memory ให้ศึกษาเกณฑ์แยก affirmation, negation, acknowledgement, การเล่าเรื่อง และคำถามอ้างบริบท รวมตัวเลือกคำตอบตามความหมายและบริบทที่ระบุชนิดไว้ กำหนดเกณฑ์ลดซ้ำ ตรวจ Decision Evidence และรักษาผลที่ทำซ้ำได้ก่อนเสนอแก้สัญญาหรือขยาย State [หลักฐานและแนวทางต่อยอด](docs/v0.1-name-memory-evaluation.md#ข้อเสนอด้าน-context-aware-conversation-และ-response-diversity)
+แหล่งตั้งต้นสำหรับฐานความรู้ที่ต้องตรวจใหม่ก่อนใช้ [ธปท.](https://www.bot.or.th/) · [ETDA](https://www.etda.or.th/) · [ศูนย์ต่อต้านข่าวปลอม](https://www.antifakenewscenter.com/) · [NIST Phish Scale](https://csrc.nist.gov/pubs/tn/2276/final)
 
 ## 8. Dataset, Benchmark และการทดลอง
 
@@ -1421,116 +1170,42 @@ Owner สนใจความสามารถของ PyBot เพิ่ม�
 - Closing Gate `python3 -B -` (Exit `0`) ตรวจ syntax 47/47, Markdown 23 ไฟล์และลิงก์ภายใน 467 จุด. SHA-256 ของ Datasets คุ้มครอง 6/6 ตรงเดิม Development Set มี 32 ID ไม่ซ้ำ 8 Intent ประเภทละ 4. เนื้อหา R2.1 ก่อน amendment และผล R5 ก่อนตรวจซ้ำตรงทุกไบต์
 - แก้ `thai_ai/session.py`, `tests/test_session_name.py`, `docs/v0.1-name-memory-contract.md`, `docs/v0.1-name-memory-evaluation.md`, `README.md` และ `DESIGN.md`. งานถัดไป Owner รัน Full Suite ใน Checkout และทบทวนขอบเขต Context-aware Conversation ก่อนเริ่มงานถัดไป
 
+### H-077 — `docs/markdown-cleanup` / TASK-019-R1
+
+- 2026-12-01 · `DOCUMENTATION_CLEANUP_READY_FOR_OWNER_REVIEW`
+- **จัดระเบียบเอกสาร** ปรับจาก DESIGN.md ฉบับ 0.2 โดยรวมรายการ Branch และสถานะไว้ต้นเอกสาร ใช้ชื่อจริงตามหลักฐาน Owner แยกข้อเสนอ Roadmap และเก็บผลเดิมใน History ย้ายรายละเอียดที่ซ้ำไปยังเอกสารต้นทาง และระบุรอบอ้างอิงของงานวิจัยและสัญญา
+- **ชุดส่งตรวจ 8 ไฟล์** ได้แก่ `AGENTS.md`, `DESIGN.md`, `README.md`, `docs/cross-platform-feasibility.md`, `docs/pybot-capability-gap-analysis.md`, `docs/pybot-reference-and-design-rationale.md`, `docs/v0.1-development-evaluation-plan.md` และ `docs/v0.1-name-memory-contract.md`
+- **ตรวจเอกสาร** `python3 -B -` Exit `0` ตรวจ Markdown แบบ static 23 ไฟล์ จำนวนบรรทัด 6,689 → 6,357 ตรวจลิงก์ภายในและ anchors 506 จุด, UTF-8, fences, inline code, ตาราง และ trailing whitespace พบ U+200D ที่ใช้ประกอบ emoji ในหลักฐานการทดลอง 3 ตำแหน่ง ตรวจตัวอย่าง Python ใน README ผ่าน 2/2 และ `bash -n` ผ่าน 3/3 ส่วน PowerShell ตรวจจากเอกสารและ source
+- **ตรวจความครบถ้วน** SHA-256 ของไฟล์นอก Markdown 65 ไฟล์และ Markdown ที่คงเดิม 15 ไฟล์ตรงก่อนแก้ รวมร่าง Name Memory R2, Regression Specification ที่ตรึง SHA-256, Markdown ที่เทสต์อ่าน และรายงานทั้งสองฉบับ ประวัติ D-001–D-051 และ H-001–H-076 ตรงทุกไบต์ สัญญา R2.1 และ Amendment R5.1 ตรงเดิมเมื่อแยกหมายเหตุสถานะใหม่ออก Datasets 6/6 ตรงเดิมและผ่าน strict JSON ตัวประเมินมี pinned inputs ตรง 6/6 รอบแรกตัวนับรวมไฟล์ metadata ของ macOS กับ Dataset จึงได้ Exit `1` รอบถัดไปนับเฉพาะ JSON แล้วผ่าน
+- **Targeted tests** `python3 -B -m unittest -q tests.test_foundation tests.test_dataset tests.test_regression_spec tests.test_session_foundation tests.test_session_name` ได้ `Ran 70 tests`, `OK` ใน 0.162 วินาที Exit `0` (Pass 70, Failure 0, Error 0, Skip 0)
+- **ขอบเขตการตรวจ** การค้นหารายชื่อรอบแรกใช้ค่าเริ่มต้นของ `rg` ซึ่งอาจโหลดกฎ ignore ของ Git การสำรวจ SHA-256 และการตรวจส่งมอบตัด `.git/` ออกจากการเดินไฟล์และไม่มีการรันคำสั่ง Git การลอง parse ด้วย Ruby RDoc ใช้เวลานานและหยุดด้วย Exit `143` ผลตรวจเอกสารอ้างอิงตัวตรวจ static การตรวจลิงก์อยู่ใน Repository และการ render บน GitHub ยังไม่ได้ยืนยัน
+- **สถานะและงานถัดไป** TASK-019 รอ Owner Review และ Full Suite 229 tests ใน Checkout จริงก่อน Commit รวมถึงหลักฐาน Remote CI และ Merge หลังจากนั้น Manual Review ของ TASK-012 ยัง Pending 32/32 และ Terminal Chat บน Linux/Windows ยัง `NOT_TESTED` ข้อเสนองานถัดไปอยู่ใน §7
+
+#### TASK-018 — หลักฐานจาก Owner
+
+- **ก่อน Commit** การรันครั้งแรกพบ `Runtime source file list differs from HEAD` และได้ **9 failures / 2 errors** Owner ตรวจ staged inventory และ integrity สร้าง candidate commit object โดยคง Branch HEAD แล้วเปิด temporary detached worktree เพื่อตรวจ tree และรัน Full Suite ผ่าน **229/229 ใน 1.411 วินาที**
+- **ก่อน Push** หลังอนุมัติและ Commit จริง Owner ตรวจ committed tree ใน Checkout จริงและรัน Full Suite ผ่าน **229/229 ใน 1.067 วินาที** ตาม [Source Integrity Gate](AGENTS.md#source-integrity-ก่อน-commit-และ-push)
+- **Remote CI และ Merge** Owner ยืนยันว่าผ่านทั้งคู่ และระบุ TASK-018 commit `888dcd0ab944f1c60f72a2b0fe25a6931f8de28e` ข้อมูลนี้ใช้ปิดสถานะรอหลักฐานใน H-076
+
+### H-078 — `docs/markdown-cleanup` / TASK-019-R2
+
+- 2026-12-01 · `DOCUMENTATION_AND_INSTALLATION_GUIDE_READY_FOR_OWNER_FINAL_GATE`
+- แก้ `README.md` และ `DESIGN.md` เพิ่มทางติดตั้ง Python บน macOS, Windows และ Linux แยก CPython 3.14.8 ซึ่งเป็นรุ่นอ้างอิงออกจาก patch ที่ package manager จัดให้ และใช้ interpreter จาก `.venv` สำหรับ dependency และ Terminal Chat ตรวจวิธีติดตั้งจากแหล่งทางการในคู่มือ [ติดตั้ง Python](README.md#ติดตั้ง-python)
+- Owner รายงานว่าใช้งานได้บนอีกเครื่องหนึ่ง รายละเอียด OS, เวอร์ชัน Python และสภาพแวดล้อมยังรอข้อมูล Terminal Chat บน Linux และ Windows จึงยัง `NOT_TESTED` ส่วน Manual Review ของ TASK-012 ยัง Pending 32/32
+- **ผลตรวจ** `python3.14 -B -` Exit `0` ตรวจ Markdown 23 ไฟล์ ลิงก์ภายในและ anchors 509 จุด ตัวอย่าง Python 2/2 และ `bash -n` 5/5 ตรวจคำสั่ง PowerShell จากเอกสารทางการและข้อความใน README บน macOS arm64 ใช้ Python 3.14.8 ตรวจ `venv --help`, `pip check` ใน `.venv` และเปิดแชตผ่าน PTY ด้วย `./.venv/bin/python -B run_chat.py` กับ `./.venv/bin/python -B -m run_chat` ทั้งหมด Exit `0` ใช้ environment เดิมสำหรับการตรวจครั้งนี้
+- **Targeted tests** `python3.14 -B -m unittest -q tests.test_foundation tests.test_dataset tests.test_regression_spec tests.test_session_foundation tests.test_session_name` ได้ `Ran 70 tests` และ `OK` ใน 0.169 วินาที Exit `0` (Pass 70, Failure 0, Error 0, Skip 0)
+- **Integrity** SHA-256 ของไฟล์นอก Markdown 65 ไฟล์และ Markdown ที่ไม่ได้แก้ 21 ไฟล์ตรงเดิม รวมร่าง Name Memory R2 และ Regression Specification R6 ประวัติถึง H-077 ตรงทุกไบต์ สำรวจไฟล์โดยตัด `.git/` และไม่ใช้ Git ignore configuration ชุด Selective Staging สะสมยังเป็น 8 พาธใน H-077
+- **งานถัดไป** Owner ตรวจคู่มือและรัน `python3 -B -m scripts.run_tests` ใน Checkout จริงก่อน Commit เพื่อยืนยันชุดเต็ม 229 tests Remote CI และ Merge ของ TASK-019 รอหลักฐาน จากนั้นจึงพิจารณาเกณฑ์ Clean Clone สำหรับ Session Memory ใน Terminal Chat ตาม §7
+
 ### แบบบันทึกผล Branch (คัดลอกเมื่อเริ่มงาน ไม่ใช่ผลจริง)
 
 ```markdown
-### H-XXX — `<branch>` / `<task-id>`
-- วันที่เริ่ม / วันที่ตรวจล่าสุด:
-- สถานะ: PLANNED / IN_PROGRESS / BLOCKED / FAILED / VERIFIED / MERGED
-- เป้าหมายและเหตุผล:
-- ขอบเขตงาน / งานที่ไม่ทำ:
-- Acceptance Criteria ที่ตกลงไว้:
-- Prompt Version / Task ID:
-- ไฟล์ที่เปลี่ยน:
-- กฎหรือ Algorithm ที่เปลี่ยน / เหตุผล:
-- คำสั่งทดสอบจริง / Exit Status:
-- Dataset Version / จำนวนกรณี:
-- ผลจริงก่อนและหลัง / Pass / Fail / Skip:
-- ข้อผิดพลาด / สาเหตุ / สิ่งที่แก้:
-- ข้อจำกัด / งานที่ยังไม่ผ่าน:
-- หลักฐาน: ลิงก์รายงานหรือผล Terminal ที่ไม่มีข้อมูลส่วนตัว
-- ผู้ตรวจสอบ / ผลการตรวจ:
-- Git: Branch / Commit SHA / Push / PR / Merge / Tag (เจ้าของโครงการยืนยันเท่านั้น)
-- งานถัดไป / เหตุผล:
+### H-XXX — `<branch>` / <task-id>
+
+- วันที่และสถานะ
+- เป้าหมาย ขอบเขต เกณฑ์ ไฟล์ และเหตุผล
+- คำสั่ง สภาพแวดล้อม ผลจริง และหลักฐาน
+- ข้อผิดพลาด การแก้ไข และข้อจำกัด
+- ความพร้อมก่อน Commit/Push, Remote CI และ Merge ตามหลักฐาน Owner
+- งานถัดไปและเหตุผล
 ```
-
-## 12. รูปแบบสรุปท้ายคำตอบทุกครั้ง
-
-| หัวข้อ | รายการที่ต้องระบุ |
-| --- | --- |
-| Current Branch | ชื่อจริงที่ผู้ใช้ยืนยัน หรือ PRE-REPO หากยังไม่มี |
-| Current Task | งานที่กำลังทำ |
-| Objective | ทำเพื่ออะไร |
-| Result | ผลจริงที่มีหลักฐาน หรือยังไม่ทดสอบ |
-| Next Step | งานถัดไปเพียงขั้นที่เกี่ยวข้อง |
-| Reason | เหตุผลของงานถัดไป |
-| DESIGN.md | บันทึกอะไรแล้ว / ต้องอัปเดตอะไรต่อ |
-| Git Status | งาน Git ที่เจ้าของโครงการต้องทำ หรือยังไม่ต้องทำ |
-
-## 13. สถานะปัจจุบันและงานถัดไป
-
-- [x] อาจารย์เห็นชอบแนวคิดโครงการ
-- [x] ตรวจ Environment เบื้องต้น
-- [x] ได้รับรายงาน TASK-001 และสรุปผลการศึกษา PyBot
-- [x] จัดทำร่าง DESIGN.md และเสนอ Branch Roadmap
-- [x] เลือกชื่อ Repository `thai-anti-scam-ai` และยืนยัน Adaptive Roadmap
-- [x] เห็น Local Repository และ `main` จากภาพที่เจ้าของโครงการส่ง
-- [x] บันทึก Initial Commit, Initial Design Commit และสถานะ `main` กับ `origin/main` ตามหลักฐานจากเจ้าของโครงการ
-- [x] จัดทำข้อกำหนดพฤติกรรม V0.1 และเกณฑ์ทดสอบใน TASK-004
-- [x] ดำเนินงาน Project Foundation บน `chore/project-foundation` ตามชื่อ Branch ที่เจ้าของโครงการแจ้ง
-- [x] เจ้าของโครงการตรวจทานไฟล์และยืนยันผล Acceptance Criteria ด้านโครงสร้างและเอกสาร
-- [x] เจ้าของโครงการยืนยัน Commit และ Merge งาน Project Foundation ผ่าน Pull Request #1
-- [x] ตั้งค่า CI และตรวจ Local Tests สำหรับ TASK-003
-- [x] ตรวจ Local Verification ซ้ำและอัปเดตเอกสารก่อน Commit และ Push ใน TASK-003-R1
-- [x] เจ้าของโครงการยืนยันผล Remote CI และ Merge ของ CI Branch ผ่าน PR #2
-- [x] จัดทำ Development Dataset และบันทึก Reference Baseline ที่รันซ้ำได้
-- [x] ทบทวนคุณภาพ Baseline และรันซ้ำใน TASK-004-R1
-- [x] แก้ข้อค้นพบ HIGH ด้าน Validation ใน TASK-004-R2 และตรวจ Local Quality Gate ซ้ำ
-- [x] จัดทำ README Project Homepage และตรวจเอกสารใน TASK-004-R3
-- [x] จัดทำ PyBot Reference Mapping และเหตุผลด้านสถาปัตยกรรมใน TASK-004-R4
-- [x] ปรับ README ให้เน้นผลงาน วิธีใช้งาน และผลประเมินใน TASK-004-R5
-- [x] เพิ่ม Project Banner แบบ SVG และตรวจการแสดงผลในเครื่องใน TASK-004-R6
-- [x] เจ้าของโครงการยืนยัน Remote CI, Merge ของ `test/v0.1-baseline` และการแสดง Banner บน GitHub
-- [ ] หลักฐานเฉพาะการแสดงผล Mermaid บน GitHub
-- [x] จัดทำการวิเคราะห์ Behavioral Contract และ Regression Engineering ของ TASK-005
-- [x] ดำเนิน TASK-005-R1 Thai Text Processing Research & Experiments
-- [x] จัดทำ Rule Architecture, Conflict Resolution และ Response Contract ใน TASK-005-R2
-- [x] สร้างและตรวจ Regression Specification ใน TASK-005-R3
-- [x] ตรวจ Final Contract และบันทึกข้อค้นพบใน TASK-005-R4
-- [x] แก้ validator และตรวจหลักฐานตามขอบเขต TASK-005-R5
-- [x] บันทึก Contract และผลตรวจหลังเจ้าของโครงการอนุมัติใน TASK-005-R6
-- [x] เจ้าของโครงการยืนยัน PR #5 Merge เข้า `main`
-- [x] พัฒนา Runtime Foundation และรัน Behavioral Tests ใน TASK-006
-- [x] ตรวจ Local Quality Gate ของ Runtime Foundation ใน TASK-006-R1
-- [x] เจ้าของโครงการยืนยันว่า TASK-006 และ TASK-006-R1 Merge เข้า `main`
-- [x] พัฒนาและตรวจ Rule Matching, Context Guards และ Candidate Collection ใน TASK-007
-- [x] เจ้าของโครงการยืนยันผล GitHub Actions และ Pull Request Merge ของ TASK-007
-- [x] จัดทำ Candidate Resolver Analysis และ Traceability ใน TASK-008
-- [x] เจ้าของโครงการอนุมัติหลักการ D1–D4 และจัดทำสเปก TASK-008-R1
-- [x] เจ้าของโครงการกำหนดขอบเขต Implementation และพัฒนา Candidate Resolver ใน TASK-009
-- [x] พัฒนา Response Selection และตรวจ public Result ที่ขอบเขต Component ใน TASK-010
-- [x] ประกอบ Engine V0.1 และทดสอบผ่าน Public API ใน TASK-011
-- [x] จัดทำแผน Development Evaluation สำหรับ Owner Review ใน TASK-012
-- [x] ทดสอบและปรับความครอบคลุมบทสนทนาใน TASK-013
-- [x] จัดทำการวิเคราะห์ภาษาไทยและข้อเสนอพฤติกรรมใน TASK-014-R1
-- [x] จัดทำสเปกพฤติกรรมและ Acceptance Cases สำหรับ Owner Review ใน TASK-014-R2
-- [x] พัฒนาและตรวจ Thai Language Patterns ตาม Acceptance Cases ใน TASK-014-R3
-- [x] ตรวจคุณภาพ Thai Language Patterns ก่อน Commit ใน TASK-014-R4
-- [x] วิเคราะห์ความหมายภาษาไทยและจัดทำข้อเสนอคุณภาพบทสนทนาใน TASK-015-R1
-- [x] พัฒนาและตรวจกรอบความหมายที่อนุมัติใน TASK-015-R2
-- [x] ปรับถ้อยคำตอบและตรวจการโหลด Response Amendment ใน TASK-015-R3
-- [x] ตรวจผลทดลองสนทนาของเจ้าของโครงการและบันทึกทิศทาง Cross-platform ใน TASK-015-R4
-- [x] เจ้าของโครงการยืนยันการทดลอง Terminal Chat, Feedback Export และ FIGlet Slant บน macOS
-- [x] ตรวจ Documentation Consistency และ Integrity ใน TASK-016-R4
-- [x] Owner ยืนยัน Full Suite ก่อน Merge, Remote CI และ Merge ของ TASK-016 ตาม H-065
-- [x] จัดทำ PyBot Capability Gap Analysis และข้อเสนอ Thai NLU กับ Session สำหรับ Owner Review
-- [x] จัดทำ Thai Multi-turn Behavioral Design สำหรับ Owner Review
-- [x] จัดทำ Session Behavioral Contract สำหรับ Final Review
-- [x] จัดทำ PyBot Repository Architecture Audit และ Continuous Reference Research Policy
-- [x] ปรับ Banner ให้ใช้สีเริ่มต้นของ Theme และตรวจผ่าน macOS PTY
-- [x] Owner ยืนยัน Full Suite ก่อน Merge, Remote CI และ Merge ของ TASK-017 ตาม H-070
-- [x] จัดทำ PyBot Comparative Research และข้อเสนอ Thai Name Memory สำหรับ Owner Review
-- [x] จัดทำร่าง Behavioral และ Session API Contract สำหรับ Owner Approval
-- [x] ปรับ Name Memory Contract ตามผลตรวจ R1/R2 และตรวจ Expected Results ใน R2.1
-- [x] พัฒนาและตรวจ Session State Foundation แบบ Test-first พร้อมระบุนโยบาย Natural Thai AI
-- [x] เพิ่ม Name Memory API และตรวจ Mandatory Cases กับ Caller lifecycle จากผลจริง
-- [x] ประเมิน Name Memory บนตัวอย่างภาษาไทยเพิ่มเติมและบทสนทนาหลาย Session
-- [x] ปรับขอบเขตชื่อและเพิ่มคำตอบแบบ read-only ตาม Amendment R5.1
-- [ ] พัฒนาและวัดผล AI ทีละ Milestone
-
-- **Current Branch** `feat/v0.1-session-memory` ตามที่เจ้าของโครงการแจ้ง
-- **Current Task** TASK-018-R5.1 — Name Memory Accuracy & Natural Conversation Refinement
-- **Status** `NAME_MEMORY_REFINED_READY_FOR_OWNER_FINAL_GATE`
-- **Next Step** Owner รัน Full Suite ใน Checkout จริงและทบทวนผลก่อนยืนยัน Merge
-- **Reason** Amendment tests และ regression แบบไม่เรียก Git ผ่านแล้ว ผล Full Suite และ Merge ยังรอหลักฐาน
-- **Git Status** ยังไม่มีหลักฐาน CI/Merge ของ TASK-018
