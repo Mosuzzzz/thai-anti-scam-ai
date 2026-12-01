@@ -68,25 +68,26 @@ class TerminalChatTests(unittest.TestCase):
         session.output.erase_screen.assert_called_once_with()
         self.assertEqual(session.prompt.call_count, 8)
 
-    def test_banner_uses_official_white_slant_art_at_full_width(self):
+    def test_full_banner_uses_default_foreground_and_preserves_slant_art(self):
         display = Mock()
         with redirect_stdout(io.StringIO()):
             run_chat.banner(display, 100)
         art, style = display.call_args_list[0].args
-        rows = art.strip("\n")
-        self.assertEqual(sha256(rows.encode("ascii")).hexdigest(),
-                         "1a01d90871fd2114f05f5d409a4c44ebf191c8655b5ef1e5d8cfc660c32def9c")
-        self.assertEqual(max(map(len, rows.splitlines())), 100)
-        self.assertEqual(style, "ansiwhite")
-        self.assertEqual(display.call_args_list[1], call("  THAI-ANTI-SCAM-AI  |  V0.1", "bold ansiwhite"))
+        self.assertEqual(sha256(art.encode("ascii")).hexdigest(),
+                         "b0e9f119eed1617c68ce4929a2267b75415b4ec114c9baec2ad5ad2e12ca3e54")
+        self.assertEqual(max(map(len, art.splitlines())), 100)
+        self.assertEqual(style, "")
+        self.assertEqual(display.call_args_list[1:], [call("  THAI-ANTI-SCAM-AI  |  V0.1", "bold")])
 
     def test_narrow_terminal_shows_title_and_commands_without_wrapping_art(self):
-        display = Mock()
-        output = io.StringIO()
-        with redirect_stdout(output):
-            run_chat.banner(display, 99)
-        display.assert_called_once_with("  THAI-ANTI-SCAM-AI  |  V0.1", "bold ansiwhite")
-        self.assertIn("/report", output.getvalue())
+        for columns in (99, 80):
+            with self.subTest(columns=columns):
+                display = Mock()
+                output = io.StringIO()
+                with redirect_stdout(output):
+                    run_chat.banner(display, columns)
+                display.assert_called_once_with("  THAI-ANTI-SCAM-AI  |  V0.1", "bold")
+                self.assertIn("/report", output.getvalue())
 
     def test_trace_is_opt_in_and_escapes_rejected_control_characters(self):
         raw = "ก\x1b[2J\x9b\u202e"
