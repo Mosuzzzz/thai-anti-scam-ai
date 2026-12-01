@@ -14,6 +14,7 @@
 
 - **Engine V0.1** จำแนกข้อความไทยครั้งละหนึ่งรายการเป็นหนึ่งใน 8 Intent ตามวลีและบริบทที่รองรับ เช่น การทักทาย ถามชื่อหรือความสามารถ และขอความช่วยเหลือทั่วไป
 - **ผลที่ตรวจย้อนกลับได้** `process_text()` คืน Intent ข้อความตอบ และ Rule ID เมื่อมีกฎชนะ ส่วน `decide()` แสดงเหตุผลและหลักฐานของการเลือกหรือการใช้คำตอบสำรอง
+- **Name Memory** Python Session API จำชื่อเรียกหนึ่งค่าต่อ Session และรองรับการถาม ยืนยัน และแก้ชื่อในกรอบที่กำหนด
 - **Terminal Chat** สนทนาผ่านเทอร์มินัล ดู Debug หรือ Unicode Trace และเลือกส่งออก Feedback หลังตรวจตัวอย่าง
 
 ### System Architecture
@@ -80,7 +81,7 @@ py -3.14 -B -m venv .venv
 3. ตรวจ JSON Preview ทุกช่องก่อนส่งออก หากพบชื่อจริง เบอร์โทร IP พาธเครื่อง หรือข้อมูลส่วนตัว ให้ยกเลิกแล้วเลือกข้อความอื่น ระหว่างทำรายงาน ใช้ `/cancel` หรือ `Ctrl+C` เพื่อยกเลิก หรือใช้ `Ctrl+D` เมื่อพรอมต์ว่าง
 4. ที่พรอมต์ `ยืนยัน (y/n):` ใช้ `y` หรือ `Y` เพื่อบันทึก หรือ `n` หรือ `N` เพื่อยกเลิก Enter เปล่าหรือค่าอื่นจะถามใหม่ เมื่อบันทึกสำเร็จ โปรแกรมแสดงตำแหน่งไฟล์ `feedback/report-*.json` ส่งไฟล์ที่ตรวจแล้วให้ Owner ด้วยตนเองผ่านช่องทางส่วนตัวที่ตกลงกัน
 
-**Feedback History** อยู่ในหน่วยความจำระหว่างเปิดแชต เก็บสูงสุด **10 คู่ล่าสุดที่เข้าเกณฑ์** สำหรับ `/report` และการเรียกข้อความเดิมด้วยปุ่มลูกศรขึ้น ข้อความที่เก็บได้ยาวไม่เกิน 2,048 และคำตอบไม่เกิน 4,096 Unicode code points เกณฑ์นี้ใช้กับการเก็บคู่ข้อความ ส่วน Engine ยังรับข้อความตามสัญญาเดิม **Conversation Memory** ยังไม่มีใน V0.1 โดย `process_text()` ประมวลผลแต่ละข้อความแยกกัน
+**Feedback History** อยู่ในหน่วยความจำระหว่างเปิดแชต เก็บสูงสุด **10 คู่ล่าสุดที่เข้าเกณฑ์** สำหรับ `/report` และการเรียกข้อความเดิมด้วยปุ่มลูกศรขึ้น ข้อความที่เก็บได้ยาวไม่เกิน 2,048 และคำตอบไม่เกิน 4,096 Unicode code points เกณฑ์นี้ใช้กับการเก็บคู่ข้อความ ส่วน Engine ยังรับข้อความตามสัญญาเดิม **Terminal Chat** ใช้ `process_text()` ทีละข้อความและยังไม่ได้เชื่อม Session Memory
 
 Terminal Chat ประมวลผลในเครื่องโดยไม่มี telemetry โปรแกรมเขียน JSON หลังได้รับ Consent เมื่อออกจากแชต คู่ที่ยังไม่ได้ส่งออกจะหายไป รายงาน UTF-8 เก็บข้อความเดิม ผลจาก Engine หมวด Feedback และ `consent` ค่า `engine.source_sha256` ระบุ fingerprint ของ source บนดิสก์เมื่อสร้าง Preview และ `engine.commit` เป็น `null` [Feedback Schema v1](docs/feedback-schema-v1.json)
 
@@ -97,6 +98,24 @@ assert result.rule_id == "identity.direct"
 print(result.response)
 ```
 
+### Name Memory ผ่าน Session API
+
+`thai_ai.session` เก็บชื่อที่ผู้ใช้ระบุให้เรียกหนึ่งค่าใน snapshot แบบ immutable รองรับการบอกชื่อ เรียกคืน ยืนยัน และแก้ไขโดยระบุการแก้ชื่อชัดเจน ชื่อหลายช่วงในกรอบเขียนต้องคร่อมด้วย `"`. เมื่อชื่อใหม่ขัดกับชื่อเดิม ระบบคงชื่อเดิมและขอประโยคแก้ไขเต็ม
+
+```python
+from thai_ai.session import new_session, transition
+
+state = new_session(session_id="demo")
+first = transition("ผมชื่อเมฆครับ", state, session_id="demo", turn_id="t1")
+assert first.base == state.version
+state = first.next_state
+recall = transition("ผมชื่ออะไรนะ", state, session_id="demo", turn_id="t2")
+assert recall.result.response == "คุณบอกให้ผมเรียกคุณว่า เมฆ ครับ"
+assert recall.next_state == state
+```
+
+ตัวอย่างเป็น Caller แบบลำดับเดียว แอปที่รับหลายคำขอต้องตรวจ Session ID, generation และ revision ก่อน commit และก่อนเผยแพร่ผล ใช้ `reset_session()` เพื่อเสนอ snapshot ว่างใน generation ใหม่ ระบบเก็บข้อมูลใน RAM การถอนเฉพาะชื่อยังไม่รองรับ เมื่อพบคำท้ายกำกวมในกรอบที่ตรวจได้ เช่น «ค้าบ» ระบบขอให้ขีดขอบชื่อและคง State. ข้อความ «ใช่» ที่ไม่มีเรื่องอ้างถึงจะได้รับคำถามกลับ ส่วนการบอกชื่อเพื่อนที่ชัดเจนจะได้รับคำตอบรับโดยไม่เก็บชื่อเพื่อน [สัญญาและข้อจำกัด](docs/v0.1-name-memory-contract.md#amendment-r51) · [ผลตรวจซ้ำ](docs/v0.1-name-memory-evaluation.md#การตรวจซ้ำ-task-018-r51)
+
 ## Testing and Evaluation
 
 ใช้ Python 3.14.8 จาก Root ของ Git Checkout เพื่อให้ชุด Development Runner ตรวจ source ได้ ชุด `unittest` รันได้ด้วย Standard Library บน PowerShell ใช้ `.\.venv\Scripts\python.exe` แทน `python3` ได้ [CI Workflow](.github/workflows/ci.yml)
@@ -105,7 +124,7 @@ print(result.response)
 python3 -B -m scripts.run_tests
 ```
 
-Owner ยืนยันว่า TASK-016 ผ่าน CI และ Merge แล้ว และรายงาน Full Suite ก่อน Merge **191/191 ใน 1.095 วินาที** ผลรอบก่อนหน้าคงอยู่ในประวัติ TASK-016 ส่วน CI badge ด้านบนอ้างถึง `main` [Development History](DESIGN.md#11-development-history-บันทึกเพิ่มตามงานจริง)
+Owner ยืนยันว่า TASK-017 ผ่าน CI และ Merge แล้ว พร้อมรายงาน Full Suite ก่อน Merge **191/191 ใน 2.449 วินาที** ผลนี้เป็น Baseline ของ TASK-018 R5.1 ผ่าน **217 test methods / 1,433 subtests** แบบไม่เรียก Git รวม Session Tests **38/38** และ regression เดิม **179/179**. Full Suite ของ Checkout คาด **229 methods** และรอ Owner รัน CI badge ด้านบนอ้างถึง `main` [ผลประเมิน R5](docs/v0.1-name-memory-evaluation.md)
 
 `-B` ป้องกันการเขียน bytecode cache ใหม่เมื่อ import และ cache เดิมยังอยู่ หากพบ `Cached bytecode prevents source verification` ให้เก็บผลเดิมไว้ แล้วย้าย `__pycache__` ใต้ `thai_ai/` ไปไว้นอก Repository ด้วยตนเอง หรือใช้ Checkout ที่ source ตรงกันและไม่มี cache ก่อนรันชุดทดสอบอีกครั้ง [Python command-line options](https://docs.python.org/3.14/using/cmdline.html#cmdoption-B)
 
@@ -123,7 +142,7 @@ Development Set เป็นข้อความสมมติที่ใช�
 
 ## Capability Roadmap
 
-Python V0.1 เป็น Reference Implementation เป้าหมายระยะยาวคือแชร์ Core ข้าม Desktop, Android, iOS และ Web สถานะปัจจุบันอยู่ในขั้น Feasibility Research ส่วน Native PoC, Benchmark และการเลือกภาษา Production ยังรอหลักฐาน แผนถัดไปเน้นศึกษาภาษาไทย บริบท Session Memory แบบ in-memory และการประเมินหลายรอบก่อนพิจารณา Scam Detection [Cross-platform Feasibility](docs/cross-platform-feasibility.md) · [Adaptive Roadmap](DESIGN.md#7-roadmap-ตาม-branch-adaptive-roadmap)
+Python V0.1 เป็น Reference Implementation เป้าหมายระยะยาวคือแชร์ Core ข้าม Desktop, Android, iOS และ Web สถานะปัจจุบันอยู่ในขั้น Feasibility Research ส่วน Native PoC, Benchmark และการเลือกภาษา Production ยังรอหลักฐาน แผนถัดไปศึกษาบริบทสำหรับคำถามต่อเนื่องและ Response Diversity ก่อนพิจารณา Scam Detection [Cross-platform Feasibility](docs/cross-platform-feasibility.md) · [Adaptive Roadmap](DESIGN.md#7-roadmap-ตาม-branch-adaptive-roadmap)
 
 ## Documentation
 
@@ -131,7 +150,9 @@ Python V0.1 เป็น Reference Implementation เป้าหมายระ
 - [Development Evaluation Plan](docs/v0.1-development-evaluation-plan.md) สำหรับเกณฑ์ประเมินและที่มาของรายงาน
 - [PyBot Capability Gap Analysis](docs/pybot-capability-gap-analysis.md) สำหรับผลศึกษาแบบ static และข้อเสนอด้าน Thai NLU, Session และการประเมินหลายข้อความที่รอ Owner Review
 - [PyBot Repository Architecture](docs/pybot-repository-architecture.md) สำหรับบัญชีซอร์สและกลไกที่ตรวจแบบ static เพื่อใช้เป็นกรณีศึกษาในการออกแบบ
-- [Session Behavioral Contract](docs/v0.1-multi-turn-behavior-design.md#task-017-r3--session-behavioral-contract) สำหรับขอบเขต Name Memory ขั้นแรกที่รอ Final Review ส่วน Session Memory และการคำนวณข้ามข้อความยังอยู่ในแผน
+- [Session Behavioral Contract](docs/v0.1-multi-turn-behavior-design.md#task-017-r3--session-behavioral-contract) สำหรับประวัติการออกแบบขอบเขต Name Memory ขั้นแรก
+- [Thai Name Memory Research](docs/v0.1-name-memory-research.md) สำหรับผลตรวจ PyBot แบบ static และข้อเสนอพฤติกรรมภาษาไทย
+- [Thai Name Memory Contract](docs/v0.1-name-memory-contract.md) สำหรับข้อกำหนด Name Memory และพฤติกรรมสนทนาใน Session. การคำนวณข้ามข้อความยังอยู่นอกขอบเขต
 - [DESIGN.md](DESIGN.md) สำหรับแผนที่เอกสาร สถาปัตยกรรม และประวัติการพัฒนา
 
 ## Attribution
