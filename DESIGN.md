@@ -3,8 +3,34 @@
 > เอกสารกลางสำหรับการออกแบบ แผนพัฒนา และประวัติการทดลองของโครงการจบ
 >
 > - ฉบับเอกสาร 0.2 (ปรับสถานะและ Adaptive Roadmap) | วันที่ 30 พฤศจิกายน 2569 (2026-11-30)
-> - V0.1 มี Engine แบบข้อความเดี่ยว Terminal Chat และ Feedback Export ที่ Owner ทดลองบน macOS ผลประเมินชุดพัฒนาที่เผยแพร่มาจาก TASK-012 ซึ่งยังรอ Manual Review การประเมินอิสระและ Scam Detection อยู่ในแผน
+> - V0.1 มี Engine แบบข้อความเดี่ยว Name Memory ผ่าน Python Session API และ Terminal Chat พร้อม Feedback Export ที่ Owner ทดลองบน macOS ผลประเมินชุดพัฒนาที่เผยแพร่มาจาก TASK-012 ซึ่งยังรอ Manual Review การประเมินอิสระและ Scam Detection อยู่ในแผน
 > - Repository: `thai-anti-scam-ai` (ชื่อที่เจ้าของโครงการเลือก); ชื่อทางการของงานวิจัยยังไม่สรุป
+
+## Development Progress
+
+รายการนี้ติ๊กเมื่อมีบันทึกว่า Owner ยืนยัน Merge แล้ว หลักฐานการเริ่มโครงการบน `main` อยู่ใน [H-004](#h-004--main--repository-initialization)
+
+- [x] TASK-002 — `chore/project-foundation` — วางโครงสร้างโครงการ [H-007](#h-007--choreproject-foundation--ปิด-task-002)
+- [x] TASK-003 — `ci/github-actions` — เพิ่ม Local Runner และ CI [H-010](#h-010--cigithub-actions--ปิด-task-003-และ-task-003-r1)
+- [x] TASK-004 — `test/v0.1-baseline` — ชุดพัฒนาและ baseline [H-020](#h-020--testv01-baseline--ปิด-task-004-และ-readme-refinement)
+- [x] TASK-005 — `design/v0.1-behavioral-contract` — สัญญาภาษาและ Regression V0.1 [H-030](#h-030--designv01-behavioral-contract--ปิด-task-005)
+- [x] TASK-006 — `feat/v0.1-runtime-foundation` — Validation, NFC และ Result [H-033](#h-033--featv01-runtime-foundation--ปิด-task-006-และ-task-006-r1)
+- [x] TASK-007 — `feat/v0.1-rule-matching-guards` — Matcher, Guards และ Candidates [H-035](#h-035--featv01-rule-matching-guards--ปิด-task-007)
+- [ ] TASK-008 — `design/v0.1-candidate-resolver` — ออกแบบ Resolver และ Decision Evidence · Pending Confirmation [H-037](#h-037--designv01-candidate-resolver--task-008-r1)
+- [ ] TASK-009 — `feat/v0.1-candidate-resolver` — พัฒนา Resolver · Pending Confirmation [H-039](#h-039--featv01-response-selection--task-010)
+- [ ] TASK-010 — `feat/v0.1-response-selection` — เลือก Response Template · Pending Confirmation [H-039](#h-039--featv01-response-selection--task-010)
+- [ ] TASK-011 — `feat/v0.1-engine-integration` — ประกอบ Stateless Engine · Pending Confirmation [H-040](#h-040--featv01-engine-integration--task-011)
+- [ ] TASK-012 — `eval/v0.1-development-evaluation` — ประเมิน Development Set · Pending Confirmation [H-045](#h-045--evalv01-development-evaluation--task-012-r2)
+- [x] TASK-013 — `feat/v0.1-conversational-coverage` — เพิ่มความครอบคลุมบทสนทนา [H-051](#h-051--featv01-thai-language-analysis--task-014-r1)
+- [x] TASK-014 — `feat/v0.1-thai-language-analysis` — วิเคราะห์และเพิ่มกรอบภาษาไทย [H-055](#h-055--featv01-thai-conversation-quality--task-015-r1)
+- [x] TASK-015 — `feat/v0.1-thai-conversation-quality` — ปรับความหมายและถ้อยคำตอบ [H-059](#h-059--featv01-interactive-terminal-chat--task-016-r1)
+- [x] TASK-016 — `feat/v0.1-interactive-terminal-chat` — Terminal Chat และ Feedback [H-065](#h-065--researchpybot-capability-gap--task-017-r1)
+- [x] TASK-017 — `research/pybot-capability-gap` — ศึกษาช่องว่าง PyBot และออกแบบ Session [H-070](#h-070--featv01-session-memory--task-018-r1)
+- [ ] TASK-018 — `feat/v0.1-session-memory` — In Progress
+  - R1 ศึกษากลไกชื่อเทียบ PyBot · R2 และ R2.1 ร่างและปรับสัญญาที่ Owner อนุมัติสำหรับ Test-first ใน R3 · R3 ทำ State Foundation และเทสต์ · R4 เพิ่ม Name Memory และตรวจผ่านชุดเป้าหมาย
+  - R5 ประเมิน 32 ข้อความบนสอง State และบทสนทนา 15 Turn · R5.1 แก้กรณีเขียนชื่อผิดที่พบและทดสอบซ้ำ · คงรายการเปิดไว้จน Owner รัน Full Suite และยืนยัน Merge
+
+งานในอนาคตอยู่ใน [Adaptive Roadmap](#7-roadmap-ตาม-branch-adaptive-roadmap) และเพิ่มเข้ารายการนี้เมื่อเริ่มงานจริง อัปเดตสถานะเมื่อมีหลักฐานใหม่
 
 ## 1. วัตถุประสงค์และขอบเขต
 
@@ -309,6 +335,14 @@ Local Verification ยืนยันว่าโค้ดและชุดท�
 
 รายการข้างต้นเป็นข้อพิจารณาสำหรับงานในอนาคต การตรวจรอบนี้แก้เฉพาะเอกสาร
 
+### ทิศทางการพัฒนา AI ภาษาไทยให้เป็นธรรมชาติ
+
+Owner กำหนดให้ขยาย Rule-based AI ตามประโยชน์ต่อผู้ใช้ ความครอบคลุม ความถูกต้อง Explainability ประสิทธิภาพ ความปลอดภัย และ Maintainability. จำนวน Rules, Modules, Intents, Source Files และความซับซ้อนให้ประเมินจากหลักฐานและผลต่อการดูแลระบบ ขอบเขต Name Memory ขั้นแรกใน R3/R4 เป็น implementation boundary ของรอบนี้
+
+เป้าหมายระยะยาวครอบคลุมภาษาพูดและภาษาพิมพ์จริง คำผิด คำย่อ คำลากเสียง คำลงท้าย การละประธานและกรรม โครงสร้างประโยคและกิริยา เจตนาเดียวหรือหลายเจตนาในข้อความเดียว บริบท การอ้างถึง การเปลี่ยนหัวข้อ การแก้ไข อารมณ์ ลักษณะการสื่อสาร คำถามไม่สมบูรณ์หรือคำถามต่อเนื่อง และการเลือกคำตอบที่เป็นธรรมชาติและลดการตอบซ้ำตามบริบท ตัวอย่าง «ดีคับ», «ทำไร», «ชื่อไร», «อันนั้น» และ «ไม่ใช่แบบนั้น» ใช้เป็นจุดเริ่มศึกษารูปภาษา โดย Intent หรือ State Transition ของแต่ละรูปยังต้องผ่าน Behavioral Contract
+
+เทียบ PyBot ตามนโยบายอ้างอิง ค้นรูปกฎที่ประกอบกันได้ คำทางเลือก กรอบไวยากรณ์ semantic guards การแก้การอ้างถึง และการเลือกถ้อยคำก่อนเสนอกฎเพิ่ม ใช้ผลทดสอบที่ตรวจซ้ำได้เพื่อประเมินการขยายทีละขั้น [นโยบายการพัฒนาภาษาไทย](AGENTS.md#ทิศทางการพัฒนา-ai-ภาษาไทยให้เป็นธรรมชาติ)
+
 ### 6.4 Engineering Principles และ Quality Gate
 
 ให้ความถูกต้อง ความน่าเชื่อถือ ความเสถียร และการดูแลต่อได้มาก่อนความเร็ว เลือกเทคโนโลยีและ Algorithm จากหลักฐาน ความเหมาะสม ข้อจำกัด และมาตรฐานทางวิศวกรรม Python Standard Library เป็นจุดเริ่มต้น การใช้ Dependency ภายนอกต้องมีเหตุผล ผลการศึกษา ความเหมาะสม License และการอนุมัติก่อนใช้ [Engineering Principles สำหรับ Agent](AGENTS.md#engineering-principles)
@@ -326,7 +360,7 @@ Local Verification ยืนยันว่าโค้ดและชุดท�
 | Current Documentation | [README.md](README.md) สำหรับผู้ทดลอง · [AGENTS.md](AGENTS.md) สำหรับข้อกำหนดงาน · DESIGN.md §5.1 และ §5.4–5.5 สำหรับระบบปัจจุบัน · [Behavioral Specification](docs/v0.1-behavior.md) สำหรับสัญญาและทางไปยัง amendments · [Feedback Schema v1](docs/feedback-schema-v1.json) สำหรับรูปแบบไฟล์ |
 | Historical Record | §11 เก็บผลแต่ละรอบ · [Regression Specification R6](docs/v0.1-regression-spec.md) เป็นฐานที่ตรึง SHA-256 และใช้กับ amendments · [Evaluation Plan](docs/v0.1-development-evaluation-plan.md) เก็บวิธีและขอบเขต TASK-012 · [reports/](reports/) เก็บผลตามรอบ ส่วนเอกสาร PyBot, Behavioral Contract, Rule Architecture, Resolver, Thai Text Processing และการศึกษาภาษาไทยใน `docs/` ระบุผลตาม Task และ Snapshot ของตน |
 | Reference Research | [PyBot Repository Architecture](docs/pybot-repository-architecture.md) ระบุ snapshot, coverage และทางเลือกที่เทียบกับโครงการ · [Continuous Reference Research Policy](AGENTS.md#continuous-reference-research-policy) ใช้เลือก subsystem ตามงาน |
-| Future Proposal | [Session Behavioral Contract](docs/v0.1-multi-turn-behavior-design.md#task-017-r3--session-behavioral-contract) ข้อกำหนด Name Memory ขั้นแรกที่รอ Final Review พร้อมบันทึกข้อเสนอ R2 · [PyBot Capability Gap Analysis](docs/pybot-capability-gap-analysis.md) ศึกษา source และเสนอเกณฑ์ Thai NLU กับ Session ที่รอ Owner Review · DESIGN.md §5.2 และ §7 สำหรับเป้าหมายและ Adaptive Roadmap · [Cross-platform Feasibility](docs/cross-platform-feasibility.md) มีข้อค้นพบจาก Python Reference และข้อเสนอ Platform Adapters กับแผน PoC ที่รอทดลอง |
+| Session and Roadmap | [Name Memory Contract](docs/v0.1-name-memory-contract.md) ข้อกำหนด R2.1 ที่ใช้อ้างอิงการ Implement Name Memory ขั้นแรก · [PyBot Capability Gap Analysis](docs/pybot-capability-gap-analysis.md) ศึกษา source และเสนอเกณฑ์ Thai NLU กับ Session ที่รอ Owner Review · DESIGN.md §5.2 และ §7 สำหรับเป้าหมายและ Adaptive Roadmap · [Cross-platform Feasibility](docs/cross-platform-feasibility.md) มีข้อค้นพบจาก Python Reference และข้อเสนอ Platform Adapters กับแผน PoC ที่รอทดลอง |
 
 ## 7. Roadmap ตาม Branch (Adaptive Roadmap)
 
@@ -552,6 +586,10 @@ Owner สนใจความสามารถของ PyBot เพิ่ม�
 | Scam Detection | พิจารณาเมื่อมีหลักฐานว่าพื้นฐานภาษาไทย บริบท การอธิบายผล และเกณฑ์ประเมินพร้อมตามที่ Owner อนุมัติ |
 
 ลำดับ ขอบเขต และ Milestone ปรับได้ตามหลักฐานและทรัพยากร โดยให้ Owner อนุมัติก่อนเริ่มแต่ละงาน
+
+### Context-aware Conversation และ Response Diversity
+
+หลัง Owner ตรวจผล Name Memory ให้ศึกษาเกณฑ์แยก affirmation, negation, acknowledgement, การเล่าเรื่อง และคำถามอ้างบริบท รวมตัวเลือกคำตอบตามความหมายและบริบทที่ระบุชนิดไว้ กำหนดเกณฑ์ลดซ้ำ ตรวจ Decision Evidence และรักษาผลที่ทำซ้ำได้ก่อนเสนอแก้สัญญาหรือขยาย State [หลักฐานและแนวทางต่อยอด](docs/v0.1-name-memory-evaluation.md#ข้อเสนอด้าน-context-aware-conversation-และ-response-diversity)
 
 ## 8. Dataset, Benchmark และการทดลอง
 
@@ -1318,6 +1356,71 @@ Owner สนใจความสามารถของ PyBot เพิ่ม�
 - SHA-256 ก่อนและหลังตรงสำหรับ Core, เครื่องมือ, Feedback และ pins 22 ไฟล์, Tests นอก `test_run_chat.py` 21 ไฟล์ และ Datasets 6 ไฟล์ ข้อมูล JSON อ่านแบบ strict ผ่าน 6/6 Development Set ยังมี 32 ID ไม่ซ้ำ Hash ของ Feedback Schema, Regression/Behavioral Specification, R1–R4, AGENTS.md และ H-001–H-068 ตรงเดิม
 - งานถัดไปให้ Owner ตรวจสีบน Terminal จริงและรัน `python3 -B -m scripts.run_tests` ใน Checkout ก่อน Commit เพราะ Full Suite เรียก Git ทางอ้อม Remote CI และ Merge รอหลักฐานจาก Owner ส่วน Name Memory ยังรออนุมัติกรอบภาษา API, Error Contract และถ้อยคำตอบ
 
+### H-070 — `feat/v0.1-session-memory` / TASK-018-R1
+
+- 2026-12-01 · `THAI_NAME_MEMORY_RESEARCH_READY_FOR_OWNER_REVIEW` · Research and documentation only
+- Owner ยืนยัน TASK-017 ผ่าน CI และ Merge ที่ commit `58ae217a73744e529d2c96ba5aea5510bced2fba` พร้อม Full Suite ก่อน Merge **191/191 ใน 2.449 วินาที** ใช้เป็น Baseline ของงานเอกสารรอบนี้ Full Suite เรียก Git ทางอ้อมจึงไม่รันซ้ำตามขอบเขตที่ Owner กำหนด
+- ตรวจ Name Memory จาก snapshot PyBot `7d63c7fbebb44c7e466e5c8b5c1f341ab767929e` ที่ SHA-256 ตรงหลักฐานเดิม PyBot เขียนชื่อก่อน arbitration การรับชื่อสั้นพึ่งตัวบอก pending กับถ้อยคำจากรอบก่อน และการถอนชื่อคงข้อมูลในหลักฐานและประวัติ รอบนี้ศึกษาแบบ static [Thai Name Memory Research](docs/v0.1-name-memory-research.md)
+- เสนอให้ใช้ full-span สำหรับกรอบภาษาไทย ตรวจชื่อหลัง NFC และคง State เมื่อค่าขัดแย้งจนกว่าจะได้รับประโยคแก้ไขเต็ม รักษา Stateless Transition API แยกจาก `process_text()` และขอบเขต RAM-only รายละเอียดกรอบภาษา ชุดอักษร คำลงท้าย การถอนชื่อ API, errors, evidence และถ้อยคำเป็นข้อเสนอสำหรับ R2
+- `python3 -B -m unittest -q tests.test_dataset tests.test_regression_spec` ผ่าน **29/29** ใน 0.297 วินาที, Failure 0, Error 0, Skip 0, Exit `0` ตรวจ SHA-256 ก่อนและหลังของ Runtime/เครื่องมือ 23 ไฟล์ Tests 22 ไฟล์ และ Development/Regression Datasets 6 ไฟล์ตรงเดิม Development Set คง 32 ID ไม่ซ้ำ 8 Intent ประเภทละ 4
+- Closing Gate ด้วย `python3 -B -` (Exit `0`) ตรวจ Markdown 20 ไฟล์ ลิงก์ภายใน 400 จุด และช่วงซอร์ส PyBot 42 ช่วงใน 17 ไฟล์ที่ digest ตรง manifest ตัวอย่าง Bash ใน README ผ่านการตรวจ syntax 3/3 และตัวอย่าง Python ผ่านทั้งสอง assertions Manual Review TASK-012 ยัง Pending 32/32, Linux และ Windows Terminal Chat ยัง `NOT_TESTED` ส่วน Cross-platform อยู่ในขั้น Feasibility
+- ไฟล์ที่เปลี่ยนคือ `docs/v0.1-name-memory-research.md`, `DESIGN.md` และ `README.md` งานถัดไปให้ Owner ตรวจ Decision Table ใน R2 ก่อนเปิด Implementation ส่วน CI/Merge ของ TASK-018 ยังไม่มีหลักฐาน
+
+### H-071 — `feat/v0.1-session-memory` / TASK-018-R2
+
+- 2026-12-01 · `NAME_MEMORY_CONTRACT_READY_FOR_OWNER_APPROVAL` · Documentation and contract design only
+- ใช้หลักฐาน PyBot static จาก H-070 และตรวจจุดที่เกี่ยวกับการอ่านชื่อ provenance การถามกลับ การถอน และ lifecycle เสนอกรอบภาษา รูปชื่อ การคุ้มกันการเขียน และ exact Thai templates ที่รักษา Mandatory MT-A/B/C/I/J/K จาก TASK-017
+- [Name Memory Contract](docs/v0.1-name-memory-contract.md) เสนอ `thai_ai.session` รวม `new_session`, `transition` และ `reset_session` พร้อม immutable State/Result/Evidence, validation errors, atomic commit และการกันผลอ่าน/เขียนที่ stale. `process_text()`, `Result` และ 8 Intent เดิมตามสัญญา
+- `python3 -B -m unittest -q tests.test_dataset tests.test_regression_spec` ผ่าน **29/29** ใน 0.297 วินาที Failure 0, Error 0, Skip 0, Exit `0` ใช้ Full Suite **191/191** ของ TASK-017 จาก Owner เป็น Baseline ไม่รันชุดที่เรียก Git ทางอ้อม
+- Closing Gate ตรวจ SHA-256 ของ Runtime/เครื่องมือ 23 ไฟล์, Tests 22 ไฟล์, Datasets 6 ไฟล์ก่อนและหลังตรงเดิม ตรวจ Development Set 32 ID ไม่ซ้ำ 8 Intent ประเภทละ 4 ตรวจ Markdown 21 ไฟล์ ลิงก์ภายใน 412 จุด และพาธ/ช่วง PyBot 12 ช่วงใน 9 ไฟล์ด้วย `python3 -B -` (Exit `0`) ตรวจตัวอย่าง Bash ใน README ผ่าน syntax 3/3 และตัวอย่าง Python ผ่านทั้งสอง assertions. Manual Review TASK-012 ยัง Pending 32/32
+- เปลี่ยน `docs/v0.1-name-memory-contract.md`, `DESIGN.md` และ `README.md` รายละเอียดกรอบภาษา ชื่อคร่อม/อักษร Latin, API/errors/evidence, ถ้อยคำ และชุด Expected Results รอ Owner อนุมัติก่อนเริ่ม Test-first ใน R3; CLI และ Feedback History คงพฤติกรรมเดิม ยังไม่มีหลักฐาน CI/Merge ของ TASK-018
+
+### H-072 — `feat/v0.1-session-memory` / TASK-018-R2.1
+
+- 2026-12-01 · `NAME_MEMORY_CONTRACT_REFINED_READY_FOR_TEST_FIRST` · Reviewer เห็นชอบ Stateless Transition API และ Immutable State และรายงานว่าตรวจช่วงหลักฐาน 11 รายการในงานก่อนหน้าตรงสัญญา
+- [ร่าง R2.1](docs/v0.1-name-memory-contract.md) กำหนดขอบเขตชื่อคร่อมและ guard คำท้ายแบบจำกัด เปลี่ยน X11/N03b รูปไม่คร่อมเป็น CLARIFY พร้อมคู่รูปคร่อมและ exact Thai templates. C1 คง State แต่ใช้ DELEGATED แทนการตอบรับชื่อเพื่อนเฉพาะ ตรวจ V0.1 ได้ UNKNOWN/no_match และแยกผลสังเกตจาก regression oracle. เก็บ [ร่าง R2 เดิม](docs/v0.1-name-memory-contract-r2-draft.md) ตรงทุกไบต์
+- คง `thai_ai.session`, signatures, typed records และ error/evidence ของ R2. Caller ดูแล authorization, ordering, commit และการเผยแพร่คำตอบ API ไม่มี deduplication หรือหลักประกัน exactly-once; R3 ใช้ Caller Test Harness ตรวจ stale โดยไม่สร้าง production Session Manager
+- `python3 -B -m unittest -q tests.test_dataset tests.test_regression_spec` ผ่าน **29/29** ใน 0.147 วินาที Failure 0, Error 0, Skip 0, Exit `0`. ใช้ Full Suite 191/191 จาก TASK-017 เป็น Baseline เพราะชุดเต็มเรียก Git ทางอ้อม
+- ตรวจ Unicode code-point spans ด้วย `python3 -B -` (Exit `0`) ผ่าน **52 รายการใน R2.1** และ 35 ในร่าง R2 ยืนยันขอบ 63/64/65 และไม่พบ U+27E7. Closing Gate ตรวจ Markdown 22 ไฟล์ ลิงก์ภายใน 428 จุด และ trailing whitespace ในไฟล์ที่ส่งมอบด้วย `python3 -B -` (Exit `0`). SHA-256 ก่อนและหลังของ Runtime/เครื่องมือ 23 ไฟล์ Tests 22 ไฟล์ Datasets 6 ไฟล์ตรงเดิม Development Set 32 ID ไม่ซ้ำ 8 Intent ประเภทละ 4. Manual Review TASK-012 ยัง Pending 32/32
+- เปลี่ยนเอกสารสัญญาปัจจุบัน เพิ่มสำเนาร่าง R2 และอัปเดต README กับ DESIGN. งานถัดไป Owner อนุมัติผลต่าง X11/N03b, แนว C1, templates และ Expected Results ก่อน R3; Session Memory ยัง Proposed
+
+### H-073 — `feat/v0.1-session-memory` / TASK-018-R3
+
+- 2026-12-01 · `SESSION_STATE_FOUNDATION_READY_FOR_NAME_MEMORY_IMPLEMENTATION` · Owner อนุมัติ R2.1 เป็น oracle ของ R3. เพิ่มนโยบาย Natural Thai AI ใน AGENTS.md และ DESIGN.md เพื่อขยายความครอบคลุมตามหลักฐาน ขอบเขตภาษาในรอบแรกเป็น implementation boundary
+- **Test-first RED** ก่อนเพิ่ม Runtime ใช้ `python3 -B -m unittest -q tests.test_session_foundation` และคำสั่งเดียวกันสำหรับ `tests.test_session_name` ได้ 15 และ 11 tests ตามลำดับ Failure 15 และ 11, Error 0, Skip 0, Exit `1` ทั้งคู่ ชุดทดสอบโหลดได้และรายงานว่าขาด public module `thai_ai.session`
+- **Foundation GREEN** `thai_ai.session` เพิ่ม immutable nested records, enums/errors, built-in type checks, metadata, canonical name/provenance และ Raw Input validation. `new_session()` และ `reset_session()` คืน snapshot ใหม่. `transition()` ตรวจ request ตามลำดับแล้วแจ้งงาน R4 ด้วย `NotImplementedError` สำหรับ input ที่ valid. Caller Test Harness ใช้ผลจำลองตามสัญญาเพื่อแยก ordering, commit, isolation, reset/close และการไม่เผยแพร่ผล stale. Foundation **15/15** ใน 0.004 วินาที (Exit `0`, Failure 0, Error 0, Skip 0)
+- **Name Behavior RED** 11 methods ยังรอ R4 รอบแรกหลังเพิ่ม Foundation พบ 175 failures ที่ขาด Name Transition ระหว่างเพิ่ม X01 แบบไม่ลงท้ายพบ 1 fixture error และ 169 failures จากการขาด implementation แก้เฉพาะฟิลด์ว่างใน test tuple คงผลคาดหวังตาม R2.1 รอบตรวจสุดท้าย `python3 -B -m unittest -q tests.test_session_name` ได้ 11 methods และ 177 failures รวม subtests จาก Name Transition ที่ยังไม่ implement, Error 0, Skip 0, Exit `1`
+- **Regression** `python3 -B -m unittest -q` กับโมดูลเดิม 18 โมดูล ยกเว้น `tests.test_development_runner` ผ่าน **179/179** ใน 0.464 วินาที (Exit `0`, Failure 0, Error 0, Skip 0). Full Suite **191/191** จาก TASK-017 เป็น baseline ชุดเต็มปัจจุบันยังมี Name Behavior RED และชุด runner เรียก Git ทางอ้อม รอ R4 และ Owner gate ก่อน Commit
+- ใช้ผลอ่าน PyBot จาก TASK-017 และ TASK-018-R1/R2 สำหรับ provenance และการแยก read/write, extraction, transition และ response. Name inspection ใน R3 ตรวจค่าของ fact ใน snapshot แยกจากภาษา เช่นค่าหลายช่วงใน State ผ่าน validation หลังเขียนจากรูปคร่อมได้ คงสัญญาเดิมและไม่เพิ่มตัวจำแนกใน R3
+- **Closing Gate** `python3 -B -` (Exit `0`) ตรวจ syntax 3/3, public signatures 3/3, exact templates ใน test fixtures 13/13, Markdown 22 ไฟล์ และลิงก์/anchors 432 จุด ไม่มี trailing whitespace ในไฟล์ที่แก้ ตรวจ SHA-256 ของ Runtime และ Tests เดิม กับ Datasets 6 ไฟล์ตรง baseline และ Development Set ยังมี 32 ID ไม่ซ้ำ 8 Intent ประเภทละ 4. Manual Review TASK-012 ยัง Pending 32/32
+- ไฟล์ `thai_ai/session.py`, `tests/test_session_foundation.py`, `tests/test_session_name.py`, `AGENTS.md`, `README.md` และ `DESIGN.md`. งานถัดไป R4 เพิ่ม name recognition/transition, exact responses และ output validation ตาม R2.1
+
+### H-074 — `feat/v0.1-session-memory` / TASK-018-R4
+
+- 2026-12-01 · `NAME_MEMORY_IMPLEMENTATION_READY_FOR_EVALUATION` · เพิ่ม Name Memory ตาม [R2.1](docs/v0.1-name-memory-contract.md) แยกการอ่านกรอบภาษา/ชื่อ การตัดสิน fact และการสร้างคำตอบ คง `process_text()`, `Result` และ 8 Intent เดิม
+- ทวนหลักฐาน PyBot จาก R1/R2 เพื่อใช้หลักแยก extraction/storage/retrieval/response ในระบบของเรา ตัวอ่านภาษาไม่แตะ State. ผลลัพธ์ตรวจช่วง Matching Text และ provenance ก่อนส่ง Caller ผู้ใช้ชื่อหลายช่วงต้องคร่อมค่าในกรอบเขียนเพื่อแยกชื่อจากข้อความต่อท้าย
+- **RED → GREEN** Name Behavior จาก 11 methods, 177 failures รวม subtests (Exit `1`; H-073 และ baseline R4) เป็น **11/11 เดิมผ่าน และเพิ่ม Caller integration 4/4**. Foundation **15/15**, รวม `python3 -B -m unittest -q tests.test_session_foundation tests.test_session_name` **30/30** ใน 0.010 วินาที · Regression เดิม 18 โมดูล **179/179** ใน 0.462 วินาที ทั้งสอง Exit `0`, Failure 0, Error 0, Skip 0. ผลรวมเป็นชุดไม่เรียก Git ส่วน Full Suite ใน Checkout รอ Owner
+- **Closing Gate** `python3 -B -` (Exit `0`) ตรวจ span จาก NFC แยกจาก Runtime 52 รายการและตรวจผล Runtime ตรงกัน 104 ครั้งบน State ว่างและ State มีชื่อ รวมขอบ 63/64/65. Python syntax 47/47, Markdown 22 ไฟล์, ลิงก์/anchors 454 จุด และตัวอย่าง Python ใน README ผ่านทั้งสองชุด SHA-256 ของ Datasets คุ้มครอง 6/6 ตรงเดิม Development Set มี 32 ID ไม่ซ้ำ 8 Intent ประเภทละ 4. Oracle เดิมและเนื้อหา Name Behavior tests จาก R3 คงเดิม
+- เพิ่ม [Development Progress](#development-progress) ตามหลักฐาน Owner และปรับ [Concise Documentation](AGENTS.md#concise-documentation) ให้ลิงก์ถึงข้อมูลเดิมและรักษารายละเอียดจำเป็น ขอบเขต Name Memory รุ่นแรกยังจำกัดกรอบชื่อ ภาษาไทย–Latin และคำกำกวมที่ระบุในสัญญา
+- อัปเดต `thai_ai/session.py`, `tests/test_session_name.py`, `AGENTS.md`, `DESIGN.md`, `README.md` และ `docs/v0.1-behavior.md` เฉพาะคำอธิบายขอบเขต API. Manual Review TASK-012 ยัง Pending 32/32. งานถัดไปให้ Owner ตรวจผล Full Suite และประเมิน Name Memory ผ่าน API ก่อนตัดสินใจเรื่อง CLI; Merge ยังรอยืนยัน
+
+### H-075 — `feat/v0.1-session-memory` / TASK-018-R5
+
+- 2026-12-01 · `NAME_MEMORY_EVALUATION_READY_FOR_OWNER_FINAL_GATE` · [ผลประเมิน](docs/v0.1-name-memory-evaluation.md) 32 ข้อความ × 2 State พบ 6 ผลเสนอเขียนชื่อผิดเมื่อ State ว่าง และ 6 ผลตีความชื่อผิดแต่คง State เมื่อมีชื่อเดิม ส่วนบทสนทนา 15 Turn ตรวจ State ตรงคาดทุกช่วงและ Caller ทิ้งผลอ่าน/เขียนที่ค้างตอน Reset. ผลประเมินความเป็นธรรมชาติยังรอ Owner
+- แก้ record ที่ขาด slot ให้ `transition()` และ `reset_session()` ส่ง `InvalidSessionStateError` ตาม R2.1. RED 1 method / 8 subtest errors (Exit `1`) → GREEN 1 method / 8 subtests (Exit `0`) คง Oracle เดิมและไม่เปลี่ยนกติกาคำลงท้ายหรือกรอบภาษา
+- `python3 -B -` กับ unittest ผ่าน **210 methods / 1,375 subtests** ได้แก่ Foundation 12/81, Name 11/176, Caller 8/0, Legacy 179/1,118 (methods/subtests) ทุกกลุ่ม Exit `0`, Failure 0, Error 0, Skip 0. Owner Full Suite คาด **222 methods** รวม Development Runner 12 methods ที่นับด้วย discovery และยังไม่ได้รัน
+- Closing Gate ด้วย `python3 -B -` (Exit `0`) ตรวจ Python syntax 47/47, Markdown 23 ไฟล์ ลิงก์ภายใน 461 จุด และตัวอย่าง Python ใน README ทั้งสองชุด SHA-256 ของ Datasets คุ้มครอง 6/6 ตรงเดิม Development Set คง 32 ID ไม่ซ้ำ 8 Intent ประเภทละ 4 และตรวจ evidence span ตรงการนับ NFC อิสระ 104 ครั้งบนสอง State รวมขอบ 63/64/65
+- ไฟล์ R5 คือ `thai_ai/session.py`, `tests/test_session_foundation.py`, `docs/v0.1-name-memory-evaluation.md`, `README.md` และ `DESIGN.md`. Manual Review TASK-012 ยัง Pending 32/32. งานถัดไปให้ Owner รัน Full Suite และพิจารณากรอบขีดขอบชื่อ/clarification ก่อนขยายเส้นทางเขียน
+
+### H-076 — `feat/v0.1-session-memory` / TASK-018-R5.1
+
+- 2026-12-01 · `NAME_MEMORY_REFINED_READY_FOR_OWNER_FINAL_GATE` · [Amendment R5.1](docs/v0.1-name-memory-contract.md#amendment-r51) บันทึกก่อนเทสต์และ Runtime. แยกคำท้ายและขอบอนุประโยคที่กำกวม คงชื่อภายใน quote ตามขอบผู้ใช้ เพิ่มถามกลับสำหรับ «ใช่» และตอบรับชื่อเพื่อนแบบ read-only รวมหลักฐาน Rule ID และ span
+- เทสต์ Name ก่อน Runtime RED 22 methods / 43 failures รวม subtests (Exit `1`). ผลสุดท้ายไม่เรียก Git **217 methods / 1,433 subtests** ได้แก่ Foundation 12/81, Name 18/234, Caller 8/0 และ Legacy 179/1,118. ทุกกลุ่ม Exit `0`, Failure 0, Error 0, Skip 0. Full Suite Owner คาด **229 methods** รวม Development Runner 12 methods ที่นับด้วย discovery เท่านั้น
+- [ตรวจซ้ำ R5](docs/v0.1-name-memory-evaluation.md#การตรวจซ้ำ-task-018-r51) 32 ข้อความ × 2 State พบผลเสนอเขียนชื่อผิด **6 → 0**. หกกรณีเดิมขอขีดขอบชื่อและคง State ทั้งสองแบบ ยังมีชื่อที่ไม่ถูกเสนอ 6 กรณีตาม Expected Meaning เดิม บทสนทนา 15 Turn ตรง State ทุก Turn และการตอบชื่อเพื่อนอ้างเฉพาะข้อความปัจจุบัน
+- ทวน PyBot แบบ static เฉพาะ reading, normalization guards, short answers และ reply selection ใช้เป็นเหตุผลแยกความหมายออกจากสิทธิ์เขียน ส่วน context แบบระบุชนิดและการเลือก template แบบ deterministic เป็นแนวทางอนาคต. Manual Review TASK-012 Pending 32/32
+- Closing Gate `python3 -B -` (Exit `0`) ตรวจ syntax 47/47, Markdown 23 ไฟล์และลิงก์ภายใน 467 จุด. SHA-256 ของ Datasets คุ้มครอง 6/6 ตรงเดิม Development Set มี 32 ID ไม่ซ้ำ 8 Intent ประเภทละ 4. เนื้อหา R2.1 ก่อน amendment และผล R5 ก่อนตรวจซ้ำตรงทุกไบต์
+- แก้ `thai_ai/session.py`, `tests/test_session_name.py`, `docs/v0.1-name-memory-contract.md`, `docs/v0.1-name-memory-evaluation.md`, `README.md` และ `DESIGN.md`. งานถัดไป Owner รัน Full Suite ใน Checkout และทบทวนขอบเขต Context-aware Conversation ก่อนเริ่มงานถัดไป
+
 ### แบบบันทึกผล Branch (คัดลอกเมื่อเริ่มงาน ไม่ใช่ผลจริง)
 
 ```markdown
@@ -1415,12 +1518,19 @@ Owner สนใจความสามารถของ PyBot เพิ่ม�
 - [x] จัดทำ Session Behavioral Contract สำหรับ Final Review
 - [x] จัดทำ PyBot Repository Architecture Audit และ Continuous Reference Research Policy
 - [x] ปรับ Banner ให้ใช้สีเริ่มต้นของ Theme และตรวจผ่าน macOS PTY
-- [ ] Owner ตรวจสีบน Terminal จริงและรัน Full Suite ของ TASK-017-R5
+- [x] Owner ยืนยัน Full Suite ก่อน Merge, Remote CI และ Merge ของ TASK-017 ตาม H-070
+- [x] จัดทำ PyBot Comparative Research และข้อเสนอ Thai Name Memory สำหรับ Owner Review
+- [x] จัดทำร่าง Behavioral และ Session API Contract สำหรับ Owner Approval
+- [x] ปรับ Name Memory Contract ตามผลตรวจ R1/R2 และตรวจ Expected Results ใน R2.1
+- [x] พัฒนาและตรวจ Session State Foundation แบบ Test-first พร้อมระบุนโยบาย Natural Thai AI
+- [x] เพิ่ม Name Memory API และตรวจ Mandatory Cases กับ Caller lifecycle จากผลจริง
+- [x] ประเมิน Name Memory บนตัวอย่างภาษาไทยเพิ่มเติมและบทสนทนาหลาย Session
+- [x] ปรับขอบเขตชื่อและเพิ่มคำตอบแบบ read-only ตาม Amendment R5.1
 - [ ] พัฒนาและวัดผล AI ทีละ Milestone
 
-- **Current Branch** `research/pybot-capability-gap` ตามที่เจ้าของโครงการแจ้ง
-- **Current Task** TASK-017-R5 — Adaptive Terminal Banner & Final Documentation Audit
-- **Status** `ADAPTIVE_BANNER_READY_FOR_OWNER_FINAL_GATE`
-- **Next Step** Owner ตรวจสีบน Terminal จริงและรัน Full Suite ก่อน Commit
-- **Reason** PTY ยืนยัน ANSI และพฤติกรรมของ CLI ส่วนผลสีที่เห็นจริงกับ Full Suite ของ Checkout รอ Owner Gate
-- **Git Status** รอ Owner Final Gate และหลักฐาน Remote CI / Merge ของ Branch นี้
+- **Current Branch** `feat/v0.1-session-memory` ตามที่เจ้าของโครงการแจ้ง
+- **Current Task** TASK-018-R5.1 — Name Memory Accuracy & Natural Conversation Refinement
+- **Status** `NAME_MEMORY_REFINED_READY_FOR_OWNER_FINAL_GATE`
+- **Next Step** Owner รัน Full Suite ใน Checkout จริงและทบทวนผลก่อนยืนยัน Merge
+- **Reason** Amendment tests และ regression แบบไม่เรียก Git ผ่านแล้ว ผล Full Suite และ Merge ยังรอหลักฐาน
+- **Git Status** ยังไม่มีหลักฐาน CI/Merge ของ TASK-018
