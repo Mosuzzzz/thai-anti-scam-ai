@@ -211,7 +211,7 @@ Engine แชร์เส้นทางตั้งแต่ Normalization ถ�
 
 ### 5.5 Terminal Chat และ Feedback
 
-Terminal Chat ใช้ Python API เดียวกับ Tests เก็บสูงสุด 10 คู่ที่เข้าเกณฑ์ในหน่วยความจำของ CLI เพื่อเรียกข้อความเดิมและเลือกส่งออกหลัง Consent คำสั่ง `/reset` วาดหน้าจอใหม่และคงประวัตินี้ไว้ `process_text()` ทำงานแบบข้อความเดี่ยวโดยไม่อ่านประวัติจาก CLI [วิธีติดตั้ง](README.md#getting-started) · [วิธีส่ง Feedback](README.md#ส่ง-feedback-โดยสมัครใจ)
+Terminal Chat ใช้ Python API เดียวกับ Tests เก็บสูงสุด 10 คู่ที่เข้าเกณฑ์ในหน่วยความจำของ CLI เพื่อเรียกข้อความเดิมและเลือกส่งออกหลัง Consent คำสั่ง `/reset` วาดหน้าจอใหม่และคงประวัตินี้ไว้ Banner แสดง FIGlet Slant ที่ความกว้างอย่างน้อย 100 คอลัมน์ ทั้งแบบเต็มและแบบย่อใช้ default foreground ของ Terminal Theme และชื่อกับเวอร์ชันเป็นตัวหนา `process_text()` ทำงานแบบข้อความเดี่ยวโดยไม่อ่านประวัติจาก CLI [วิธีติดตั้ง](README.md#getting-started) · [วิธีส่ง Feedback](README.md#ส่ง-feedback-โดยสมัครใจ)
 
 Feedback Schema v1 ระบุ `engine.source_sha256` เป็น SHA-256 ที่คำนวณเมื่อสร้าง Preview โดยเรียงไฟล์ `.py` ใน Core ตามพาธเทียบกับ `thai_ai/` แล้วรวมพาธแบบ POSIX เข้ารหัส UTF-8 ตามด้วย NUL และ SHA-256 แบบไบต์ของแต่ละไฟล์ ค่า `engine.commit` เป็น `null` fingerprint จึงระบุ source บนดิสก์ในรอบนั้น ส่วนการตรวจ source ที่โหลดและเทียบกับ revision เป็นหน้าที่ของ Official Gate ของ Development Evaluator [Feedback Schema v1](docs/feedback-schema-v1.json) · [Source fingerprint](terminal_feedback.py) · [Development Runner](scripts/development_runner.py)
 
@@ -325,7 +325,8 @@ Local Verification ยืนยันว่าโค้ดและชุดท�
 | --- | --- |
 | Current Documentation | [README.md](README.md) สำหรับผู้ทดลอง · [AGENTS.md](AGENTS.md) สำหรับข้อกำหนดงาน · DESIGN.md §5.1 และ §5.4–5.5 สำหรับระบบปัจจุบัน · [Behavioral Specification](docs/v0.1-behavior.md) สำหรับสัญญาและทางไปยัง amendments · [Feedback Schema v1](docs/feedback-schema-v1.json) สำหรับรูปแบบไฟล์ |
 | Historical Record | §11 เก็บผลแต่ละรอบ · [Regression Specification R6](docs/v0.1-regression-spec.md) เป็นฐานที่ตรึง SHA-256 และใช้กับ amendments · [Evaluation Plan](docs/v0.1-development-evaluation-plan.md) เก็บวิธีและขอบเขต TASK-012 · [reports/](reports/) เก็บผลตามรอบ ส่วนเอกสาร PyBot, Behavioral Contract, Rule Architecture, Resolver, Thai Text Processing และการศึกษาภาษาไทยใน `docs/` ระบุผลตาม Task และ Snapshot ของตน |
-| Future Proposal | DESIGN.md §5.2 และ §7 สำหรับเป้าหมายและ Adaptive Roadmap · [Cross-platform Feasibility](docs/cross-platform-feasibility.md) มีข้อค้นพบจาก Python Reference และข้อเสนอ Platform Adapters กับแผน PoC ที่รอทดลอง |
+| Reference Research | [PyBot Repository Architecture](docs/pybot-repository-architecture.md) ระบุ snapshot, coverage และทางเลือกที่เทียบกับโครงการ · [Continuous Reference Research Policy](AGENTS.md#continuous-reference-research-policy) ใช้เลือก subsystem ตามงาน |
+| Future Proposal | [Session Behavioral Contract](docs/v0.1-multi-turn-behavior-design.md#task-017-r3--session-behavioral-contract) ข้อกำหนด Name Memory ขั้นแรกที่รอ Final Review พร้อมบันทึกข้อเสนอ R2 · [PyBot Capability Gap Analysis](docs/pybot-capability-gap-analysis.md) ศึกษา source และเสนอเกณฑ์ Thai NLU กับ Session ที่รอ Owner Review · DESIGN.md §5.2 และ §7 สำหรับเป้าหมายและ Adaptive Roadmap · [Cross-platform Feasibility](docs/cross-platform-feasibility.md) มีข้อค้นพบจาก Python Reference และข้อเสนอ Platform Adapters กับแผน PoC ที่รอทดลอง |
 
 ## 7. Roadmap ตาม Branch (Adaptive Roadmap)
 
@@ -1261,6 +1262,62 @@ Owner สนใจความสามารถของ PyBot เพิ่ม�
 - **Selective Staging R1–R4 จาก H-059–H-064** รวม 14 ไฟล์ ได้แก่ไฟล์ R4 ทั้ง 8 ไฟล์ รวมกับ `.gitignore`, `requirements-chat.txt`, `run_chat.py`, `terminal_feedback.py`, `docs/feedback-schema-v1.json` และ `tests/test_run_chat.py`
 - **งานถัดไป** หลัง Owner Final Gate เสนอ PyBot Capability Gap Analysis เพื่อกำหนดขอบเขต Thai NLU และ in-memory Session ตามหลักฐาน Windows และ Linux Terminal Chat ยัง `NOT_TESTED` Native PoC, Benchmark และภาษาสำหรับ Production ยังรอการตัดสินใจและการทดลอง
 
+### H-065 — `research/pybot-capability-gap` / TASK-017-R1
+
+- 2026-12-01 · `PYBOT_CAPABILITY_GAP_RESEARCH_READY_FOR_REVIEW` · ขอบเขตเอกสารและ Static Analysis
+- Owner ยืนยัน TASK-016 ผ่าน Remote CI และ Merge แล้วที่ commit `74d0a516e163f46a5df110a7ee41d8a4a7f44703` พร้อม Full Suite ก่อน Merge **191/191 ใน 1.095 วินาที** หลักฐานนี้แยกจากผลที่บันทึกใน H-063–H-064 ส่วน TASK-017-R1 รอ Owner Review และหลักฐาน CI / Merge ของงานนี้
+- ตรวจ public source ของ PyBot ที่ `7d63c7fbebb44c7e466e5c8b5c1f341ab767929e` ตาม TASK-001 พบการจำ fact และ count การอ่าน context และคำนวณจากข้อมูลเดิมเฉพาะรูปแบบ ข้อสังเกตเรื่องขนมของ Owner ยังไม่ยืนยันด้วยซอร์สหรือผลรัน เสนอให้ตกลง Thai NLU, Entity/reference และ multi-turn behavior ก่อนทดลอง Session API แบบ in-memory และคณิตศาสตร์แบบจำกัด Python ยังเป็น Reference Implementation
+- ไฟล์ส่งตรวจ `docs/pybot-capability-gap-analysis.md`, `README.md` และ `DESIGN.md` คู่มือยังระบุ Linux และ Windows Terminal Chat เป็น `NOT_TESTED` และคง TASK-012 Manual Review ที่ Pending 32/32 รายการ
+- `python3 -B -m unittest -q tests.test_dataset tests.test_regression_spec` ผ่าน **29/29** ใน 0.296 วินาที, Failure 0, Error 0, Skip 0, Exit `0` ใช้ Baseline ของ Owner ตามข้อยกเว้น TASK-017-R1 สำหรับ Full Suite
+- ตรวจ SHA-256 ก่อนและหลังด้วยสคริปต์ Python 3.14.8 ที่รันด้วย `-B` (Exit `0`) สร้าง manifest ต่อกลุ่มด้วยบรรทัด `SHA-256 ของไฟล์ + ช่องว่างสองตัว + พาธ POSIX จาก Root + LF` เรียงตามพาธแล้ว hash UTF-8 ทั้งชุด
+  - Runtime และเครื่องมือ 23 ไฟล์ใน `thai_ai/`, `scripts/`, `run_chat.py`, `terminal_feedback.py` และ `requirements-chat.txt` ตรงเดิมที่ `48a849bde50331a117cd2a7a3c6fe5623888b4db6cbeabbf81a984f531a10997`
+  - Tests 22 ไฟล์ตรงเดิมที่ `9195eede5e94f76cc6ead6603daa2f90125e028a28052dd53cdf25bcbab4c9a2` ทั้งสองกลุ่มนับเฉพาะ source/config และข้าม bytecode cache
+  - Datasets 6 ไฟล์ตรงเดิมที่ `d95eba6852d4008dca2d5f696a54b2bab4fa9d43aeea662a064add0051dfe0ec` อ่าน JSON แบบ strict ผ่าน 6/6 และ hash ของ inputs ที่ Official Evaluator ตรึงไว้ผ่าน 6/6
+- ตรวจเอกสารแบบ static (Exit `0`) UTF-8 และ fences 17 ไฟล์ ลิงก์ relative รวม anchors 321 รายการ และไฟล์หรือช่วงบรรทัดอ้างอิงซอร์ส PyBot ใน archive 40 รายการ H-001–H-064 ตรง byte-for-byte ตรวจคู่มือเทียบ CLI และ pins ตรวจ `bash -n` ผ่าน 3/3 และรันตัวอย่าง Python ใน README ผ่านทั้งสอง assertions (Exit `0`)
+- งานถัดไปที่เสนอคือ Owner Review กรณีศึกษาไทยและกติกาอัปเดต State ใน [รายงาน](docs/pybot-capability-gap-analysis.md) เพื่อกำหนดขอบเขตและ Expected Results ก่อนเริ่มงานถัดไป
+
+### H-066 — `research/pybot-capability-gap` / TASK-017-R2
+
+- 2026-12-01 · `MULTI_TURN_BEHAVIOR_DESIGN_READY_FOR_OWNER_REVIEW` · งานวิจัยและออกแบบพฤติกรรม
+- ใช้ข้อค้นพบแบบ static จาก R1 ประกอบการออกแบบกรณี A–K ตามภาษาไทยและข้อจำกัดด้าน State กรณีขนมของ PyBot ยังเป็น Owner Observation ข้อเสนอขั้นต่ำคือจำชื่อผู้ใช้หนึ่งค่าต่อ Session ใน RAM ผ่าน API แยก ส่วนการคำนวณที่ยังไม่ยืนยันเหตุการณ์เสนอให้คง State และส่งทางเลือกคำตอบให้ Owner ตัดสิน [Thai Multi-turn Behavioral Design](docs/v0.1-multi-turn-behavior-design.md)
+- ไฟล์ส่งตรวจ `docs/v0.1-multi-turn-behavior-design.md`, `DESIGN.md` และ `README.md` Manual Review TASK-012 ยัง Pending 32/32 ส่วน Linux และ Windows Terminal Chat ยัง `NOT_TESTED`
+- ใช้ Full Suite 191/191 จาก Owner Gate ของ TASK-016 ตามข้อยกเว้น TASK-017-R2 ผล Targeted Tests 29/29 เป็นของ R1 ตาม H-065 รอบ R2 ใช้ `python3 -B -` (Exit `0`) ตรวจ SHA-256 แบบ manifest ตาม H-065 ตรงเดิมทั้ง Runtime/เครื่องมือ 23 ไฟล์ Tests 22 ไฟล์ และ Datasets 6 ไฟล์ อ่าน JSON แบบ strict ผ่าน 6/6 และ H-001–H-065 คงเดิมทุกไบต์
+- Documentation Consistency ตรวจ UTF-8 และ fences 18 ไฟล์ ลิงก์ relative และ anchors 333 รายการ พร้อมตาราง State A–K ตรวจคำสั่ง Bash ใน README ด้วย `bash -n` ผ่าน 3/3 และรันตัวอย่าง Python ผ่านทั้งสอง assertions (Exit `0`)
+- งานถัดไปที่เสนอให้ Owner อนุมัติกรณี Mandatory สัญญา State/API และกติกาเมื่อชื่อใหม่ขัดกับค่าเดิมก่อนเริ่ม Implementation สถานะ Remote CI และ Merge รอหลักฐานจาก Owner
+
+### H-067 — `research/pybot-capability-gap` / TASK-017-R3
+
+- 2026-12-01 · `SESSION_BEHAVIOR_CONTRACT_READY_FOR_FINAL_REVIEW` · เอกสารและการออกแบบพฤติกรรม
+- Reviewer เห็นชอบ Stateless Transition API แยกจาก `process_text()` และรายงานว่าไม่พบ U+27E7 ในเอกสาร R1/R2 ใช้ MT-A/B/C/I/J/K เป็นฐาน Mandatory สำหรับชื่อหนึ่งค่าต่อ Session กำหนดการคงชื่อเมื่อ conflict การอ้างแหล่งที่มาของ fact และการตรวจ generation ก่อน commit หลัง Reset [Session Behavioral Contract](docs/v0.1-multi-turn-behavior-design.md#task-017-r3--session-behavioral-contract)
+- MT-D ถึง MT-H อยู่ในขั้นสำรวจ MT-E2 ให้ตอบแบบมีเงื่อนไขเมื่อข้อมูลครบและคงยอด ส่วนที่ข้อมูลขาดให้ถามเพิ่ม บันทึกเหตุผลที่ต่างจากข้อเสนอ R1 กรณี B โดยคงรายงาน R1 และค่า Expected Behavior ในบันทึก R2 เดิม
+- ไฟล์ส่งตรวจ `docs/v0.1-multi-turn-behavior-design.md`, `DESIGN.md` และ `README.md` Manual Review TASK-012 ยัง Pending 32/32 ส่วน Linux และ Windows Terminal Chat ยัง `NOT_TESTED`
+- `python3 -B -m unittest -q tests.test_validation tests.test_normalization tests.test_result tests.test_engine tests.test_dataset tests.test_regression_spec` ผ่าน 55/55 ใน 0.316 วินาที Failure 0, Error 0, Skip 0, Exit `0` Full Suite อ้างอิง Owner Gate ของ TASK-016 ที่ผ่าน 191/191 ใน 1.095 วินาที รอบนี้เว้นคำสั่ง Full Suite เพราะ `tests.test_development_runner` ส่งบางคำสั่งต่อไปยัง Git จริง
+- Final Audit ด้วย `python3 -B -` (Exit `0`) ค่า SHA-256 แบบ manifest ตาม H-065 ตรงก่อนและหลังสำหรับ Runtime/เครื่องมือ 23 ไฟล์ Tests 22 ไฟล์ และ Datasets 6 ไฟล์ อ่าน Dataset JSON แบบ strict ผ่าน 6/6 รักษา H-001–H-066, R1, เนื้อหาเดิม R2 และ Behavioral/Regression Specification ตาม hash ก่อนงาน
+- ตรวจ Markdown 18 ไฟล์และลิงก์ภายในพร้อม anchors 344 รายการ ตรวจตาราง R3 และตัวอย่าง Unicode span/เพดานชื่อ ไม่พบ U+27E7 หรือ trailing whitespace ในไฟล์ที่แก้ ตรวจ pins, `bash -n` ผ่าน 3/3 และตัวอย่าง Python ใน README ผ่านทั้งสอง assertions รอบแรกสคริปต์ audit ตัดย่อหน้าเกริ่น R2 ออกจากการเทียบ hash จึงได้ Exit `1` แก้ตำแหน่งแบ่งแล้วตรวจซ้ำผ่านโดยไม่แก้ข้อความ R2
+- งานถัดไปที่เสนอให้ Owner ตรวจกรอบภาษาและกรณีทดสอบ อนุมัติรายละเอียด API/error และถ้อยคำตอบก่อนเริ่ม Name Memory กำหนด Reset ในระดับ API ก่อน ส่วนการเชื่อม CLI รอขอบเขตแยก Remote CI และ Merge ของ Branch นี้รอหลักฐานจาก Owner
+
+### H-068 — `research/pybot-capability-gap` / TASK-017-R4
+
+- 2026-12-01 · `PYBOT_REPOSITORY_ARCHITECTURE_AUDIT_READY_FOR_REVIEW` · Research and documentation only
+- GitHub REST API ระบุ `main` ที่ `7d63c7fbebb44c7e466e5c8b5c1f341ab767929e` ตรง R1 ค่า SHA-256 ของ archive ตรงเดิม ตรวจ tree/blob 537/537, AST Python 530/530 และอ่าน implementation เฉพาะเส้นทางใน 49 ไฟล์ พบการถามกลับและบอกแหล่งข้อมูลตามขอบเขต การถอนชื่อที่มี State ค้าง และ knowledge cards ตามช่องทาง/ช่วงเหตุการณ์ การทดสอบและ benchmark ของ PyBot เป็นหลักฐานจากซอร์สและรายงาน upstream รอบนี้ไม่ได้รัน [รายงาน R4](docs/pybot-repository-architecture.md)
+- เพิ่ม Continuous Reference Research Policy ใน `AGENTS.md` ให้ตรวจเฉพาะ subsystem ที่เกี่ยวข้อง ใช้แหล่งวิชาการประกอบและตรวจด้วย Behavioral Specification ของโครงการ
+- ไฟล์ R4 คือ `docs/pybot-repository-architecture.md`, `AGENTS.md`, `DESIGN.md` และ `README.md` รายการสะสม R1–R4 รวม 6 ไฟล์ โดยเพิ่ม `docs/pybot-capability-gap-analysis.md` กับ `docs/v0.1-multi-turn-behavior-design.md` จากรอบก่อน Manual Review TASK-012 ยัง Pending 32/32 และ Linux/Windows Terminal Chat ยัง `NOT_TESTED`
+- `python3 -B -m unittest -q tests.test_dataset tests.test_regression_spec` ผ่าน 29/29 ใน 0.305 วินาที, Failure 0, Error 0, Skip 0, Exit `0` ใช้ Baseline Full Suite จาก TASK-016 Owner Gate ตามข้อยกเว้น R4
+- Final Audit ด้วย `python3 -B -` (Exit `0`) ค่า SHA-256 แบบ manifest ตาม H-065 ตรงก่อนและหลังสำหรับ Runtime/เครื่องมือ 23 ไฟล์ Tests 22 ไฟล์ และ Datasets 6 ไฟล์ อ่าน JSON แบบ strict ผ่าน 6/6 Development Set มี 32 ID ไม่ซ้ำและแบ่ง 8 Intent ประเภทละ 4 ผล hash ของ R1–R3, V0.1 specifications และประวัติ H-001–H-067 ตรงเดิม
+- ตรวจ Markdown 19 ไฟล์ ลิงก์ภายในและ anchors 375 รายการ และเป้าหมายพาธ/บรรทัดของซอร์ส pinned 63 รายการ ตรวจรายชื่อโมดูล 109/109 และ coverage paths 49 รายการ ตรวจ `bash -n` ผ่าน 3/3 กับตัวอย่าง Python ใน README ผ่านทั้งสอง assertions (Exit `0`)
+- งานถัดไปให้ Owner ตรวจ audit และ Final Review ของ Name Memory ใน R3 ก่อนเปิด Implementation แนวทดลองเพิ่มเติมยังเป็นข้อเสนอ Remote CI และ Merge ของ Branch รอหลักฐานจาก Owner
+
+### H-069 — `research/pybot-capability-gap` / TASK-017-R5
+
+- 2026-12-01 · `ADAPTIVE_BANNER_READY_FOR_OWNER_FINAL_GATE` · Owner อนุมัติรูปทรงเดิมและอนุญาตให้ปรับสีใน CLI เป็นข้อยกเว้นของ TASK-017
+- `run_chat.banner()` ส่ง FIGlet Slant ด้วย style ว่าง และส่งชื่อกับเวอร์ชันด้วย style `bold` ผ่าน `print_formatted_text` ของ prompt_toolkit 3.0.53 ทั้งแบบเต็มและแบบย่อจึงใช้ default foreground ของ Theme การ reset attributes ของ renderer จำกัดสไตล์ไว้ที่การพิมพ์แต่ละครั้ง ASCII Art ตรงเดิมทุกไบต์รวม newline ที่ขอบ รูปแบบแสดงผลและเกณฑ์ 100 คอลัมน์คงเดิม
+- Test-first ก่อนแก้ CLI ใช้ `python3 -B -m unittest -v` กับ Banner tests สอง methods ได้ 3 failures รวม subtests ที่ความกว้าง 99 และ 80 เพราะ style เดิมเป็น `ansiwhite` (Exit `1`) หลังแก้ `python3 -B -m unittest -v tests.test_run_chat` ผ่าน **17/17** ใน 0.029 วินาที, Failure 0, Error 0, Skip 0, Exit `0` รวม `/reset`, Consent `y/n` และ Feedback Export ด้วยข้อมูลสมมติ
+- `.venv/bin/python -B -` เปิด `run_chat.py` และ `-m run_chat` ผ่าน PTY บน macOS 27.2.1 arm64 / CPython 3.14.8 ตรวจ 100, 99 และ 80 คอลัมน์พร้อม `/reset` และ `/exit` ผ่าน 3/3 subprocess Exit `0` ตรวจ default foreground และไม่มีสีพื้นหลังที่กำหนดสำหรับ Banner ชื่อและเวอร์ชันยังหนา พรอมต์สีเขียว ป้ายคำตอบสีฟ้า และข้อความคำตอบเป็นสีเริ่มต้น ไม่มี OSC background query ผลนี้ตรวจ ANSI ยังไม่ใช่การยืนยันสีที่มองเห็นบน Dark/Light/Custom Theme Linux และ Windows Terminal Chat ยัง `NOT_TESTED`
+- เปลี่ยน `run_chat.py`, `tests/test_run_chat.py`, `README.md` และ `DESIGN.md` ใน R5 ไฟล์สะสม R1–R5 รวม **8 ไฟล์** โดยอีกสี่ไฟล์คือ `AGENTS.md`, `docs/pybot-capability-gap-analysis.md`, `docs/v0.1-multi-turn-behavior-design.md` และ `docs/pybot-repository-architecture.md`
+- Documentation Consistency ด้วย `python3 -B -` (Exit `0`) ตรวจ UTF-8, Markdown fences, trailing whitespace และลิงก์ภายในพร้อม anchors 376 รายการใน Markdown 19 ไฟล์ เทียบคู่มือกับ CLI และ dependency pins ตรวจ `bash -n` ผ่าน 3/3 ตัวอย่าง Python ผ่านทั้งสอง assertions และ `.venv/bin/python -B -m pip check` ผ่าน (Exit `0`) Manual Review TASK-012 ยัง Pending 32/32 ส่วน Cross-platform ยังคงอยู่ในขั้น Feasibility
+- SHA-256 ก่อนและหลังตรงสำหรับ Core, เครื่องมือ, Feedback และ pins 22 ไฟล์, Tests นอก `test_run_chat.py` 21 ไฟล์ และ Datasets 6 ไฟล์ ข้อมูล JSON อ่านแบบ strict ผ่าน 6/6 Development Set ยังมี 32 ID ไม่ซ้ำ Hash ของ Feedback Schema, Regression/Behavioral Specification, R1–R4, AGENTS.md และ H-001–H-068 ตรงเดิม
+- งานถัดไปให้ Owner ตรวจสีบน Terminal จริงและรัน `python3 -B -m scripts.run_tests` ใน Checkout ก่อน Commit เพราะ Full Suite เรียก Git ทางอ้อม Remote CI และ Merge รอหลักฐานจาก Owner ส่วน Name Memory ยังรออนุมัติกรอบภาษา API, Error Contract และถ้อยคำตอบ
+
 ### แบบบันทึกผล Branch (คัดลอกเมื่อเริ่มงาน ไม่ใช่ผลจริง)
 
 ```markdown
@@ -1352,12 +1409,18 @@ Owner สนใจความสามารถของ PyBot เพิ่ม�
 - [x] ตรวจผลทดลองสนทนาของเจ้าของโครงการและบันทึกทิศทาง Cross-platform ใน TASK-015-R4
 - [x] เจ้าของโครงการยืนยันการทดลอง Terminal Chat, Feedback Export และ FIGlet Slant บน macOS
 - [x] ตรวจ Documentation Consistency และ Integrity ใน TASK-016-R4
-- [ ] Owner Final Quality Gate ของ TASK-016 ใน Checkout จริงก่อน Commit
+- [x] Owner ยืนยัน Full Suite ก่อน Merge, Remote CI และ Merge ของ TASK-016 ตาม H-065
+- [x] จัดทำ PyBot Capability Gap Analysis และข้อเสนอ Thai NLU กับ Session สำหรับ Owner Review
+- [x] จัดทำ Thai Multi-turn Behavioral Design สำหรับ Owner Review
+- [x] จัดทำ Session Behavioral Contract สำหรับ Final Review
+- [x] จัดทำ PyBot Repository Architecture Audit และ Continuous Reference Research Policy
+- [x] ปรับ Banner ให้ใช้สีเริ่มต้นของ Theme และตรวจผ่าน macOS PTY
+- [ ] Owner ตรวจสีบน Terminal จริงและรัน Full Suite ของ TASK-017-R5
 - [ ] พัฒนาและวัดผล AI ทีละ Milestone
 
-- **Current Branch** `feat/v0.1-interactive-terminal-chat` ตามที่เจ้าของโครงการแจ้ง
-- **Current Task** TASK-016-R4 — Final Documentation Audit & Development Roadmap
-- **Status** `READY_FOR_OWNER_FINAL_GATE`
-- **Next Step** เจ้าของโครงการรัน Final Quality Gate ใน Checkout จริงแล้วทบทวนรายการ Selective Staging ใน H-064 ก่อน Commit
-- **Reason** ผลตรวจเอกสารและ SHA-256 ใน H-064 ยืนยันขอบเขต R4 ส่วนหลักฐาน Full Suite ล่าสุดมาจาก Owner ตาม H-063
-- **Git Status** Remote CI และ Merge ของ Branch นี้รอหลักฐานจากเจ้าของโครงการ
+- **Current Branch** `research/pybot-capability-gap` ตามที่เจ้าของโครงการแจ้ง
+- **Current Task** TASK-017-R5 — Adaptive Terminal Banner & Final Documentation Audit
+- **Status** `ADAPTIVE_BANNER_READY_FOR_OWNER_FINAL_GATE`
+- **Next Step** Owner ตรวจสีบน Terminal จริงและรัน Full Suite ก่อน Commit
+- **Reason** PTY ยืนยัน ANSI และพฤติกรรมของ CLI ส่วนผลสีที่เห็นจริงกับ Full Suite ของ Checkout รอ Owner Gate
+- **Git Status** รอ Owner Final Gate และหลักฐาน Remote CI / Merge ของ Branch นี้

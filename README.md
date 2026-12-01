@@ -56,7 +56,7 @@ py -3.14 -B -m venv .venv
 
 ใช้ `.\.venv\Scripts\python.exe -B -m run_chat` เปิดแบบโมดูลได้ หากไม่มี `py` ให้ตรวจด้วย `python --version` แล้วใช้ `python -B -m venv .venv` เมื่อได้ 3.14.8
 
-**หลักฐานการใช้งาน Terminal Chat** บน macOS arm64 มีผล PTY และ Owner ทดลองสนทนาและส่งออก Feedback ในเทอร์มินัลจริง ส่วนคู่มือ Linux และ Windows PowerShell เป็นขั้นตอนให้ทดลองและยัง `NOT_TESTED`
+**หลักฐานการใช้งาน Terminal Chat** บน macOS arm64 มีผล PTY และ Owner ทดลองสนทนาและส่งออก Feedback ในเทอร์มินัลจริง ส่วนคู่มือ Linux และ Windows PowerShell เป็นขั้นตอนให้ทดลองและยัง `NOT_TESTED` การปรับสี Banner ใน TASK-017-R5 ตรวจ style และ ANSI ผ่าน macOS PTY ส่วนการยืนยันสีที่มองเห็นบน Dark/Light Theme รอ Owner ตรวจ [Development History](DESIGN.md#h-069--researchpybot-capability-gap--task-017-r5)
 
 **เมื่อโปรแกรมแจ้งว่าขาด dependency** ให้ติดตั้งซ้ำด้วย Python จาก Virtual Environment บน macOS/Linux ให้รัน `source .venv/bin/activate` แล้วตรวจว่า `command -v python3` ชี้เข้า `.venv/bin/` หลังติดตั้งตามคู่มือ ให้ตรวจด้วย `python3 -B -m pip check` หรือ `.\.venv\Scripts\python.exe -B -m pip check` บน PowerShell หาก Linux แจ้งว่าขาด `venv` หรือ `ensurepip` ให้ตรวจวิธีเปิดใช้ส่วนนี้ของ Python ตามดิสโทร
 
@@ -105,7 +105,7 @@ print(result.response)
 python3 -B -m scripts.run_tests
 ```
 
-Owner รายงาน Full Suite **191/191 ใน 1.051 วินาที** จาก Checkout จริง หลังย้าย bytecode cache ออกนอก Repository ผลนี้เป็นหลักฐาน Local ของ TASK-016 ส่วน CI badge ด้านบนอ้างถึง `main` [Development History](DESIGN.md#11-development-history-บันทึกเพิ่มตามงานจริง)
+Owner ยืนยันว่า TASK-016 ผ่าน CI และ Merge แล้ว และรายงาน Full Suite ก่อน Merge **191/191 ใน 1.095 วินาที** ผลรอบก่อนหน้าคงอยู่ในประวัติ TASK-016 ส่วน CI badge ด้านบนอ้างถึง `main` [Development History](DESIGN.md#11-development-history-บันทึกเพิ่มตามงานจริง)
 
 `-B` ป้องกันการเขียน bytecode cache ใหม่เมื่อ import และ cache เดิมยังอยู่ หากพบ `Cached bytecode prevents source verification` ให้เก็บผลเดิมไว้ แล้วย้าย `__pycache__` ใต้ `thai_ai/` ไปไว้นอก Repository ด้วยตนเอง หรือใช้ Checkout ที่ source ตรงกันและไม่มี cache ก่อนรันชุดทดสอบอีกครั้ง [Python command-line options](https://docs.python.org/3.14/using/cmdline.html#cmdoption-B)
 
@@ -129,10 +129,13 @@ Python V0.1 เป็น Reference Implementation เป้าหมายระ
 
 - [Behavioral Specification](docs/v0.1-behavior.md) และ [Regression Specification](docs/v0.1-regression-spec.md) สำหรับสัญญาและผลคาดหวัง
 - [Development Evaluation Plan](docs/v0.1-development-evaluation-plan.md) สำหรับเกณฑ์ประเมินและที่มาของรายงาน
+- [PyBot Capability Gap Analysis](docs/pybot-capability-gap-analysis.md) สำหรับผลศึกษาแบบ static และข้อเสนอด้าน Thai NLU, Session และการประเมินหลายข้อความที่รอ Owner Review
+- [PyBot Repository Architecture](docs/pybot-repository-architecture.md) สำหรับบัญชีซอร์สและกลไกที่ตรวจแบบ static เพื่อใช้เป็นกรณีศึกษาในการออกแบบ
+- [Session Behavioral Contract](docs/v0.1-multi-turn-behavior-design.md#task-017-r3--session-behavioral-contract) สำหรับขอบเขต Name Memory ขั้นแรกที่รอ Final Review ส่วน Session Memory และการคำนวณข้ามข้อความยังอยู่ในแผน
 - [DESIGN.md](DESIGN.md) สำหรับแผนที่เอกสาร สถาปัตยกรรม และประวัติการพัฒนา
 
 ## Attribution
 
 Terminal Chat ใช้ `prompt_toolkit 3.0.53` (BSD 3-Clause) และ `wcwidth 0.9.5` (MIT) [prompt_toolkit บน PyPI](https://pypi.org/project/prompt-toolkit/3.0.53/) · [wcwidth บน PyPI](https://pypi.org/project/wcwidth/0.9.5/)
 
-Banner สีขาวใช้ผล ASCII จาก FIGlet `slant.flf` ของ Glenn Chappell โดย Paul Burton ปรับข้อมูล layout ของฟอนต์ในปี 1996 ตัวแชตเก็บ ASCII Art แบบ static และข้ามภาพเมื่อเทอร์มินัลแคบกว่า 100 คอลัมน์ โดยยังแสดงชื่อ เวอร์ชันและเมนู [Slant font และ attribution](https://www.figlet.org/fonts/slant.flf) · [FIGlet License](https://raw.githubusercontent.com/cmatsuoka/figlet/master/LICENSE)
+Banner ใช้ ASCII Art จาก FIGlet `slant.flf` ของ Glenn Chappell โดย Paul Burton ปรับข้อมูล layout ของฟอนต์ในปี 1996 ทั้งแบบเต็มและแบบย่อใช้สีตัวอักษรเริ่มต้นของ Terminal Theme รวมถึง Theme ที่ผู้ใช้กำหนดเอง ที่ความกว้างต่ำกว่า 100 คอลัมน์จะแสดงเฉพาะชื่อ เวอร์ชันและเมนู [Slant font และ attribution](https://www.figlet.org/fonts/slant.flf) · [FIGlet License](https://raw.githubusercontent.com/cmatsuoka/figlet/master/LICENSE)

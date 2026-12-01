@@ -34,8 +34,8 @@ def command_options(before_cursor, after_cursor):
 
 def banner(display, columns):
     if columns >= _SLANT_BANNER_WIDTH:
-        display(_SLANT_BANNER, "ansiwhite")
-    display(f"  THAI-ANTI-SCAM-AI  |  V{ENGINE_VERSION}", "bold ansiwhite")
+        display(_SLANT_BANNER, "")
+    display(f"  THAI-ANTI-SCAM-AI  |  V{ENGINE_VERSION}", "bold")
     print()
     print("  พิมพ์ข้อความแล้วกด Enter เพื่อสนทนา")
     print("  /reset  วาดหน้าจอสนทนาใหม่")
