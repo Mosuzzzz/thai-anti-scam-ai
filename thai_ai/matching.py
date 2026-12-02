@@ -7,6 +7,7 @@ from typing import Literal
 from thai_ai._rule_metadata import is_rule_id, is_rule_intent
 from thai_ai.guards import _Scope, _contextual_evidence
 from thai_ai.normalization import normalize_text
+from thai_ai.surface import canonicalize
 
 
 @dataclass(frozen=True)
@@ -79,6 +80,15 @@ def _match_clause(clause: str, offset: int, rules: tuple[Rule, ...]) -> tuple[_M
 
 
 def _find_matches(matching_text: str, rules: tuple[Rule, ...]) -> tuple[_Match, ...]:
+    """Match the canonical surface view and report spans in Matching Text coordinates."""
+    view = canonicalize(matching_text)
+    matches = _find_canonical_matches(view.canonical_text, rules)
+    if not view.edits:
+        return matches
+    return tuple(replace(match, span=view.to_matching_span(match.span)) for match in matches)
+
+
+def _find_canonical_matches(matching_text: str, rules: tuple[Rule, ...]) -> tuple[_Match, ...]:
     """Find whole-clause matches or matches in a pair of evidenced clauses."""
     whole = _match_clause(matching_text, 0, rules)
     if any(match.scope != "direct" for match in whole):
@@ -126,7 +136,9 @@ def _question_phrases(addressees: tuple[str, ...], cores: tuple[str, ...]) -> tu
 # All phrases use the same clause boundaries and contextual guards.
 _DEFAULT_RULES = (
     Rule("greeting.direct", "GREETING", 0, 1,
-         ("สวัสดีครับ", "สวัสดีตอนเช้าค่ะ", "หวัดดี", "ทักทายครับ"), ("สวัสดี", "ทักทาย")),
+         ("สวัสดีครับ", "สวัสดีตอนเช้าค่ะ", "หวัดดี", "ทักทายครับ",
+          *(f"ขอทักทายหน่อย{particle}" for particle in ("", "ครับ", "ค่ะ"))),
+         ("สวัสดี", "ทักทาย")),
     Rule("identity.direct", "BOT_IDENTITY", 0, 1,
          ("คุณคือใคร", "คุณเป็นใครครับ",
           *_question_phrases(_QUESTION_ADDRESSEES, (_NAME_QUESTION_CORE,)),

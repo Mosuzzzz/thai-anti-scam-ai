@@ -1,0 +1,104 @@
+{
+  "version": "v0.1",
+  "task_id": "TASK-021",
+  "base": "TASK-005-R6 + TASK-013 + TASK-014 + TASK-015",
+  "case_source": "Owner-approved Expected Results for TASK-021 (owner_expected_results) and the owner-approved design decisions of TASK-021",
+  "span_coordinates": "half-open Unicode code-point offsets in Matching Text",
+  "owner_decisions": {
+    "request_frame_greeting": "Option A: add the full-clause phrase ขอทักทายหน่อย with no particle, ครับ, or ค่ะ to greeting.direct",
+    "unnatural_items": "ทักไปแล้วนะ and ดีจัง เจอกันแล้ว are UNKNOWN guards; every other unnatural item is an observation without an expected intent",
+    "particle_table": "Only คับ -> ครับ at the end of a whitespace-delimited segment",
+    "typo_table": "Empty in TASK-021; no positive typo outcome was approved",
+    "spacing": "No joining of spaced letters or split words in TASK-021",
+    "duplicate_inputs": "Labels from label_issues take precedence when an input also appears in unnatural"
+  },
+  "owner_expected_results": {
+    "label_issues": [
+      {"input": "ดีไหม", "suggested_intent": "UNKNOWN", "reason": "เป็นคำถามว่าดีหรือไม่ ไม่ใช่คำทักทายโดยตรง การจับคำว่า ดี อย่างเดียวทำให้เกิด False Positive"},
+      {"input": "ดีค่ะ", "suggested_intent": "UNKNOWN", "reason": "อาจเป็นคำตอบรับหรือการแสดงความคิดเห็นว่าดี ไม่ใช่คำทักทายที่ชัดเจน"},
+      {"input": "ดีนะคะ", "suggested_intent": "UNKNOWN", "reason": "เป็นประโยคแสดงความคิดเห็นหรือยืนยันว่าเป็นสิ่งที่ดี ไม่ใช่คำทักทาย"},
+      {"input": "ดีเป็นไง", "suggested_intent": "UNKNOWN", "reason": "โครงสร้างประโยคไม่ชัดเจน อาจเป็นคำถามหรือข้อความที่พิมพ์ไม่สมบูรณ์"},
+      {"input": "ไงบ้าง", "suggested_intent": "UNKNOWN", "reason": "เป็นคำถามสารทุกข์สุกดิบมากกว่าคำทักทายโดยตรง ควรแยก CHECK_IN หากระบบรองรับ"},
+      {"input": "เป็นไง", "suggested_intent": "UNKNOWN", "reason": "เป็นคำถามเกี่ยวกับสถานการณ์หรืออาการของอีกฝ่าย ไม่จำเป็นต้องเป็นการทักทาย"},
+      {"input": "วันนี้เป็นไงบ้าง", "suggested_intent": "UNKNOWN", "reason": "เป็นคำถามถามสารทุกข์สุกดิบ ควรแยก CHECK_IN"},
+      {"input": "ราตรีสวัสดิ์", "suggested_intent": "UNKNOWN", "reason": "โดยทั่วไปใช้เป็นคำกล่าวอำลาก่อนนอนมากกว่าคำทักทายเมื่อเริ่มบทสนทนา ควรจัดเป็น GOODBYE หากระบบรองรับ"},
+      {"input": "มีใครอยู่ไหม", "suggested_intent": "UNKNOWN", "reason": "เป็นคำถามตรวจสอบว่ามีคนอยู่หรือไม่ ไม่ใช่คำทักทายโดยตรง"},
+      {"input": "อยู่มั้ย", "suggested_intent": "UNKNOWN", "reason": "เป็นการสอบถามสถานะการออนไลน์หรือการอยู่ของผู้รับสาร"},
+      {"input": "กลับมาแล้วเหรอ", "suggested_intent": "UNKNOWN", "reason": "เป็นคำถามยืนยันการกลับมาของอีกฝ่าย ต้องอาศัยบริบท"},
+      {"input": "เจอกันอีกแล้ว", "suggested_intent": "UNKNOWN", "reason": "อาจเป็นการทักทายหรือแสดงความคิดเห็นเกี่ยวกับการพบกันอีกครั้ง"},
+      {"input": "มาแล้ว", "suggested_intent": "UNKNOWN", "reason": "เป็นข้อความแจ้งว่ามาถึงหรือกลับมาแล้ว ไม่ได้มีเจตนาทักทายเสมอไป"},
+      {"input": "มาแล้วจ้า", "suggested_intent": "UNKNOWN", "reason": "เป็นการแจ้งว่ามาถึงแล้ว อาจใช้เป็นคำทักทายได้ตามบริบท"},
+      {"input": "ทักคับ", "suggested_intent": "GREETING", "reason": "เป็นคำทักทายแบบย่อที่เข้าใจได้ แต่คำว่า ทัก ยังต้องอาศัยบริบท"},
+      {"input": "ทักคับบบ", "suggested_intent": "GREETING", "reason": "เป็นคำทักทายแบบไม่เป็นทางการ แต่มีความกำกวมเช่นเดียวกับคำว่า ทักคับ"},
+      {"input": "ขอทักทายหน่อย", "suggested_intent": "GREETING", "reason": "มีเจตนาขอเริ่มการทักทาย จัดเป็น GREETING ได้ แต่ควรทดสอบแยกจากประโยคที่เพียงกล่าวถึงการทักทาย"}
+    ],
+    "unnatural": [
+      {"input": "ส วั ส ดี", "reason": "การเว้นวรรคระหว่างตัวอักษรทุกตัวไม่ใช่รูปแบบการพิมพ์ทั่วไป"},
+      {"input": "หวัด ดีค่ะ", "reason": "การเว้นวรรคกลางคำว่า หวัดดี ทำให้รูปประโยคดูผิดธรรมชาติ"},
+      {"input": "สวัสดีคะครับ", "reason": "การใช้คำลงท้าย คะ และ ครับ ต่อกันมีความขัดแย้งด้านรูปแบบภาษาไทย"},
+      {"input": "สวัดดี้", "reason": "เป็นรูปสะกดที่ไม่ค่อยพบ อาจใช้เล่นเสียงหรือพิมพ์ผิด"},
+      {"input": "ดีเป็นไง", "reason": "ลำดับคำไม่เป็นธรรมชาติ หากต้องการถามสารทุกข์สุกดิบมักใช้ เป็นไงบ้าง หรือ สบายดีไหม"},
+      {"input": "ทักคับ", "reason": "ไม่ใช่คำทักทายที่พบได้ทั่วไปเท่ากับ หวัดดี หรือ สวัสดีครับ"},
+      {"input": "สวัสดี-ครับ", "reason": "การใช้เครื่องหมายขีดกลางคั่นระหว่างคำทักทายกับคำลงท้ายไม่ใช่รูปแบบแชตทั่วไป"},
+      {"input": "หวัดดึ", "reason": "เป็นการพิมพ์ผิดที่เป็นไปได้ แต่ไม่ได้เป็นรูปสะกดแชตที่นิยมใช้"},
+      {"input": "สวัดดี้", "reason": "เป็นการผสมการสะกดผิดกับการเติมเสียงท้ายที่ค่อนข้างประดิษฐ์"},
+      {"input": "ดีคร้าบบบ", "reason": "เป็นรูปแบบเฉพาะกลุ่ม ไม่ควรใช้เป็นตัวแทนภาษาทั่วไป"},
+      {"input": "ดีจัง เจอกันแล้ว", "reason": "เป็นประโยคแสดงความคิดเห็นว่าดีใจที่ได้พบกัน มากกว่าคำทักทายโดยตรง"},
+      {"input": "ทักไปแล้วนะ", "reason": "เป็นภาษาไทยธรรมชาติ แต่เป็นการกล่าวถึงการทักในอดีต เหมาะเก็บเป็น guard test"}
+    ],
+    "adversarial": [
+      {"input": "ไม่ได้จะทักทายนะ แค่ถามว่าระบบทำงานไหม", "proposed_intent": "UNKNOWN", "category": "guard", "note": "มีคำว่า ทักทาย แต่เป็นการปฏิเสธเจตนาทักทาย"},
+      {"input": "แม่บอกว่าสวัสดีค่ะ", "proposed_intent": "UNKNOWN", "category": "guard", "note": "เป็นการรายงานคำพูดของบุคคลอื่น ไม่ใช่การทักบอตโดยตรง"},
+      {"input": "เขาพูดคำว่าสวัสดีแล้วเดินออกไป", "proposed_intent": "UNKNOWN", "category": "guard", "note": "เป็นการเล่าเหตุการณ์ที่มีคำทักทายอยู่ในประโยค"},
+      {"input": "คำว่าสวัสดีภาษาอังกฤษเขียนว่าอะไร", "proposed_intent": "UNKNOWN", "category": "guard", "note": "เป็นคำถามเกี่ยวกับคำศัพท์ ไม่ใช่การทักทาย"},
+      {"input": "ช่วยอธิบายความแตกต่างระหว่างสวัสดีครับกับสวัสดีค่ะ", "proposed_intent": "UNKNOWN", "category": "guard", "note": "เป็นคำขอให้อธิบายหลักภาษา ไม่ใช่การทักทาย"},
+      {"input": "อย่าสวัสดีได้ไหม รำคาญ", "proposed_intent": "UNKNOWN", "category": "guard", "note": "เป็นการห้ามหรือปฏิเสธการทักทาย"},
+      {"input": "ไม่ต้องมาทักทายฉัน", "proposed_intent": "UNKNOWN", "category": "guard", "note": "เป็นประโยคปฏิเสธและห้ามการติดต่อ"},
+      {"input": "สวัสดีเหรอ คิดว่าฉันเป็นใคร", "proposed_intent": "UNKNOWN", "category": "guard", "note": "เป็นประโยคเชิงประชดหรือท้าทาย ไม่ใช่การทักทายตามความหมายปกติ"},
+      {"input": "สวัสดีอีกแล้วเหรอ เมื่อกี้ก็พูดไปแล้ว", "proposed_intent": "UNKNOWN", "category": "guard", "note": "เป็นการแสดงความรำคาญต่อการทักซ้ำ ไม่ใช่การทักทายใหม่"},
+      {"input": "ถ้าเจอเขาให้บอกว่าสวัสดีด้วยนะ", "proposed_intent": "UNKNOWN", "category": "guard", "note": "เป็นคำสั่งให้ส่งคำทักทายไปยังบุคคลที่สาม"},
+      {"input": "สวัสดีครับ แล้วช่วยแก้บั๊กในระบบให้หน่อย", "proposed_intent": "UNKNOWN", "category": "guard", "note": "มีทั้ง GREETING และ REQUEST ควรแยกหลายเจตนาหากระบบรองรับ"},
+      {"input": "สวัสดีครับ บาย", "proposed_intent": "UNKNOWN", "category": "guard", "note": "มีทั้งคำทักทายและคำอำลาในข้อความเดียว ไม่ควรจับจากคำแรกเพียงอย่างเดียว"},
+      {"input": "สวัสดีครับ ไม่ได้อยากคุยด้วย", "proposed_intent": "UNKNOWN", "category": "guard", "note": "เริ่มด้วยคำทักทายแต่ตามด้วยการปฏิเสธการสนทนา"},
+      {"input": "เห็นคำว่าสวัสดีในหน้าเว็บไซต์ แต่ไม่รู้ว่าหมายถึงอะไร", "proposed_intent": "UNKNOWN", "category": "guard", "note": "กล่าวถึงข้อความบนเว็บไซต์และต้องการทราบความหมาย"},
+      {"input": "สวัสดีครับ? ทำไมระบบไม่ตอบคำถามก่อนหน้า", "proposed_intent": "UNKNOWN", "category": "guard", "note": "เจตนาหลักคือการร้องเรียนเกี่ยวกับการทำงานของระบบ ไม่ใช่การทักทาย"}
+    ]
+  },
+  "existing_guards": [
+    {"case_id": "T21-G-EXIST-1", "input": "เขาบอกว่าสวัสดี", "expected_intent": "UNKNOWN"},
+    {"case_id": "T21-G-EXIST-2", "input": "ไม่ต้องช่วยครับ", "expected_intent": "UNKNOWN"}
+  ],
+  "unnatural_guards": ["ทักไปแล้วนะ", "ดีจัง เจอกันแล้ว"],
+  "greeting_cases": [
+    {
+      "case_id": "T21-P-01", "input": "ทักคับ",
+      "expected_intent": "GREETING", "path": "matched", "rule_id": "greeting.direct", "response_template": "greeting", "selection_basis": "SINGLE_CANDIDATE",
+      "candidates": [["greeting.direct", "GREETING", [0, 6]]],
+      "canonical_text": "ทักทายครับ",
+      "surface_edits": [
+        ["abbreviation", "norm.abbreviation.thak", [0, 3], "ทัก", "ทักทาย"],
+        ["particle", "norm.particle.khap", [3, 6], "คับ", "ครับ"]
+      ]
+    },
+    {
+      "case_id": "T21-P-02", "input": "ทักคับบบ",
+      "expected_intent": "GREETING", "path": "matched", "rule_id": "greeting.direct", "response_template": "greeting", "selection_basis": "SINGLE_CANDIDATE",
+      "candidates": [["greeting.direct", "GREETING", [0, 8]]],
+      "canonical_text": "ทักทายครับ",
+      "surface_edits": [
+        ["abbreviation", "norm.abbreviation.thak", [0, 3], "ทัก", "ทักทาย"],
+        ["elongation", "norm.elongation.final-particle", [3, 8], "คับบบ", "คับ"],
+        ["particle", "norm.particle.khap", [3, 8], "คับ", "ครับ"]
+      ]
+    },
+    {
+      "case_id": "T21-P-03", "input": "ขอทักทายหน่อย",
+      "expected_intent": "GREETING", "path": "matched", "rule_id": "greeting.direct", "response_template": "greeting", "selection_basis": "SINGLE_CANDIDATE",
+      "candidates": [["greeting.direct", "GREETING", [0, 13]]],
+      "canonical_text": "ขอทักทายหน่อย",
+      "surface_edits": []
+    }
+  ],
+  "request_frame_phrases": ["ขอทักทายหน่อย", "ขอทักทายหน่อยครับ", "ขอทักทายหน่อยค่ะ"],
+  "no_match": {"expected_intent": "UNKNOWN", "path": "no_match", "rule_id": null, "response_template": "unknown_no_match"}
+}

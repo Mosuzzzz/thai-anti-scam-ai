@@ -1,6 +1,6 @@
 """Select one intent from guarded candidates or record why none was selected."""
 
-from dataclasses import InitVar, dataclass
+from dataclasses import InitVar, dataclass, field
 from enum import StrEnum
 
 from thai_ai._evidence import (
@@ -12,6 +12,7 @@ from thai_ai.candidates import Candidate, _collect_content, _collect_roles
 from thai_ai.matching import Rule, _DEFAULT_RULES
 from thai_ai.normalization import normalize_text
 from thai_ai.registry import RuleRegistry
+from thai_ai.surface import SurfaceEdit, canonicalize
 
 
 class DecisionState(StrEnum):
@@ -115,6 +116,7 @@ class DecisionEvidence:
 
     candidates: tuple[Candidate, ...]
     context: tuple[ContextEvidence, ...]
+    surface_edits: tuple[SurfaceEdit, ...] = field(default=(), kw_only=True)
     _matching_length: InitVar[int | None] = None
     _registry: InitVar[RuleRegistry | None] = None
 
@@ -129,6 +131,11 @@ class DecisionEvidence:
             not _valid_context(item, by_id, _matching_length) for item in self.context
         ):
             raise RuntimeError("invalid_role_evidence: expected an approved pair of eligible spans")
+        if type(self.surface_edits) is not tuple or any(
+            type(edit) is not SurfaceEdit or not _valid_span(edit.span, _matching_length)
+            for edit in self.surface_edits
+        ):
+            raise RuntimeError("invalid_surface_edit: expected surface edits within matching text")
         object.__setattr__(self, "candidates", tuple(by_id[key] for key in sorted(by_id)))
         object.__setattr__(self, "context", tuple(sorted(set(self.context), key=_context_key)))
 
@@ -237,6 +244,7 @@ class DecisionRecord:
 def resolve_candidates(
     candidates: tuple[Candidate, ...], *, matching_length: int,
     registry: RuleRegistry, context_evidence: tuple[ContextEvidence, ...] = (),
+    surface_edits: tuple[SurfaceEdit, ...] = (),
 ) -> DecisionRecord:
     """Resolve guarded content using the registry snapshot that produced it."""
     if type(registry) is not RuleRegistry:
@@ -245,7 +253,8 @@ def resolve_candidates(
         raise RuntimeError("invalid_candidate: expected a positive content matching length")
     if type(context_evidence) is not tuple:
         raise RuntimeError("invalid_role_evidence: expected a tuple of context evidence")
-    evidence = DecisionEvidence(candidates, context_evidence, matching_length, registry)
+    evidence = DecisionEvidence(candidates, context_evidence, matching_length, registry,
+                                surface_edits=surface_edits)
     winner, basis = _select(evidence)
     state, reason = _content_state(evidence, winner)
     return DecisionRecord(state, winner, reason, evidence, basis)
@@ -265,4 +274,5 @@ def _decide_with_registry(text: str, registry: RuleRegistry) -> DecisionRecord:
         return DecisionRecord(DecisionState.FORMAT_ONLY, None, ReasonCode.FORMAT_ONLY, DecisionEvidence((), ()))
     candidates, eligible = _collect_content(view.matching_text, registry)
     return resolve_candidates(candidates, matching_length=len(view.matching_text), registry=registry,
-                              context_evidence=_collect_roles(view.matching_text, eligible))
+                              context_evidence=_collect_roles(view.matching_text, eligible),
+                              surface_edits=canonicalize(view.matching_text).edits)

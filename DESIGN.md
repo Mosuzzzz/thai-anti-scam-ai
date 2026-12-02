@@ -1,6 +1,6 @@
 # DESIGN — Thai Rule-based Anti-Scam AI
 
-> สถาปัตยกรรม แผนพัฒนา และหลักฐานการทดลองของโครงการ `thai-anti-scam-ai` อัปเดตสถานะ 1 ธันวาคม 2569 (2026-12-01)
+> สถาปัตยกรรม แผนพัฒนา และหลักฐานการทดลองของโครงการ `thai-anti-scam-ai` อัปเดตสถานะ 2 ธันวาคม 2569 (2026-12-02)
 
 ## Development Progress
 
@@ -24,11 +24,12 @@
 - [x] TASK-017 — `research/pybot-capability-gap` — ศึกษาช่องว่าง PyBot และออกแบบ Session [H-070](#h-070--featv01-session-memory--task-018-r1)
 - [x] TASK-018 — `feat/v0.1-session-memory` — Name Memory ผ่าน Session API [Owner Gate, CI และ Merge](#task-018--หลักฐานจาก-owner)
 - [x] TASK-019 — `docs/markdown-cleanup` — จัดระเบียบ Markdown และคู่มือติดตั้ง Python [Owner Gate, CI และ Merge](#task-019--หลักฐานจาก-owner)
-- [ ] TASK-020 — `feat/v0.1-session-terminal-integration` — เชื่อม Session กับ Terminal Chat [พร้อมตรวจ Owner Final Gate](#h-082--featv01-session-terminal-integration--task-020-r4)
+- [ ] TASK-020 — `feat/v0.1-session-terminal-integration` — เชื่อม Session กับ Terminal Chat [พร้อมตรวจ Owner Final Gate](#h-082--featv01-session-terminal-integration--task-020-r4) · หลักฐาน Merge จาก Owner ยังไม่บันทึก
+- [ ] TASK-021 — `feat/v0.1-thai-normalization` — Canonical View สำหรับคำลงท้าย การลากเสียง และรูปย่อ [รอ Owner Review](#h-083--featv01-thai-normalization--task-021)
 
 **สถานะระบบ** Name Memory ใช้ผ่าน Terminal Chat และ Python Session API ส่วนข้อความทั่วไปใช้ผลจาก Engine แบบข้อความเดี่ยวผ่าน Session delegation Manual Review ของ TASK-012 ยัง Pending 32/32 รายการ [สถาปัตยกรรมปัจจุบัน](#5-สถาปัตยกรรม-ai-ของเรา) · [รายงาน TASK-012](reports/v0.1-development-evaluation.md)
 
-**งานถัดไป** Owner รัน Full Suite และ Live Suite ใน Clean Clone ของ revision ที่จะส่ง ตรวจ Name Memory, Reset และการแยก Session ตามสัญญา [คำสั่ง Owner Final Gate](docs/v0.1-session-terminal-integration.md#owner-final-gate-จาก-clean-clone)
+**งานถัดไป** Owner ตรวจ TASK-021 และรัน Full Suite บน Python 3.14.8 ตาม Source Integrity Gate เพราะเพิ่มไฟล์ Runtime `thai_ai/surface.py` [H-083](#h-083--featv01-thai-normalization--task-021) · [Source Integrity](AGENTS.md#source-integrity-ก่อน-commit-และ-push)
 
 ## 1. วัตถุประสงค์และขอบเขต
 
@@ -209,6 +210,8 @@ TASK-011 ประกอบ `thai_ai.engine.process_text(text, *, rules=...)` �
 | Response และ Result | Decision Record และ registry instance เดิม → Template ตาม R6 และ Response Amendments → `Result(intent, response, rule_id)` | ส่งต่อข้อผิดพลาดของ Decision, Registry, Template หรือการสร้าง Result โดยรักษา Exception เดิม |
 
 Engine แชร์เส้นทางตั้งแต่ Normalization ถึง Decision กับ `decide()` เพื่อรักษา Routing และนโยบายเดิม พิกัดหลักฐานอยู่ใน Matching Text ส่วน JSON เป็นหน้าที่ของผู้เรียกและใช้ `null` สำหรับ `rule_id=None`
+
+TASK-021 เพิ่ม Canonical View (`thai_ai.surface.canonicalize`) ระหว่าง Matching Text กับ Matcher โดย Matching Text, `Result` และ 8 Intent คงเดิม Matcher และ Guards อ่าน Canonical View แล้วแปลง span กลับเป็นพิกัด Matching Text ส่วน `DecisionEvidence.surface_edits` เก็บการแปลงพร้อม Rule ID Session API ไม่ใช้ Canonical View [H-083](#h-083--featv01-thai-normalization--task-021)
 
 กรณี ZWSP เดี่ยวในฐาน R6 อยู่ใน path `format_only` คืน `UNKNOWN` และใช้ Template `unknown_format_only` ส่วน `no_match` ใช้เมื่อการจับคู่และ Guards ไม่ได้ Candidate ที่ผ่านเงื่อนไข ข้อความสรุปที่เรียก format-only ว่า fallback แบบ no-match อยู่ใน Regression Specification ฐาน R6 ที่ตัวประเมินตรวจ SHA-256 ปัจจุบันให้อ่านคู่กับกรณี R6 ที่อนุมัติและ amendments [R6 Approved Outcomes](docs/v0.1-regression-spec.md#approved-outcomes-และ-open-decisions) · [TASK-013](datasets/regression/v0.1-task-013-amendment.json) · [TASK-014](datasets/regression/v0.1-task-014-amendment.json) · [TASK-015](datasets/regression/v0.1-task-015-amendment.json) · [TASK-015-R3 Responses](datasets/regression/v0.1-task-015-response-amendment.json)
 
@@ -440,6 +443,7 @@ TASK-018 พบ `Runtime source file list differs from HEAD` เมื่อร�
 | D-049 | 2026-11-28 | ใช้ `thai_ai.engine.process_text()` เป็น Public API ของ Engine V0.1 (TASK-011) | Engine เป็นเจ้าของ Registry snapshot ต่อการเรียก ส่ง instance เดียวกันผ่านการตัดสินและเลือกคำตอบ ใช้ชุดกฎเริ่มต้นของ TASK-007 และรักษา interface ของ Component |
 | D-050 | 2026-11-30 | เพิ่มวลีตรงสำหรับ BOT_CAPABILITIES และ HELP และใช้ข้อความ BOT_IDENTITY ตาม TASK-013 | เพิ่มกฎเฉพาะวลีเพื่อให้ Rule ID ตรวจย้อนกลับได้ แยกข้อความและผลคาดหวังของงานนี้ไว้ใน [R6 Amendment](datasets/regression/v0.1-task-013-amendment.json) |
 | D-051 | 2026-11-30 | ใช้ Python Reference Implementation ระหว่างพัฒนาและกำหนด Cross-platform เป็นเป้าหมายระยะยาว | เจ้าของโครงการอนุมัติทิศทางตาม §5.2 และกำหนด TASK-016 สำหรับ Terminal Chat, Test Distribution และศึกษา Mobile Deployment เบื้องต้น ภาษาสำหรับ Production รอหลักฐานเปรียบเทียบ |
+| D-052 | 2026-12-02 | ใช้ Canonical View แบบตารางจำกัดสำหรับรูปพิมพ์แชตไทย (TASK-021) | Owner อนุมัติแนวทางแยก view จาก Matching Text ใช้เฉพาะตารางที่ตรวจได้ แปลงเฉพาะทั้งช่วงคำที่คั่นด้วยช่องว่าง บันทึกทุกการแปลงเป็นหลักฐาน และไม่รวมช่องว่างกลางคำหรือแก้คำสะกดผิดจนกว่าจะมี Expected Results ปรับหลักการจาก PyBot `normalise()` และไม่ใช้ NFKD/การตัด combining marks เพราะทำลายสระและวรรณยุกต์ไทย |
 
 ## 11. Development History (บันทึกเพิ่มตามงานจริง)
 
@@ -1245,6 +1249,21 @@ TASK-018 พบ `Runtime source file list differs from HEAD` เมื่อร�
 - **บทสนทนา 34 Turn** เทียบความหมายที่เขียนไว้ก่อนรัน Intent 6/10, Context 3/9, Memory 13/13 และ fallback เดิม 17/34 มี 10 ครั้งติดกัน ตัวอย่างคำถามอ้างเรื่องเดิม การเล่าเรื่อง และอารมณ์ยังได้ fallback ใช้ PyBot R1 ประกอบข้อเสนอเพื่อศึกษาคำถามละประธาน การตอบรับหรือปฏิเสธตามบริบท และวัดการตอบซ้ำก่อนเพิ่มกฎ [วิธีและผล R4](docs/v0.1-session-terminal-integration.md#การประเมิน-terminal-r4)
 - **Closing Gate** R4 แก้ `README.md`, `DESIGN.md` และเอกสาร Terminal ฉบับเดิม ตรวจด้วย `python3 -B -` Exit 0 ไฟล์นอก Markdown SHA-256 ตรงเดิม 68/68 รวม dataset JSON 6/6 ฉบับร่าง Name Memory ที่ตรึงไว้และประวัติถึง H-081 ตรงทุกไบต์ ตรวจ Python syntax 49/49, Markdown 24 ไฟล์และลิงก์ภายใน 557 จุด, ตัวอย่าง Python 2/2, `bash -n` 6/6 และอ่านตัวอย่าง PowerShell ผล schema v1/v2 จาก PTY ผ่าน 3/3 และกรณีปฏิเสธ schema 4/4 ใช้ข้อมูลสมมติในโฟลเดอร์ชั่วคราวเท่านั้น
 - **งานถัดไป** Owner รัน Test Runner 251 methods และ live suite 4 methods รวม 255 methods ตาม [ขั้นตอน Clean Clone](docs/v0.1-session-terminal-integration.md#owner-final-gate-จาก-clean-clone) Clean Clone, Linux และ Windows ยัง `NOT_TESTED` ผล Full Suite, Remote CI และ Merge ของ TASK-020 ยังรอหลักฐาน Manual Review TASK-012 Pending 32/32
+
+### H-083 — `feat/v0.1-thai-normalization` / TASK-021
+
+- 2026-12-02 · `THAI_SURFACE_NORMALIZATION_READY_FOR_OWNER_REVIEW` · Owner สร้าง Branch เอง Agent ไม่ใช้ Git Owner อนุมัติแนวทางและการตัดสินใจ 5 ข้อด้วยคำตอบ "ok" ได้แก่ ทางเลือก A สำหรับ `ขอทักทายหน่อย`, guard จากกลุ่ม unnatural 2 ข้อ, ตาราง particle เฉพาะ `คับ`, ตาราง typo ว่าง และใช้ป้าย label_issues เมื่อ Input ซ้ำ
+- **วิจัยอ้างอิง** อ่าน PyBot `bot/understanding/normalize.py` (SHA-256 `eb09c2364877c9c3efe26b07329a0d2a94f43f06adc704930e097622d6b51e22`) และ `lexicon.py` (`ba0ae58cf1cddf5e927d44befca654ec50ef5ae7226a2f1cf5a888cc222c398c`) ที่ revision `7d63c7fbebb44c7e466e5c8b5c1f341ab767929e` ผ่าน HTTPS แบบ static สิ่งที่อ่านพบ: `normalise()` แยก view (`text`, `clean`, `plain`, `norm`) และ `fixes` ส่งคำที่แก้ต่อเฉพาะจากตาราง `CHAT_KEPT_AS_TYPED` คงคำย่อกำกวม `_said_apart_as_one_word` รวมตัวอักษรเว้นวรรค 3–4 ชิ้นเมื่อเป็นคำใน lexicon `_asks_the_spelling` ไม่แก้เมื่อถามถึงตัวคำ และ `_unaccent` ใช้ NFKD ตัด combining marks สิ่งที่รายงานโดยผู้อื่นจากบทคัดย่อ: Nakwijit & Purver (LREC 2022, arXiv 2206.09680) เสนอว่าคำสะกดผิดหรือลากเสียงโดยตั้งใจมีความหมาย LexToPlus (W13-4702) รายงานว่าวิธีพจนานุกรมจัดการอักษรซ้ำท้ายคำได้ดีกว่า ML ยังไม่ได้อ่านฉบับเต็ม ข้ออนุมาน: แยก view และเก็บการแปลงเป็นหลักฐาน ใช้ตารางจำกัดและแปลงทั้งช่วงคำ ไม่ใช้ NFKD เพราะสระและวรรณยุกต์ไทยเป็น combining marks
+- **Expected Results** ตรึงใน [TASK-021 Amendment](datasets/regression/v0.1-task-021-amendment.json) (SHA-256 `ac9991932ebe6cd1dfccfee2d45a0a9d9310fd089f5920cfe04410c7cd787dfc`) เก็บ `owner_expected_results` ตามต้นฉบับ การตัดสินใจของ Owner และกรณี GREETING 3 กรณีพร้อม span และ surface edits ชุด Intent ที่ทดสอบมี 36 ข้อความไม่ซ้ำ ได้แก่ label_issues 17, adversarial 15, unnatural guard 2 และ guard เดิม 2 รายการ unnatural อื่น 9 ข้อความไม่ซ้ำเป็นข้อสังเกต
+- **Implementation** เพิ่ม `thai_ai/surface.py` ใช้ Standard Library `canonicalize()` แปลงทีละช่วงคำที่คั่นด้วย whitespace: `norm.elongation.final-particle` รวม `บ` ที่ซ้ำท้าย `คับ`, `norm.particle.khap` แปลง `คับ` ท้ายช่วงคำเป็น `ครับ` ยกเว้นหลัง `บัง` และ `norm.abbreviation.thak` ขยาย `ทัก` เป็น `ทักทาย` เมื่อทั้งช่วงคำคือ `ทัก` + `คับ` `_find_matches()` จับคู่บน Canonical View แล้วแปลง span กลับ `DecisionEvidence` เพิ่ม `surface_edits` แบบ keyword-only พร้อมตรวจช่วง เพิ่ม `ขอทักทายหน่อย` และรูป `ครับ`/`ค่ะ` ใน `greeting.direct` จำนวนกฎคง 10 กฎ หมวด spacing และ typo ไม่มีรายการแปลง
+- **Test-first** `python3 -B -m unittest -v tests.test_thai_surface_normalization` ก่อนแก้ Runtime ได้ RED 10 methods, failures 9 และ errors 8 รวม subtests, Skip 0, Exit `1` สาเหตุคือยังไม่มี `thai_ai.surface`, ไม่มี `surface_edits` และ 3 กรณี GREETING ได้ UNKNOWN มี 2 methods ผ่านตั้งแต่ก่อนแก้เพราะเป็น guard ที่ผ่านอยู่แล้ว หลังแก้ได้ GREEN 10/10, Exit `0` ไม่แก้ Expected Results หรือเทสต์เดิม
+- **Regression ที่ไม่เรียก Git** บน Python **3.15.2** / UCD **17.0.0** / macOS arm64 รัน 22 โมดูล `tests/test_*.py` ยกเว้น `tests.test_development_runner` ผ่าน `unittest` loader ใน `python3 -B -c` ได้ **249/249** ใน 0.597 วินาที, Failure 0, Error 0, Skip 0 (ชุดเดิม 239 + ใหม่ 10) Discovery ของ Test Runner นับได้ 261 methods เครื่องนี้ไม่มี Python 3.14.8 และไม่มี `.venv` จึงไม่ได้รัน live suite 4 methods ผลนี้ต่างจากสภาพแวดล้อมอ้างอิง ยังไม่ได้รัน Full Suite
+- **ผลก่อน–หลัง** snapshot ผ่าน `process_text()`/`decide()` ครอบคลุม 192 ข้อความ จาก Datasets 6 ไฟล์ ตาราง L/C ของ TASK-014/015 และ Input ของงานนี้ ข้อความจาก Datasets และเอกสาร 183 ข้อความคงเดิมทั้ง Intent, Rule ID, path, response และ span เปลี่ยน 9 ข้อความ ทั้งหมดอยู่ในรายการ probe ของงานนี้: 3 กรณีที่อนุมัติ และผลข้างเคียงที่ยังไม่มี Expected Result 6 กรณี ได้แก่ `สวัสดีคับ` → GREETING, `ขอบคุณคับ` → THANKS, `ช่วยด้วยคับ` → HELP, `ทักคับบ` → GREETING, `ทักคับ ชื่ออะไร` และ `ทักคับบบ ชื่ออะไรครับ` → BOT_IDENTITY ผ่าน C08 ส่วน `ดีคับ`, `ทักครับ`, `บังคับ`, `เสื้อคับ`, `ไม่ต้องช่วยคับ`, `เขาบอกว่าสวัสดีคับ`, `สวัสดีครับบบ` คง UNKNOWN
+- **ตรวจอื่น** `python3 -B -m scripts.evaluate_baseline` Exit `0` stdout ต่างจากรายงานเดิมเฉพาะ `python_version` (3.14.8 → 3.15.2) Metrics และ Confusion Matrix ตรงเดิม Development Set SHA-256 `dde615e2e63116f0f410027833f4f76dcc7928e44814f6e33fc5864078cbcaed` ตรงเดิม compile Python ใน `thai_ai/`, `tests/`, `scripts/` ผ่าน 49 ไฟล์
+- **ข้อจำกัด** ตาราง particle มีเฉพาะ `คับ`; `ครับบบ`, `ค้าบ`, `คร้าบ`, `จ้า` และการลากเสียงกลางคำ เช่น `ช่วยด้วยยยครับ` ยังไม่รองรับ `คับ` ที่แปลว่า "แน่น" ท้ายช่วงคำถูกแปลงเป็น `ครับ` ใน Canonical View แต่ยังไม่พบกรณีที่ทำให้เกิด match ผิด R6 pair `ขอบคุณครับ ช่วยเริ่มให้หน่อย` ยังผูกกับ Matching Text จึงไม่ครอบคลุมรูป `คับ` Canonical View ไม่ใช้ใน Session/Name Memory ไม่เพิ่ม Intent ใหม่ (CHECK_IN, GOODBYE) และไม่ทำหมวด synonym Manual Review TASK-012 ยัง Pending 32/32 Terminal Chat บน Linux/Windows ยัง `NOT_TESTED`
+- **ไฟล์** เพิ่ม `thai_ai/surface.py`, `tests/test_thai_surface_normalization.py`, `datasets/regression/v0.1-task-021-amendment.json` แก้ `thai_ai/matching.py`, `thai_ai/resolver.py`, `README.md`, `DESIGN.md` รายการไฟล์ Runtime เปลี่ยนจึงต้องใช้ [Source Integrity Gate](AGENTS.md#source-integrity-ก่อน-commit-และ-push)
+- **สถานะ** Local Gate ของ Agent ผ่านในขอบเขตที่ระบุ Full Suite บน Python 3.14.8, Remote CI และ Merge รอ Owner สถานะ Merge ของ TASK-020 ยังไม่มีหลักฐานจาก Owner ในเอกสารนี้
+- **งานถัดไปที่เสนอ** Owner ตัดสินผลข้างเคียง 6 กรณีเพื่อตรึงเป็น Expected Results แล้วพิจารณาขยายตาราง particle (`ครับ` ลากเสียง, `ค้าบ`, `คร้าบ`, `ค่ะ`/`คะ`) และ R6 pair บน Canonical View ในรอบถัดไป โดยกำหนด Expected Results ก่อน
 
 ### แบบบันทึกผล Branch (คัดลอกเมื่อเริ่มงาน ไม่ใช่ผลจริง)
 

@@ -13,6 +13,7 @@
 ## Current Capabilities
 
 - **Engine V0.1** จำแนกข้อความไทยครั้งละหนึ่งรายการเป็นหนึ่งใน 8 Intent ตามวลีและบริบทที่รองรับ เช่น การทักทาย ถามชื่อหรือความสามารถ และขอความช่วยเหลือทั่วไป
+- **รูปพิมพ์แชตแบบจำกัด** สร้าง Canonical View แยกจาก Matching Text แปลง `คับ` ท้ายช่วงคำเป็น `ครับ` รวมการลากเสียงของคำนี้ และขยาย `ทัก` เป็น `ทักทาย` เมื่อทั้งช่วงคำคือ `ทัก` ตามด้วยคำลงท้าย ทุกการแปลงมี Rule ID และช่วงหลักฐานใน Matching Text ส่วนการเว้นวรรคกลางคำและคำสะกดผิดยังไม่รองรับ [TASK-021](DESIGN.md#h-083--featv01-thai-normalization--task-021)
 - **ผลที่ตรวจย้อนกลับได้** `process_text()` คืน Intent ข้อความตอบ และ Rule ID เมื่อมีกฎชนะ ส่วน `decide()` แสดงเหตุผลและหลักฐานของการเลือกหรือการใช้คำตอบสำรอง
 - **Name Memory** จำชื่อเรียกหนึ่งค่าต่อ Session ผ่าน Terminal Chat หรือ Python Session API รองรับการถาม ยืนยัน และแก้ชื่อในกรอบที่กำหนด
 - **Terminal Chat** สนทนาด้วย Session ที่แยกกันต่อการเปิดโปรแกรม ดู Decision Evidence หรือ Unicode Trace และเลือกส่งออก Feedback หลังตรวจตัวอย่าง
@@ -153,6 +154,8 @@ python3.14 -B -m scripts.run_tests
 Owner ยืนยันว่า TASK-019 ผ่าน Full Suite **229/229** ใน **1.091 วินาที** และผ่าน Remote CI กับ Merge แล้ว CI badge ด้านบนแสดงสถานะของ `main` [ผลตรวจจาก Owner](DESIGN.md#task-019--หลักฐานจาก-owner)
 
 ชุดตรวจ TASK-020 รวม **255 methods** โดย Test Runner ค้นพบ **251 methods** ส่วน **4 live methods** ต้องรันแยกใน venv ที่ติดตั้ง pins แล้วด้วย `./.venv/bin/python -B -m unittest -q tests.terminal_session_live` บน macOS/Linux หรือ `.\.venv\Scripts\python.exe -B -m unittest -q tests.terminal_session_live` บน PowerShell [ผลตรวจล่าสุด](DESIGN.md#h-082--featv01-session-terminal-integration--task-020-r4) · [คำสั่ง Clean Clone สำหรับ Owner](docs/v0.1-session-terminal-integration.md#owner-final-gate-จาก-clean-clone)
+
+ชุดตรวจ TASK-021 เพิ่ม 10 methods ทำให้ Test Runner ค้นพบ **261 methods** รวม live 4 methods เป็น **265 methods** ผลในเครื่องของ Agent รันบน Python 3.15.2 และไม่รวมชุดที่เรียก Git ส่วน Full Suite บน Python 3.14.8 รอ Owner [ผลตรวจ TASK-021](DESIGN.md#h-083--featv01-thai-normalization--task-021)
 
 `-B` ป้องกันการเขียน bytecode cache ใหม่ขณะ import หากพบ `Cached bytecode prevents source verification` ให้ Owner เก็บผลเดิมและรันซ้ำใน Checkout ที่ source ตรงกับ revision และไม่มี cache ใต้ `thai_ai/` [Python command-line options](https://docs.python.org/3.14/using/cmdline.html#cmdoption-B)
 
